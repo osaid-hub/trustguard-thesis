@@ -1,0 +1,34 @@
+{
+ "n_attack": 99,
+ "n_benign": 99,
+ "excluded": [
+  "smoke_8_1793717312"
+ ],
+ "invalid": [
+  "smoke_benign_1793761650"
+ ],
+ "auc_full": 0.7341087644117947,
+ "auc_kernel": 0.6132027344148557,
+ "auc_app": 0.5310682583409855,
+ "full_audit": {
+  "tp": 73,
+  "n_atk": 99,
+  "fp": 20,
+  "n_ben": 99,
+  "ttd_median": 29.952105054
+ },
+ "kernel": {
+  "tp": 52,
+  "n_atk": 99,
+  "fp": 13,
+  "n_ben": 99,
+  "ttd_median": 22.25188386440277
+ },
+ "app": {
+  "tp": 30,
+  "n_atk": 99,
+  "fp": 11,
+  "n_ben": 99,
+  "ttd_median": 46.76197123527527
+ }
+}

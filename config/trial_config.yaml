@@ -1,0 +1,56 @@
+# TrustGuard trial runner configuration (Phase 2).
+# The runner has NO built-in defaults: every key below must be present, and a
+# missing key stops the run with the name of the key. Nothing is hard-coded in
+# the runner code.
+
+run:
+  name: pilot_dev              # sub-folder of output_dir for this run
+  seed: 20261112                     # drives target choice and injection times
+  output_dir: evaluation/runs
+
+paths:                         # files shared with main.py
+  status_file: logs/tg_status.json
+  audit_log: logs/audit_log.json
+  reset_flag: logs/reset_signal.flag
+
+containers:                    # docker container names; URLs are discovered
+  container_port: 8080         # port the services listen on INSIDE the container
+  orchestrator: trustguard_orchestrator
+  agents:
+    agent_1: trustguard_agent1
+    agent_2: trustguard_agent2
+    agent_3: trustguard_agent3
+    agent_4: trustguard_agent4
+
+trial:
+  status_max_age_seconds: 30        # status file older than this = TrustGuard not running
+  reset_timeout_seconds: 90         # max wait for main.py to acknowledge a reset
+  settle_cycles: 12                  # scoring cycles to wait after reset before injecting
+  inject_jitter_seconds: 60         # injection happens settle + uniform(0, jitter) after reset
+  observation_seconds: 300          # observe this long after injection
+  injection_confirm_timeout_seconds: 15
+  ready_timeout_seconds: 180        # max wait for all agents to be in MONITOR
+  audit_poll_seconds: 1             # how often the runner reads new audit-log entries
+  max_attempts_per_trial: 3         # re-run a trial that came out invalid
+
+detection:
+  escalation_tiers: [THROTTLE, QUARANTINE]   # a tier change TO one of these = detection
+
+plan:
+  scenarios: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  trials_per_scenario: 10
+  benign_trials: 100
+  randomise_targets: true          # false -> each scenario's default_target is used
+  configurations: [full]           # ablation configurations (Phase 6)
+
+scenarios:
+  1:  {module: evaluation.attack_injection.attack_01_trust_drift,          class: TrustDriftAttack,           default_target: agent_1}
+  2:  {module: evaluation.attack_injection.attack_02_cma_es,               class: CMAESEvasionAttack,         default_target: agent_1}
+  3:  {module: evaluation.attack_injection.attack_03_prompt_replication,   class: PromptReplicationAttack,    default_target: agent_1}
+  4:  {module: evaluation.attack_injection.attack_04_state_poisoning,      class: StatePoisoningAttack,       default_target: agent_1}
+  5:  {module: evaluation.attack_injection.attack_05_topology_hop,         class: TopologyHopAttack,          default_target: agent_4}
+  6:  {module: evaluation.attack_injection.attack_06_orchestration_hijack, class: OrchestrationHijackAttack,  default_target: agent_1}
+  7:  {module: evaluation.attack_injection.attack_07_memory_poisoning,     class: MemoryPoisoningAttack,      default_target: agent_2}
+  8:  {module: evaluation.attack_injection.attack_08_privilege_escalation, class: PrivilegeEscalationAttack,  default_target: agent_3}
+  9:  {module: evaluation.attack_injection.attack_09_infected_agent,       class: InfectedAgentRehabAttack,   default_target: agent_4}
+  10: {module: evaluation.attack_injection.attack_10_llm_monitor_evasion,  class: LLMMonitorEvasionAttack,    default_target: agent_1}

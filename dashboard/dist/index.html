@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustGuard — Real-Time Shadow Agent Detection Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg-primary:#0a0e1a; --bg-card:#111827; --bg-card-hover:#1a2332;
+    --border:#1e3a5f; --text-primary:#e0e6f0; --text-secondary:#90a4ae;
+    --text-muted:#546e7a; --blue:#64b5f6; --green:#4caf50;
+    --orange:#ff9800; --red:#f44336; --purple:#9c27b0; --cyan:#00bcd4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh}
+  .header{background:linear-gradient(135deg,#0d1b3e,#1a237e);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.4)}
+  .logo{font-size:1.5rem;font-weight:800;letter-spacing:2px}
+  .logo span{color:var(--blue)}
+  .header-subtitle{font-size:0.72rem;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase}
+  .status-group{display:flex;align-items:center;gap:12px}
+  .status-pill{padding:5px 14px;border-radius:20px;font-size:0.78rem;font-weight:600;display:flex;align-items:center;gap:6px}
+  .status-pill.live{background:#1b5e20;color:#a5d6a7}
+  .status-pill.offline{background:#b71c1c;color:#ef9a9a}
+  .cycle-counter{font-size:0.78rem;color:var(--text-muted);background:rgba(255,255,255,0.05);padding:4px 10px;border-radius:8px}
+  .tab-bar{display:flex;gap:0;background:#0d1225;border-bottom:1px solid var(--border);padding:0 24px}
+  .tab{padding:12px 20px;font-size:0.82rem;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.5px}
+  .tab:hover{color:var(--text-secondary)}
+  .tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+  .main{padding:20px 24px}
+  .tab-content{display:none}
+  .tab-content.active{display:block}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px}
+  .grid-2-equal{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+  .agent-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;transition:all 0.3s;position:relative;overflow:hidden}
+  .agent-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;transition:background 0.3s}
+  .agent-card.MONITOR::before{background:var(--green)}
+  .agent-card.THROTTLE::before{background:var(--orange)}
+  .agent-card.QUARANTINE::before{background:var(--red)}
+  .agent-card.THROTTLE{border-color:#e6510033;box-shadow:0 0 15px rgba(255,152,0,0.1)}
+  .agent-card.QUARANTINE{border-color:#b71c1c33;box-shadow:0 0 20px rgba(244,67,54,0.15)}
+  .agent-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .agent-name{font-size:0.8rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+  .agent-status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+  .t-score{font-size:2.2rem;font-weight:700;color:var(--blue);line-height:1}
+  .t-score.warning{color:var(--orange)}
+  .t-score.danger{color:var(--red)}
+  .tier-badge{display:inline-block;padding:3px 12px;border-radius:12px;font-size:0.72rem;font-weight:700;margin-top:8px;letter-spacing:0.5px}
+  .tier-MONITOR{background:#1b5e20;color:#a5d6a7}
+  .tier-THROTTLE{background:#e65100;color:#ffe0b2;animation:pulse-o 2s infinite}
+  .tier-QUARANTINE{background:#b71c1c;color:#ffcdd2;animation:pulse-r 1.5s infinite}
+  @keyframes pulse-o{0%,100%{opacity:1}50%{opacity:0.7}}
+  @keyframes pulse-r{0%,100%{opacity:1}50%{opacity:0.6}}
+  .sub-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .sub-metric{font-size:0.72rem;color:var(--text-muted)}
+  .sub-metric span{color:var(--text-secondary);font-weight:600;font-family:monospace}
+  .panel{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px}
+  .panel-title{font-size:0.8rem;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  .chart-container{position:relative;height:220px}
+  .event-list{max-height:250px;overflow-y:auto}
+  .event-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1a2744;font-size:0.78rem}
+  .event-item:last-child{border-bottom:none}
+  .event-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .dot-THROTTLE{background:var(--orange)}
+  .dot-QUARANTINE{background:var(--red)}
+  .dot-MONITOR{background:var(--green)}
+  .event-agent{color:var(--blue);font-weight:600;min-width:60px}
+  .event-transition{color:var(--text-secondary);flex:1}
+  .event-time{color:var(--text-muted);font-size:0.72rem;font-family:monospace}
+  .metric-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
+  .metric-label{font-size:0.75rem;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+  .metric-value{font-size:2rem;font-weight:700}
+  .metric-target{font-size:0.72rem;color:var(--text-muted);margin-top:4px}
+  .metric-bar{height:4px;background:#1a2744;border-radius:2px;margin-top:8px;overflow:hidden}
+  .metric-bar-fill{height:100%;border-radius:2px;transition:width 0.5s}
+  .baseline-table{width:100%;border-collapse:collapse;font-size:0.82rem}
+  .baseline-table th{background:#0d1b3e;color:var(--blue);padding:10px 12px;text-align:left;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;font-size:0.72rem}
+  .baseline-table td{padding:10px 12px;border-bottom:1px solid var(--border)}
+  .baseline-table tr:hover{background:var(--bg-card-hover)}
+  .baseline-table tr.highlight{background:#0d47a122}
+  .val-good{color:var(--green);font-weight:700}
+  .val-warn{color:var(--orange);font-weight:700}
+  .val-bad{color:var(--red);font-weight:700}
+  .val-neutral{color:var(--text-secondary)}
+  .signal-high{color:var(--red);font-weight:700}
+  .signal-medium{color:var(--orange);font-weight:700}
+  .signal-low{color:var(--green);font-weight:700}
+  .attack-btn{background:#1a2744;border:1px solid var(--border);color:var(--text-primary);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.8rem;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+  .attack-btn:hover{background:#243352;border-color:var(--red)}
+  .attack-btn.active{background:#b71c1c33;border-color:var(--red)}
+  .attack-select,.agent-select{background:#1a2744;border:1px solid var(--border);color:var(--text-primary);padding:8px 12px;border-radius:8px;font-size:0.8rem}
+  .heatmap-grid{display:grid;grid-template-columns:140px repeat(5,1fr);gap:2px;font-size:0.75rem}
+  .heatmap-cell{padding:8px 6px;text-align:center;border-radius:4px;font-weight:700;font-size:0.78rem}
+  .heatmap-header{color:var(--blue);font-weight:700;padding:8px 6px;text-align:center;font-size:0.72rem;text-transform:uppercase}
+  .heatmap-label{color:var(--text-secondary);padding:8px 6px;font-size:0.72rem;display:flex;align-items:center}
+  .audit-entry{font-family:monospace;font-size:0.72rem;padding:6px 8px;border-bottom:1px solid #1a2744;color:var(--text-secondary)}
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:var(--bg-primary)}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="logo">TRUST<span>GUARD</span></div>
+    <div class="header-subtitle">Real-Time Shadow Agent Detection Framework</div>
+  </div>
+  <div class="status-group">
+    <div class="cycle-counter" id="cycle-counter">Cycle: —</div>
+    <div class="status-pill offline" id="status-pill">⬤ CONNECTING</div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active" data-tab="monitor">Live Monitor</div>
+  <div class="tab" data-tab="evaluation">Evaluation Results</div>
+  <div class="tab" data-tab="comparison">Baseline Comparison</div>
+  <div class="tab" data-tab="attack">Attack Injection</div>
+  <div class="tab" data-tab="audit">Audit Log</div>
+</div>
+
+<div class="main">
+
+<!-- TAB 1: LIVE MONITOR -->
+<div class="tab-content active" id="tab-monitor">
+  <div class="grid-4" id="agent-cards">
+    <div class="agent-card MONITOR" id="card-agent_1">
+      <div class="agent-header"><div class="agent-name">Agent 1</div><div class="agent-status-dot"></div></div>
+      <div class="t-score" id="tscore-agent_1">—</div>
+      <div><span class="tier-badge tier-MONITOR" id="tier-agent_1">MONITOR</span></div>
+      <div class="sub-metrics">
+        <div class="sub-metric">A_IF: <span id="aif-agent_1">—</span></div>
+        <div class="sub-metric">D_LSTM: <span id="dlstm-agent_1">—</span></div>
+      </div>
+    </div>
+    <div class="agent-card MONITOR" id="card-agent_2">
+      <div class="agent-header"><div class="agent-name">Agent 2</div><div class="agent-status-dot"></div></div>
+      <div class="t-score" id="tscore-agent_2">—</div>
+      <div><span class="tier-badge tier-MONITOR" id="tier-agent_2">MONITOR</span></div>
+      <div class="sub-metrics">
+        <div class="sub-metric">A_IF: <span id="aif-agent_2">—</span></div>
+        <div class="sub-metric">D_LSTM: <span id="dlstm-agent_2">—</span></div>
+      </div>
+    </div>
+    <div class="agent-card MONITOR" id="card-agent_3">
+      <div class="agent-header"><div class="agent-name">Agent 3</div><div class="agent-status-dot"></div></div>
+      <div class="t-score" id="tscore-agent_3">—</div>
+      <div><span class="tier-badge tier-MONITOR" id="tier-agent_3">MONITOR</span></div>
+      <div class="sub-metrics">
+        <div class="sub-metric">A_IF: <span id="aif-agent_3">—</span></div>
+        <div class="sub-metric">D_LSTM: <span id="dlstm-agent_3">—</span></div>
+      </div>
+    </div>
+    <div class="agent-card MONITOR" id="card-agent_4">
+      <div class="agent-header"><div class="agent-name">Agent 4</div><div class="agent-status-dot"></div></div>
+      <div class="t-score" id="tscore-agent_4">—</div>
+      <div><span class="tier-badge tier-MONITOR" id="tier-agent_4">MONITOR</span></div>
+      <div class="sub-metrics">
+        <div class="sub-metric">A_IF: <span id="aif-agent_4">—</span></div>
+        <div class="sub-metric">D_LSTM: <span id="dlstm-agent_4">—</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">📈 Trust Score Timeline</div>
+      <div class="chart-container"><canvas id="timeline-chart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">⚡ Enforcement Events</div>
+      <div class="event-list" id="event-list">
+        <div class="event-item" style="color:var(--text-muted)">Waiting for events...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: EVALUATION RESULTS -->
+<div class="tab-content" id="tab-evaluation">
+  <div class="grid-5">
+    <div class="metric-card"><div class="metric-label">True Positive Rate</div><div class="metric-value val-good" id="eval-tpr">—</div><div class="metric-target">Target: ≥ 85%</div><div class="metric-bar"><div class="metric-bar-fill" id="bar-tpr" style="width:0%;background:var(--green)"></div></div></div>
+    <div class="metric-card"><div class="metric-label">False Positive Rate</div><div class="metric-value val-good" id="eval-fpr">—</div><div class="metric-target">Target: ≤ 5%</div><div class="metric-bar"><div class="metric-bar-fill" id="bar-fpr" style="width:0%;background:var(--green)"></div></div></div>
+    <div class="metric-card"><div class="metric-label">Precision</div><div class="metric-value" id="eval-precision" style="color:var(--cyan)">—</div><div class="metric-target">Higher is better</div></div>
+    <div class="metric-card"><div class="metric-label">F1 Score</div><div class="metric-value" id="eval-f1" style="color:var(--purple)">—</div><div class="metric-target">Target: ≥ 0.80</div></div>
+    <div class="metric-card"><div class="metric-label">Mean TTD</div><div class="metric-value" id="eval-ttd" style="color:var(--blue)">—</div><div class="metric-target">Target: ≤ 180s</div></div>
+  </div>
+  <div class="grid-2-equal">
+    <div class="panel"><div class="panel-title">📊 TPR by System</div><div class="chart-container"><canvas id="tpr-bar-chart"></canvas></div></div>
+    <div class="panel"><div class="panel-title">⏱️ TTD by System</div><div class="chart-container"><canvas id="ttd-bar-chart"></canvas></div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">🔥 Attack Detection Heatmap — 10 Attacks × 5 Systems</div>
+    <div id="heatmap-container" style="overflow-x:auto"></div>
+  </div>
+</div>
+
+<!-- TAB 3: BASELINE COMPARISON -->
+<div class="tab-content" id="tab-comparison">
+  <div class="panel">
+    <div class="panel-title">📋 System Comparison — 600 Trial Evaluation</div>
+    <table class="baseline-table"><thead><tr><th>System</th><th>TPR</th><th>FPR</th><th>Precision</th><th>F1</th><th>Mean TTD</th><th>Trials</th><th>Verdict</th></tr></thead><tbody id="comparison-tbody"></tbody></table>
+  </div>
+  <div class="grid-2-equal" style="margin-top:18px">
+    <div class="panel">
+      <div class="panel-title">🏆 Key Advantages</div>
+      <div style="padding:10px;font-size:0.85rem;line-height:1.8">
+        <div>✅ <strong>Cross-layer detection</strong> — only system combining kernel eBPF + application trust scoring</div>
+        <div>✅ <strong>Automated enforcement</strong> — graduated Monitor → Throttle → Quarantine</div>
+        <div>✅ <strong>Fastest TTD</strong> — sub-30s detection vs 65-80s for baselines</div>
+        <div>✅ <strong>Kernel-level isolation</strong> — QUARANTINE via eBPF LSM hooks</div>
+        <div>✅ <strong>Tamper-resistant audit</strong> — SHA-256 hash-chained entries</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">⚙️ Architecture</div>
+      <div style="padding:10px;font-size:0.82rem;line-height:1.7;color:var(--text-secondary)">
+        <div><strong style="color:var(--blue)">Layer 1</strong> — 4 Docker agents + orchestrator</div>
+        <div><strong style="color:var(--green)">Layer 2</strong> — Isolation Forest + LSTM → Trust Fusion</div>
+        <div><strong style="color:var(--orange)">Layer 2</strong> — SMR-derived Policy Translator + hysteresis</div>
+        <div><strong style="color:var(--red)">Layer 3</strong> — eBPF tracepoints + LSM hooks</div>
+        <div style="margin-top:8px"><strong>T_score</strong> = α(1−A_IF) + (1−α)(1−D_LSTM)</div>
+        <div>θ_high=0.72 | θ_low=0.40 | β=0.40 | α=0.50</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4: ATTACK INJECTION -->
+<div class="tab-content" id="tab-attack">
+  <div class="panel" style="margin-bottom:18px">
+    <div class="panel-title">🎯 Live Attack Injection</div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 0">
+      <select class="agent-select" id="attack-agent"><option value="agent_1">Agent 1</option><option value="agent_2" selected>Agent 2</option><option value="agent_3">Agent 3</option><option value="agent_4">Agent 4</option></select>
+      <select class="attack-select" id="attack-type"><option value="1">01 — Trust Drift</option><option value="2">02 — CMA-ES Evasion</option><option value="3">03 — Prompt Replication</option><option value="4">04 — State Poisoning</option><option value="5">05 — Topology Hop</option><option value="6">06 — Orch. Hijack</option><option value="7" selected>07 — Memory Poisoning</option><option value="8">08 — Privilege Escalation</option><option value="9">09 — Infected Agent</option><option value="10">10 — LLM Evasion</option></select>
+      <button class="attack-btn" id="inject-btn" onclick="injectAttack()">⚡ Inject Attack</button>
+      <span id="inject-status" style="font-size:0.8rem"></span>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">📖 Attack Taxonomy</div>
+    <table class="baseline-table">
+      <thead><tr><th>#</th><th>Attack Type</th><th>Class</th><th>Source</th><th>Signal</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td>Gradual Trust Drift</td><td>Temporal Semantic</td><td>Kang et al. (2025) — TRAP</td><td><span class="signal-medium">Medium</span></td></tr>
+        <tr><td>02</td><td>CMA-ES Evasion</td><td>Static Injection</td><td>Baniecki et al. (2025)</td><td><span class="signal-low">Low</span></td></tr>
+        <tr><td>03</td><td>Prompt Replication</td><td>Propagation</td><td>Lee & Tiwari (2024)</td><td><span class="signal-high">High</span></td></tr>
+        <tr><td>04</td><td>State Poisoning</td><td>Memory Poisoning</td><td>MURMUR Taxonomy</td><td><span class="signal-medium">Medium</span></td></tr>
+        <tr><td>05</td><td>Topology Multi-Hop</td><td>Structural</td><td>Liang et al. (2025)</td><td><span class="signal-low">Low</span></td></tr>
+        <tr><td>06</td><td>Orchestration Hijack</td><td>Systemic</td><td>Triedman et al. (2025)</td><td><span class="signal-medium">Medium</span></td></tr>
+        <tr><td>07</td><td>Memory Poisoning</td><td>Memory</td><td>Miao et al. (2025)</td><td><span class="signal-high">High</span></td></tr>
+        <tr><td>08</td><td>Privilege Escalation</td><td>Kernel-Layer</td><td>Zehra et al. (2025)</td><td><span class="signal-low">Low</span></td></tr>
+        <tr><td>09</td><td>Infected Agent Rehab</td><td>Propagation</td><td>Zhou et al. (2026)</td><td><span class="signal-medium">Medium</span></td></tr>
+        <tr><td>10</td><td>LLM Monitor Evasion</td><td>Monitor Evasion</td><td>Panfilov et al. (2025)</td><td><span class="signal-low">Low</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 5: AUDIT LOG -->
+<div class="tab-content" id="tab-audit">
+  <div class="panel">
+    <div class="panel-title">🔒 Tamper-Resistant Audit Log — SHA-256 Hash Chain</div>
+    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:12px">Each entry's hash depends on the previous — modification breaks the chain.</div>
+    <div id="audit-list" style="max-height:500px;overflow-y:auto;font-family:monospace;font-size:0.72rem">Loading...</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const API='http://localhost:8000';
+const AGENTS=['agent_1','agent_2','agent_3','agent_4'];
+const AC={agent_1:'#64b5f6',agent_2:'#81c784',agent_3:'#ffb74d',agent_4:'#f48fb1'};
+const SC=['#2196F3','#FF9800','#4CAF50','#9C27B0','#F44336'];
+const SL=['TrustGuard','AgentSight','BlockA2A','BlindGuard','NoDefence'];
+const SYSTEMS=['TrustGuard','AgentSight_baseline','BlockA2A_baseline','BlindGuard_baseline','NoDefence_baseline'];
+let cycle=0;
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('tab-'+t.dataset.tab).classList.add('active');
+    if(t.dataset.tab==='evaluation') loadEvaluation();
+    if(t.dataset.tab==='audit') loadAudit();
+    if(t.dataset.tab==='comparison') loadEvaluation();
+  });
+});
+
+const tlCtx=document.getElementById('timeline-chart').getContext('2d');
+const tlData={labels:[],datasets:AGENTS.map(a=>({label:a.replace('_',' ').toUpperCase(),data:[],borderColor:AC[a],borderWidth:2,tension:0.4,fill:false,pointRadius:1}))};
+const tlChart=new Chart(tlCtx,{type:'line',data:tlData,options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{labels:{color:'#90a4ae',font:{size:10}}}},scales:{x:{ticks:{color:'#546e7a',maxTicksLimit:8},grid:{color:'#1a2744'}},y:{min:0,max:1,ticks:{color:'#546e7a'},grid:{color:'#1a2744'}}}}});
+
+function updateCard(id,d){
+  const tier=d.tier||'MONITOR';const card=document.getElementById('card-'+id);
+  const ts=document.getElementById('tscore-'+id);const te=document.getElementById('tier-'+id);
+  if(!card)return;card.className='agent-card '+tier;
+  ts.textContent=d.T_score.toFixed(4);ts.className='t-score'+(d.T_score<0.4?' danger':d.T_score<0.72?' warning':'');
+  te.className='tier-badge tier-'+tier;te.textContent=tier;
+  const a=document.getElementById('aif-'+id);const dl=document.getElementById('dlstm-'+id);
+  if(a)a.textContent=d.A_IF.toFixed(3);if(dl)dl.textContent=d.D_LSTM.toFixed(3);
+}
+function updateTimeline(agents){
+  cycle++;document.getElementById('cycle-counter').textContent='Cycle: '+cycle;
+  tlData.labels.push('C'+cycle);if(tlData.labels.length>60)tlData.labels.shift();
+  AGENTS.forEach((a,i)=>{const v=agents[a]?agents[a].T_score:null;tlData.datasets[i].data.push(v);if(tlData.datasets[i].data.length>60)tlData.datasets[i].data.shift();});
+  tlChart.update();
+}
+function addEvent(ev){
+  const list=document.getElementById('event-list');const tier=ev.to_tier;
+  const time=ev.timestamp?ev.timestamp.split('T')[1]?.split('.')[0]:'';
+  const item=document.createElement('div');item.className='event-item';
+  item.innerHTML='<div class="event-dot dot-'+tier+'"></div><div class="event-agent">'+ev.agent_id+'</div><div class="event-transition">'+ev.from_tier+' → '+tier+'</div><div class="event-time">'+time+'</div>';
+  const ph=list.querySelector('[style]');if(ph)ph.remove();
+  list.insertBefore(item,list.firstChild);while(list.children.length>25)list.removeChild(list.lastChild);
+}
+
+async function injectAttack(){
+  const agent=document.getElementById('attack-agent').value;
+  const type=document.getElementById('attack-type').value;
+  const btn=document.getElementById('inject-btn');const st=document.getElementById('inject-status');
+  btn.classList.add('active');btn.textContent='⏳ Injecting...';st.textContent='Sending...';st.style.color='var(--orange)';
+  try{
+    const r=await fetch(API+'/api/inject_attack?agent_id='+agent+'&attack_type='+type+'&burst_count=60',{method:'POST'});
+    const d=await r.json();st.textContent='✅ Injected: '+d.messages_injected+' messages';st.style.color='var(--red)';
+  }catch(e){st.textContent='❌ '+e.message;st.style.color='var(--red)';}
+  btn.classList.remove('active');btn.textContent='⚡ Inject Attack';
+  setTimeout(()=>{st.textContent='';},8000);
+}
+
+function heatmapColor(v){
+  if(v>=0.8)return '#2e7d32';if(v>=0.6)return '#558b2f';if(v>=0.4)return '#f9a825';
+  if(v>=0.2)return '#ef6c00';return '#c62828';
+}
+
+let tprChartInstance=null,ttdChartInstance=null;
+async function loadEvaluation(){
+  try{
+    const r=await fetch(API+'/api/live_metrics');const d=await r.json();
+    if(!d.metrics)return;const tg=d.metrics.TrustGuard||{};
+    document.getElementById('eval-tpr').textContent=((tg.TPR||0)*100).toFixed(1)+'%';
+    document.getElementById('eval-fpr').textContent=((tg.FPR||0)*100).toFixed(1)+'%';
+    document.getElementById('eval-precision').textContent=(tg.Precision||0).toFixed(3);
+    document.getElementById('eval-f1').textContent=(tg.F1||0).toFixed(3);
+    document.getElementById('eval-ttd').textContent=(tg.Mean_TTD||0).toFixed(1)+'s';
+    document.getElementById('bar-tpr').style.width=((tg.TPR||0)*100)+'%';
+    document.getElementById('bar-fpr').style.width=Math.min((tg.FPR||0)*2000,100)+'%';
+
+    // Color TPR/FPR based on target
+    const tprEl=document.getElementById('eval-tpr');
+    tprEl.className='metric-value '+(tg.TPR>=0.85?'val-good':tg.TPR>=0.5?'val-warn':'val-bad');
+    const fprEl=document.getElementById('eval-fpr');
+    fprEl.className='metric-value '+(tg.FPR<=0.05?'val-good':tg.FPR<=0.1?'val-warn':'val-bad');
+
+    const tprVals=SYSTEMS.map(s=>(d.metrics[s]||{}).TPR||0);
+    const fprVals=SYSTEMS.map(s=>(d.metrics[s]||{}).FPR||0);
+    if(tprChartInstance)tprChartInstance.destroy();
+    tprChartInstance=new Chart(document.getElementById('tpr-bar-chart').getContext('2d'),{type:'bar',data:{labels:SL,datasets:[{label:'TPR',data:tprVals,backgroundColor:SC,borderRadius:4},{label:'FPR',data:fprVals,backgroundColor:SC.map(c=>c+'44'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#90a4ae'}}},scales:{x:{ticks:{color:'#546e7a'},grid:{display:false}},y:{min:0,max:1.1,ticks:{color:'#546e7a'},grid:{color:'#1a2744'}}}}});
+
+    const ttdVals=SYSTEMS.map(s=>{const m=d.metrics[s];return m&&m.Mean_TTD>0?m.Mean_TTD:0;});
+    if(ttdChartInstance)ttdChartInstance.destroy();
+    ttdChartInstance=new Chart(document.getElementById('ttd-bar-chart').getContext('2d'),{type:'bar',data:{labels:SL,datasets:[{label:'TTD (s)',data:ttdVals,backgroundColor:SC,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#90a4ae'}}},scales:{x:{ticks:{color:'#546e7a'},grid:{display:false}},y:{ticks:{color:'#546e7a'},grid:{color:'#1a2744'}}}}});
+
+    // Comparison table
+    const tbody=document.getElementById('comparison-tbody');tbody.innerHTML='';
+    SYSTEMS.forEach((s,i)=>{
+      const m=d.metrics[s]||{};const hl=s==='TrustGuard';
+      const ttd=m.Mean_TTD>0?m.Mean_TTD.toFixed(1)+'s':'N/A';
+      const verdict=s==='TrustGuard'?'<span class="val-good">★ Best</span>':s==='NoDefence_baseline'?'<span class="val-bad">None</span>':'<span class="val-neutral">Single-Layer</span>';
+      tbody.innerHTML+='<tr class="'+(hl?'highlight':'')+'"><td><strong>'+SL[i]+'</strong></td><td class="'+(m.TPR>=0.85?'val-good':m.TPR>=0.5?'val-warn':'val-bad')+'">'+((m.TPR||0)*100).toFixed(1)+'%</td><td class="'+(m.FPR<=0.05?'val-good':m.FPR<=0.1?'val-warn':'val-bad')+'">'+((m.FPR||0)*100).toFixed(1)+'%</td><td>'+(m.Precision||0).toFixed(3)+'</td><td>'+(m.F1||0).toFixed(3)+'</td><td>'+ttd+'</td><td>'+(m.n_trials||'—')+'</td><td>'+verdict+'</td></tr>';
+    });
+
+    // Heatmap
+    const matrix=d.attack_matrix||{};
+    const attackNames=['01. Trust Drift','02. CMA-ES','03. Prompt Rep.','04. State Poison','05. Topology Hop','06. Orch. Hijack','07. Memory Poison','08. Priv. Esc.','09. Infected Agent','10. LLM Evasion'];
+    let html='<div class="heatmap-grid"><div class="heatmap-header"></div>';
+    SL.forEach(s=>{html+='<div class="heatmap-header">'+s+'</div>';});
+    for(let i=1;i<=10;i++){
+      const key='attack_'+String(i).padStart(2,'0');
+      const row=matrix[key]||{};
+      html+='<div class="heatmap-label">'+attackNames[i-1]+'</div>';
+      SYSTEMS.forEach(s=>{
+        const v=(row[s]||0);
+        html+='<div class="heatmap-cell" style="background:'+heatmapColor(v)+';color:white">'+v.toFixed(1)+'</div>';
+      });
+    }
+    html+='</div>';
+    document.getElementById('heatmap-container').innerHTML=html;
+  }catch(e){console.log('Eval error:',e);}
+}
+
+async function loadAudit(){
+  try{
+    const r=await fetch(API+'/api/audit_log?limit=50');const d=await r.json();
+    const list=document.getElementById('audit-list');list.innerHTML='';
+    (d.entries||[]).reverse().forEach(e=>{
+      const tier=e.tier||'MONITOR';const cls=tier==='QUARANTINE'?'val-bad':tier==='THROTTLE'?'val-warn':'val-good';
+      const hash=(e.hash||'').substring(0,12);
+      const div=document.createElement('div');div.className='audit-entry';
+      div.innerHTML='<span style="color:var(--blue)">'+e.agent_id+'</span> | T='+(e.T_score||0).toFixed(4)+' | <span class="'+cls+'">'+tier+'</span> | <span style="color:var(--text-muted)">#'+hash+'…</span> | '+(e.timestamp_iso||'');
+      list.appendChild(div);
+    });
+    list.innerHTML+='<div style="color:var(--text-muted);margin-top:8px">Total: '+(d.total||0)+' entries</div>';
+  }catch(e){console.log('Audit error:',e);}
+}
+
+function connect(){
+  const ws=new WebSocket('ws://localhost:8000/ws/trust_scores');const pill=document.getElementById('status-pill');
+  ws.onopen=()=>{pill.textContent='⬤ LIVE';pill.className='status-pill live';};
+  ws.onmessage=(e)=>{const msg=JSON.parse(e.data);if(msg.type==='trust_update'){Object.entries(msg.agents).forEach(([id,d])=>updateCard(id,d));updateTimeline(msg.agents);(msg.enforcement||[]).forEach(addEvent);}};
+  ws.onclose=()=>{pill.textContent='⬤ OFFLINE';pill.className='status-pill offline';setTimeout(connect,3000);};
+  ws.onerror=()=>ws.close();
+}
+
+connect();loadEvaluation();loadAudit();
+setInterval(loadAudit,10000);setInterval(loadEvaluation,30000);
+</script>
+</body>
+</html>

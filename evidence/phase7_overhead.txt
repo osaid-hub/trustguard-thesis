@@ -1,0 +1,5 @@
+Phase 7 overhead (2026-11-05, VirtualBox VM 4 vCPU / 8 GB, nested virtualisation)
+eBPF probe per syscall: attached 812.0 ns vs detached 534.9 ns -> +277 ns (+52%), getpid microbench, ABAB x2, 11 runs/block
+Practical eBPF cost: ~170 syscalls/s/agent -> ~47 us CPU/s/agent (~0.005% core)
+Layer-2 scoring latency per agent-window: median 40 ms, p95 308 ms, p99 524 ms (n=700)
+Monitor process: CPU mean 6.0% of one core (peak 49%), RSS 544 MB

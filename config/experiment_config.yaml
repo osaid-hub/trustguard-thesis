@@ -1,0 +1,27 @@
+# TrustGuard Experiment Configuration
+
+evaluation:
+  total_trials: 500
+  attack_types: 10
+  trials_per_attack_per_system: 10
+  benign_trials: 100
+  observation_window_minutes: 5
+  min_inject_delay_seconds: 120   # cold-start window for LSTM
+  systems:
+    - TrustGuard
+    - AgentSight_baseline
+    - BlockA2A_baseline
+    - BlindGuard_baseline
+    - NoDefence_baseline
+
+statistical_analysis:
+  alpha: 0.05
+  bonferroni_tests: 12
+  alpha_corrected: 0.0042
+  effect_size: cohens_d
+  nonparametric_fallback: wilcoxon
+
+pilot:
+  alpha_values: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+  hold_periods: [5, 10, 30]
+  pilot_trials_per_config: 20

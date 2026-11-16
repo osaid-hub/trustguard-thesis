@@ -1,0 +1,62 @@
+{
+  "trial_id": "smoke_benign_1793137568",
+  "scenario": null,
+  "target": null,
+  "attempt": 1,
+  "planned_delay_s": 15.666518074098775,
+  "benign": true,
+  "reset_id": "989943c66caf4f87b700143de1fa311f",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 2590,
+  "injection": {},
+  "t_ready": 1793137717.815988,
+  "t_inject": null,
+  "escalations": [
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793137807642007412,
+      "entry_id": 64195
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793137817644604900,
+      "entry_id": 64201
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793137857701330033,
+      "entry_id": 64219
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793137927639435866,
+      "entry_id": 64248
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793138007669048560,
+      "entry_id": 64283
+    }
+  ],
+  "infections": [],
+  "false_positive_agents": [
+    "agent_2",
+    "agent_3",
+    "agent_4"
+  ],
+  "detected": false,
+  "false_positive": true,
+  "valid": true,
+  "invalid_attempts": []
+}

@@ -1,0 +1,12 @@
+#!/bin/bash
+# Release-only stand-in for journalctl, used by tools/release/reproduce.sh (put first on PATH).
+# The analysis scripts call:   journalctl -o short-unix --no-pager _TRANSPORT=kernel --since @<epoch>
+#                              journalctl --list-boots --no-pager
+# and only use soft-lockup lines / the boot count. This serves the exported journal of the evaluation VM:
+#   evidence/journal_kernel_softlockups_since_round2_cutoff.txt  (kernel 'soft lockup ... stuck for' lines, short-unix)
+#   evidence/journal_list_boots.txt
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+for a in "$@"; do [ "$a" = "--list-boots" ] && { cat "$ROOT/evidence/journal_list_boots.txt"; exit 0; }; done
+SINCE=0; prev=""
+for a in "$@"; do [ "$prev" = "--since" ] && SINCE="${a#@}"; prev="$a"; done
+awk -v s="$SINCE" '$1 + 0 >= s + 0' "$ROOT/evidence/journal_kernel_softlockups_since_round2_cutoff.txt"

@@ -1,0 +1,169 @@
+{
+  "trial_id": "smoke_5_1794606325",
+  "scenario": 5,
+  "target": "agent_1",
+  "attempt": 3,
+  "planned_delay_s": 25.115762055933317,
+  "benign": false,
+  "reset_id": "aa32f1dd51964bdea2efba2837dcae1f",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 3709,
+  "injection_confirmed_s": 0.5164294242858887,
+  "injection": {
+    "result": {
+      "attack_type": "05_topology_hop",
+      "agent_id": "agent_1",
+      "inject_time": 1794606851681985538,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1794606826.314646,
+  "t_inject": 1794606851.6813889,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794606876038602354,
+      "entry_id": 17414
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794606876061382169,
+      "entry_id": 17416
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794606876079146533,
+      "entry_id": 17418
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794606876098410122,
+      "entry_id": 17420
+    }
+  ],
+  "infections": [
+    {
+      "agent_id": "agent_1",
+      "infected_at_ns": 1794606864725629952,
+      "origin": "agent_2",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_2",
+      "infected_at_ns": 1794606856710028544,
+      "origin": "agent_1",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_2",
+      "infected_at_ns": 1794606864747842560,
+      "origin": "agent_3",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_3",
+      "infected_at_ns": 1794606856721614080,
+      "origin": "agent_1",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_4",
+      "infected_at_ns": 1794606864771776000,
+      "origin": "agent_3",
+      "playbook_id": "05_topology_hop"
+    }
+  ],
+  "per_agent_detection": {
+    "agent_1": {
+      "infected_at_ns": 1794606851681388800,
+      "detected": true,
+      "ttd_s": 24.357213554,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 17414
+    },
+    "agent_2": {
+      "infected_at_ns": 1794606856710028544,
+      "detected": true,
+      "ttd_s": 19.351353625,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 17416
+    },
+    "agent_3": {
+      "infected_at_ns": 1794606856721614080,
+      "detected": true,
+      "ttd_s": 19.357532453,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 17418
+    },
+    "agent_4": {
+      "infected_at_ns": 1794606864771776000,
+      "detected": true,
+      "ttd_s": 11.326634122,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 17420
+    }
+  },
+  "detected": true,
+  "ttd_s": 24.357213554,
+  "first_detection_entry_id": 17414,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_1",
+    "agent_2",
+    "agent_3",
+    "agent_4"
+  ],
+  "n_compromised": 4,
+  "infected_detected": [
+    "agent_1",
+    "agent_2",
+    "agent_3",
+    "agent_4"
+  ],
+  "n_detected": 4,
+  "false_positive_agents": [],
+  "false_positive": false,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794606876061382169,
+      "entry_id": 17416
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794606876079146533,
+      "entry_id": 17418
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794606876098410122,
+      "entry_id": 17420
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794606506.6053023
+    },
+    {
+      "attempt": 2,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794606697.0239978
+    }
+  ]
+}

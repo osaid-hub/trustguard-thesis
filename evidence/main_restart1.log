@@ -1,0 +1,103 @@
+2026-10-26 15:15:11.611 | INFO     | __main__:<module>:659 - ============================================================
+2026-10-26 15:15:11.612 | INFO     | __main__:<module>:660 - TrustGuard — Integrated eBPF Multi-Agent Trust Framework
+2026-10-26 15:15:11.613 | INFO     | __main__:<module>:661 - MACS999 — Syed Mohammad Osaid Gilani — 7892883
+2026-10-26 15:15:11.613 | INFO     | __main__:<module>:662 - ============================================================
+2026-10-26 15:15:11.615 | INFO     | __main__:<module>:667 - Resolving container namespace IDs...
+2026-10-26 15:15:11.688 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_1: net_ns_id=4026532665
+2026-10-26 15:15:11.825 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_2: net_ns_id=4026532262
+2026-10-26 15:15:11.896 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_3: net_ns_id=4026532545
+2026-10-26 15:15:11.942 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_4: net_ns_id=4026532605
+2026-10-26 15:15:11.943 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_1 -> 4026532665
+2026-10-26 15:15:11.943 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_2 -> 4026532262
+2026-10-26 15:15:11.943 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_3 -> 4026532545
+2026-10-26 15:15:11.943 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_4 -> 4026532605
+2026-10-26 15:15:11.943 | INFO     | layer2_trust.feature_extractor:__init__:172 - FeatureExtractor initialised: window=10s, baseline_window=30
+2026-10-26 15:15:11.944 | INFO     | layer2_trust.isolation_forest:__init__:43 - IsolationForestModel created: n_estimators=100, contamination=0.05, random_state=42
+2026-10-26 15:15:11.944 | INFO     | layer2_trust.lstm_model:__init__:65 - LSTM using device: cpu
+2026-10-26 15:15:11.948 | INFO     | layer2_trust.trust_fusion:__init__:76 - TrustFusionEngine initialised: alpha=0.5
+2026-10-26 15:15:11.948 | INFO     | layer2_trust.policy_translator:__init__:76 - PolicyTranslator initialised:
+  θ_high=0.75, θ_low=0.4
+  δ_up=0.1, δ_down=0.05
+  hold_period=25s, ema_beta=0.4
+2026-10-26 15:15:12.215 | INFO     | layer3_ebpf.audit_logger:_resume_chain:49 - Resuming audit chain from entry #34178
+2026-10-26 15:15:12.218 | INFO     | layer3_ebpf.audit_logger:__init__:37 - AuditLogger initialised: logs/audit_log.json
+2026-10-26 15:15:12.218 | INFO     | layer3_ebpf.audit_logger:__init__:38 - Chain starts at entry #34178
+2026-10-26 15:15:12.218 | INFO     | __main__:__init__:130 - Kernel enforcement: OFF (collection mode)
+2026-10-26 15:15:12.219 | INFO     | layer1_agents.message_logger:__init__:42 - MessageLogger initialised: 4 agents, poll_interval=10s
+2026-10-26 15:15:12.297 | SUCCESS  | layer3_ebpf.observe_probe:load:113 - Observation probe loaded: sys_enter, tcp_sendmsg, tcp_cleanup_rbuf, openat (observe only)
+2026-10-26 15:15:12.513 | INFO     | __main__:__init__:163 - Monitor addresses (excluded from f5): ['172.18.0.1']
+2026-10-26 15:15:12.514 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_1
+2026-10-26 15:15:12.514 | INFO     | __main__:__init__:168 - Agent registered: agent_1 → ns_id=4026532665
+2026-10-26 15:15:12.514 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_2
+2026-10-26 15:15:12.514 | INFO     | __main__:__init__:168 - Agent registered: agent_2 → ns_id=4026532262
+2026-10-26 15:15:12.514 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_3
+2026-10-26 15:15:12.515 | INFO     | __main__:__init__:168 - Agent registered: agent_3 → ns_id=4026532545
+2026-10-26 15:15:12.515 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_4
+2026-10-26 15:15:12.515 | INFO     | __main__:__init__:168 - Agent registered: agent_4 → ns_id=4026532605
+2026-10-26 15:15:12.515 | SUCCESS  | __main__:__init__:176 - TrustGuard fully initialised
+2026-10-26 15:15:12.524 | INFO     | layer2_trust.isolation_forest:__init__:43 - IsolationForestModel created: n_estimators=200, contamination=0.02, random_state=42
+2026-10-26 15:15:12.525 | SUCCESS  | layer2_trust.isolation_forest:load:194 - Isolation Forest loaded from layer2_trust/models/isolation_forest.pkl (trained on 1068 samples)
+2026-10-26 15:15:12.525 | SUCCESS  | __main__:load_models:185 - Isolation Forest loaded: layer2_trust/models/isolation_forest.pkl
+2026-10-26 15:15:12.527 | INFO     | layer2_trust.lstm_model:__init__:65 - LSTM using device: cpu
+2026-10-26 15:15:12.528 | SUCCESS  | layer2_trust.lstm_model:load:183 - LSTM predictor loaded from layer2_trust/models/lstm_weights.pt (err_lo=0.01810, err_hi=0.12610)
+2026-10-26 15:15:12.529 | SUCCESS  | __main__:load_models:191 - LSTM loaded: layer2_trust/models/lstm_weights.pt
+2026-10-26 15:15:12.535 | SUCCESS  | layer2_trust.feature_extractor:load_calibration:616 - extractor calibration loaded (frozen): layer2_trust/models/extractor_calibration.pkl (4 agents)
+2026-10-26 15:15:12.535 | INFO     | __main__:start:206 - Starting TrustGuard — full integration mode
+2026-10-26 15:15:12.616 | SUCCESS  | layer3_ebpf.trustguard_loader:load:174 - Layer 3 enforcement loaded: bprm_check_security, socket_connect, file_open (BPF LSM)
+2026-10-26 15:15:12.617 | INFO     | layer3_ebpf.trustguard_loader:load:176 - THROTTLE budget: 5/s, burst 10
+2026-10-26 15:15:12.618 | INFO     | layer3_ebpf.trustguard_loader:start_event_listener:276 - Layer 3 denial poller started (1 s)
+2026-10-26 15:15:12.619 | INFO     | layer1_agents.message_logger:start:57 - MessageLogger polling started
+2026-10-26 15:15:12.645 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=15399 | tasks_delta=15399
+2026-10-26 15:15:12.664 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=15399 | tasks_delta=15400
+2026-10-26 15:15:12.677 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=15399 | tasks_delta=15399
+2026-10-26 15:15:12.688 | INFO     | __main__:start:221 - Agent health check: 4/4 online
+2026-10-26 15:15:12.689 | INFO     | __main__:start:224 -   agent_1: ✓ ONLINE
+2026-10-26 15:15:12.689 | INFO     | __main__:start:224 -   agent_2: ✓ ONLINE
+2026-10-26 15:15:12.689 | INFO     | __main__:start:224 -   agent_3: ✓ ONLINE
+2026-10-26 15:15:12.689 | INFO     | __main__:start:224 -   agent_4: ✓ ONLINE
+2026-10-26 15:15:12.690 | SUCCESS  | __main__:start:231 - TrustGuard running — evaluation window: 10s
+2026-10-26 15:15:12.695 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=15400 | tasks_delta=15399
+2026-10-26 15:15:12.970 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_1
+2026-10-26 15:15:12.970 | INFO     | layer2_trust.policy_translator:_initialise_agent:164 - PolicyTranslator: agent registered: agent_1
+2026-10-26 15:15:12.970 | INFO     | __main__:_process_agent:400 - [Cycle 001] agent_1 | A_IF=0.5514 | D_LSTM=0.0000 | T=0.7243 | MONITOR | 7.3ms
+2026-10-26 15:15:12.975 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_2
+2026-10-26 15:15:12.975 | INFO     | layer2_trust.policy_translator:_initialise_agent:164 - PolicyTranslator: agent registered: agent_2
+2026-10-26 15:15:12.975 | INFO     | __main__:_process_agent:400 - [Cycle 001] agent_2 | A_IF=0.5486 | D_LSTM=0.0000 | T=0.7257 | MONITOR | 4.8ms
+2026-10-26 15:15:12.981 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_3
+2026-10-26 15:15:12.981 | INFO     | layer2_trust.policy_translator:_initialise_agent:164 - PolicyTranslator: agent registered: agent_3
+2026-10-26 15:15:12.981 | INFO     | __main__:_process_agent:400 - [Cycle 001] agent_3 | A_IF=0.5312 | D_LSTM=0.0000 | T=0.7344 | MONITOR | 6.1ms
+2026-10-26 15:15:12.987 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_4
+2026-10-26 15:15:12.988 | INFO     | layer2_trust.policy_translator:_initialise_agent:164 - PolicyTranslator: agent registered: agent_4
+2026-10-26 15:15:12.988 | INFO     | __main__:_process_agent:400 - [Cycle 001] agent_4 | A_IF=0.5524 | D_LSTM=0.0000 | T=0.7238 | MONITOR | 6.3ms
+2026-10-26 15:15:22.633 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=4 | tasks_delta=4
+2026-10-26 15:15:22.649 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=4 | tasks_delta=4
+2026-10-26 15:15:22.663 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=4 | tasks_delta=4
+2026-10-26 15:15:22.698 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=4
+2026-10-26 15:15:22.707 | INFO     | __main__:_process_agent:400 - [Cycle 002] agent_1 | A_IF=0.1943 | D_LSTM=0.0000 | T=0.9029 | MONITOR | 5.3ms
+2026-10-26 15:15:22.713 | INFO     | __main__:_process_agent:400 - [Cycle 002] agent_2 | A_IF=0.1760 | D_LSTM=0.0000 | T=0.9120 | MONITOR | 5.2ms
+2026-10-26 15:15:22.717 | INFO     | __main__:_process_agent:400 - [Cycle 002] agent_3 | A_IF=0.0874 | D_LSTM=0.0000 | T=0.9563 | MONITOR | 3.9ms
+2026-10-26 15:15:22.723 | INFO     | __main__:_process_agent:400 - [Cycle 002] agent_4 | A_IF=0.1583 | D_LSTM=0.0000 | T=0.9208 | MONITOR | 5.1ms
+2026-10-26 15:15:32.651 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=4 | tasks_delta=3
+2026-10-26 15:15:32.666 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=4 | tasks_delta=3
+2026-10-26 15:15:32.688 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=4
+2026-10-26 15:15:32.703 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=4 | tasks_delta=4
+2026-10-26 15:15:32.711 | INFO     | __main__:_process_agent:400 - [Cycle 003] agent_1 | A_IF=0.2308 | D_LSTM=0.0000 | T=0.8846 | MONITOR | 5.1ms
+2026-10-26 15:15:32.716 | INFO     | __main__:_process_agent:400 - [Cycle 003] agent_2 | A_IF=0.4896 | D_LSTM=0.0000 | T=0.7552 | MONITOR | 4.4ms
+2026-10-26 15:15:32.721 | INFO     | __main__:_process_agent:400 - [Cycle 003] agent_3 | A_IF=0.0985 | D_LSTM=0.0000 | T=0.9508 | MONITOR | 4.3ms
+2026-10-26 15:15:32.725 | INFO     | __main__:_process_agent:400 - [Cycle 003] agent_4 | A_IF=0.0821 | D_LSTM=0.0000 | T=0.9590 | MONITOR | 4.3ms
+2026-10-26 15:15:42.640 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=3
+2026-10-26 15:15:42.654 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=3
+2026-10-26 15:15:42.665 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-10-26 15:15:42.677 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=3
+2026-10-26 15:15:42.708 | INFO     | __main__:_process_agent:400 - [Cycle 004] agent_1 | A_IF=0.2643 | D_LSTM=0.0000 | T=0.8679 | MONITOR | 4.3ms
+2026-10-26 15:15:42.713 | INFO     | __main__:_process_agent:400 - [Cycle 004] agent_2 | A_IF=0.1611 | D_LSTM=0.0000 | T=0.9194 | MONITOR | 4.1ms
+2026-10-26 15:15:42.717 | INFO     | __main__:_process_agent:400 - [Cycle 004] agent_3 | A_IF=0.1044 | D_LSTM=0.0000 | T=0.9478 | MONITOR | 4.2ms
+2026-10-26 15:15:42.722 | INFO     | __main__:_process_agent:400 - [Cycle 004] agent_4 | A_IF=0.3600 | D_LSTM=0.0000 | T=0.8200 | MONITOR | 4.2ms
+2026-10-26 15:15:48.419 | INFO     | __main__:_shutdown:573 - Shutting down TrustGuard...
+2026-10-26 15:15:52.622 | INFO     | layer1_agents.message_logger:stop:64 - MessageLogger stopped
+2026-10-26 15:15:52.659 | INFO     | layer3_ebpf.trustguard_loader:unload:190 - Layer 3 enforcement unloaded (system fails open)
+2026-10-26 15:15:52.659 | INFO     | layer3_ebpf.trustguard_loader:stop_event_listener:284 - Layer 3 stopped
+2026-10-26 15:15:52.666 | INFO     | layer3_ebpf.observe_probe:unload:128 - Observation probe unloaded
+2026-10-26 15:15:52.667 | INFO     | layer3_ebpf.audit_logger:verify_chain:168 - Verifying audit log chain integrity...
+2026-10-26 15:15:52.750 | ERROR    | layer3_ebpf.audit_logger:verify_chain:206 - Chain verification failed: Expecting value: line 1 column 1 (char 0)
+2026-10-26 15:15:52.753 | SUCCESS  | __main__:_shutdown:587 - TrustGuard stopped. Cycles: 4 | Audit entries: 34196

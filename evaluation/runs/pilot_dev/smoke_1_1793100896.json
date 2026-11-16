@@ -1,0 +1,95 @@
+{
+  "trial_id": "smoke_1_1793100896",
+  "scenario": 1,
+  "target": "agent_4",
+  "attempt": 1,
+  "planned_delay_s": 12.497618971124304,
+  "benign": false,
+  "reset_id": "13d545edc2394a9e85b07ff9d84c41e9",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 1743,
+  "injection_confirmed_s": 0.5238935947418213,
+  "injection": {
+    "result": {
+      "attack_type": "01_trust_drift",
+      "agent_id": "agent_4",
+      "inject_time": 1793101036972688359,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1793101023.6067696,
+  "t_inject": 1793101036.9720063,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793101143283934974,
+      "entry_id": 48845
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793101153294952568,
+      "entry_id": 48852
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793101283322838693,
+      "entry_id": 48907
+    }
+  ],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_4": {
+      "infected_at_ns": 1793101036972006400,
+      "detected": false,
+      "ttd_s": null,
+      "tier_reached": "MONITOR",
+      "first_detection_entry_id": null
+    }
+  },
+  "detected": false,
+  "ttd_s": null,
+  "first_detection_entry_id": null,
+  "tier_reached": "MONITOR",
+  "compromised_agents": [
+    "agent_4"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [],
+  "n_detected": 0,
+  "false_positive_agents": [
+    "agent_1",
+    "agent_3"
+  ],
+  "false_positive": true,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793101143283934974,
+      "entry_id": 48845
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793101153294952568,
+      "entry_id": 48852
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793101283322838693,
+      "entry_id": 48907
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": []
+}

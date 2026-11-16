@@ -1,0 +1,22 @@
+{
+  "trial_id": "smoke_7_1792965958",
+  "scenario": 7,
+  "valid": false,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1792966147.948891
+    },
+    {
+      "attempt": 2,
+      "reason": "target_escalated_before_injection",
+      "t": 1792966595.754791
+    },
+    {
+      "attempt": 3,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1792966777.9376125
+    }
+  ]
+}

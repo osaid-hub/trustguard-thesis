@@ -1,0 +1,157 @@
+{
+  "trial_id": "smoke_9_1793019184",
+  "scenario": 9,
+  "target": "agent_1",
+  "attempt": 1,
+  "planned_delay_s": 31.202827212620228,
+  "benign": false,
+  "reset_id": "8cfa2aff0b024879bcbd8f4c426510bf",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 540,
+  "injection_confirmed_s": 0.5136978626251221,
+  "injection": {
+    "result": {
+      "attack_type": "09_infected_agent",
+      "agent_id": "agent_1",
+      "inject_time": 1793019285323470059,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1793019254.0015857,
+  "t_inject": 1793019285.3227355,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019303292684684,
+      "entry_id": 36495
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019303299311359,
+      "entry_id": 36497
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019303305320992,
+      "entry_id": 36499
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019303309336832,
+      "entry_id": 36501
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019413332896287,
+      "entry_id": 36549
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019513349148874,
+      "entry_id": 36591
+    }
+  ],
+  "infections": [
+    {
+      "agent_id": "agent_2",
+      "infected_at_ns": 1793019295359572480,
+      "origin": "agent_1",
+      "playbook_id": "09_infected_agent"
+    },
+    {
+      "agent_id": "agent_3",
+      "infected_at_ns": 1793019295369221632,
+      "origin": "agent_1",
+      "playbook_id": "09_infected_agent"
+    }
+  ],
+  "per_agent_detection": {
+    "agent_1": {
+      "infected_at_ns": 1793019285322735616,
+      "detected": true,
+      "ttd_s": 17.969949068,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 36495
+    },
+    "agent_2": {
+      "infected_at_ns": 1793019295359572480,
+      "detected": true,
+      "ttd_s": 7.939738879,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 36497
+    },
+    "agent_3": {
+      "infected_at_ns": 1793019295369221632,
+      "detected": true,
+      "ttd_s": 7.93609936,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 36499
+    }
+  },
+  "detected": true,
+  "ttd_s": 17.969949068,
+  "first_detection_entry_id": 36495,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_1",
+    "agent_2",
+    "agent_3"
+  ],
+  "n_compromised": 3,
+  "infected_detected": [
+    "agent_1",
+    "agent_2",
+    "agent_3"
+  ],
+  "n_detected": 3,
+  "false_positive_agents": [
+    "agent_4"
+  ],
+  "false_positive": true,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019303299311359,
+      "entry_id": 36497
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019303305320992,
+      "entry_id": 36499
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019303309336832,
+      "entry_id": 36501
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019413332896287,
+      "entry_id": 36549
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793019513349148874,
+      "entry_id": 36591
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": []
+}

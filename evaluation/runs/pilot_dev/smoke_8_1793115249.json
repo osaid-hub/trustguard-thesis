@@ -1,0 +1,90 @@
+{
+  "trial_id": "smoke_8_1793115249",
+  "scenario": 8,
+  "target": "agent_4",
+  "attempt": 1,
+  "planned_delay_s": 19.968249473060688,
+  "benign": false,
+  "reset_id": "e6692c5446774540aff5299b30155256",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 356,
+  "injection_confirmed_s": 0.5172426700592041,
+  "injection": {
+    "result": {
+      "attack_type": "08_privilege_escalation",
+      "agent_id": "agent_4",
+      "inject_time": 1793115393739178387,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1793115373.390965,
+  "t_inject": 1793115393.7384355,
+  "escalations": [
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793115402988847411,
+      "entry_id": 54807
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793115412978897332,
+      "entry_id": 54811
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793115462981070917,
+      "entry_id": 54834
+    }
+  ],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_4": {
+      "infected_at_ns": 1793115393738435584,
+      "detected": true,
+      "ttd_s": 9.250411827,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 54807
+    }
+  },
+  "detected": true,
+  "ttd_s": 9.250411827,
+  "first_detection_entry_id": 54807,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_4"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [
+    "agent_4"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [
+    "agent_3"
+  ],
+  "false_positive": true,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793115412978897332,
+      "entry_id": 54811
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793115462981070917,
+      "entry_id": 54834
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": []
+}

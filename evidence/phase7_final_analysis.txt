@@ -1,0 +1,32 @@
+final trials saved: 200 | invalid: 1 | lockup-excluded: 1 ['smoke_8_1793717312']
+soft lockups during final: [486, 300] s
+ANALYSED: 99 attack, 99 benign
+
+cross-check TrustGuard audit vs live tiers: attack 99/99, benign 99/99
+
+=== MAIN RESULT (frozen operating points) ===
+TrustGuard (audit, PRIMARY)  TPR=0.737 [0.643, 0.814] (73/99)  FPR=0.202 [0.135, 0.292] (20/99)  TTD median 30.0s IQR [26.3, 33.4]
+Kernel-only ablation         TPR=0.525 [0.428, 0.621] (52/99)  FPR=0.131 [0.078, 0.212] (13/99)  TTD median 22.3s IQR [15.3, 33.9]
+App-only ablation            TPR=0.303 [0.221, 0.400] (30/99)  FPR=0.111 [0.063, 0.188] (11/99)  TTD median 46.8s IQR [38.8, 106.7]
+No defence                   TPR=0.000  FPR=0.000
+
+=== PAIRED McNEMAR (exact), TrustGuard audit vs ablation, same trials ===
+  vs kernel detections     : TrustGuard-only=22  kernel-only=1  p=5.7e-06
+  vs kernel false positives: TrustGuard-only=12  kernel-only=5  p=0.14
+  vs app    detections     : TrustGuard-only=51  app-only=8  p=9.1e-09
+  vs app    false positives: TrustGuard-only=17  app-only=8  p=0.11
+
+=== PER SCENARIO (detected / trials) ===
+scenario         1     2     3     4     5     6     7     8     9    10
+TrustGuard    3/10 10/10 10/10  0/10 10/10 10/10 10/10   9/9 10/10  1/10
+kernel-only   3/10 10/10  5/10  0/10  9/10  4/10 10/10   6/9  5/10  0/10
+app-only      8/10 10/10  3/10  0/10  1/10  3/10  1/10   0/9  1/10  3/10
+pilot trials: 100 attack, 99 benign
+windows: 35372 over 796 agent-trials (live-logged windows available: 35372)
+
+=== ROC / AUC (replay, θ sweep, other settings frozen; 99 attack / 99 benign) ===
+  full   AUC=0.734 | replay at frozen θ=0.91: TPR=0.737 FPR=0.202
+  kernel AUC=0.613 | replay at frozen θ=0.62: TPR=0.566 FPR=0.141
+  app    AUC=0.531 | replay at frozen θ=0.55: TPR=0.303 FPR=0.121
+
+saved: /home/trustguard/tg_evidence/phase7_final_results.json

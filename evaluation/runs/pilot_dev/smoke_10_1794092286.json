@@ -1,0 +1,22 @@
+{
+  "trial_id": "smoke_10_1794092286",
+  "scenario": 10,
+  "valid": false,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794092470.6821735
+    },
+    {
+      "attempt": 2,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794092654.71831
+    },
+    {
+      "attempt": 3,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794092836.573381
+    }
+  ]
+}

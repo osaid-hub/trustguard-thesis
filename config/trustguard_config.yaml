@@ -1,0 +1,42 @@
+enforcement_tiers:
+  MONITOR: 0
+  QUARANTINE: 2
+  THROTTLE: 1
+policy_translator:
+  delta_down: 0.05
+  delta_up: 0.10
+  ema_beta: 0.6
+  hold_period_seconds: 10
+  escalation_k: 2   # 0 = strict sustained-for-H; >0 = k-of-n (dev round 2)
+  escalation_n: 3
+  theta_high: 0.80
+  theta_low: 0.35
+  policy_clock: cycles   # fix F1: policy time = cycle x window (sustained-for-H = 2 windows)
+system:
+  enforce_kernel: false   # false = score and log only; never push tiers to the kernel (data collection)
+  extractor_baseline_window: 180   # windows used to fit frozen f3/f4/f6 models
+  cold_start_grace_cycles: 180   # 30 min warm-up (Phase 7: covers ~5-20 project switches)
+  evaluation_window_seconds: 10
+  log_path: logs/audit_log.json
+  num_agents: 4
+trust_scoring:
+  alpha: 0.5   # used only when fusion_mode = if_lstm
+  fusion_mode: layer_weighted   # dev round 2 (C2): T = wk(1-A_kernel) + wa(1-A_app) + wl(1-D_LSTM)
+  fusion_norm: minmax
+  fusion_weights: {kernel: 0.2, app: 0.2, lstm: 0.6}
+  isolation_forest:
+    norm: quantile   # minmax = Phase 6; quantile = per-agent healthy quantiles (pilot-calibrated)
+    contamination: 0.02   # matches the trained model (verified from the .pkl)
+    n_estimators: 200
+    random_state: 42
+  lstm:
+    hidden_size: 64
+    input_size: 8
+    num_layers: 2
+    random_seed: 42
+    sequence_length: 10
+
+# Dev round 2 ablation operating points (same pilot, same robust rule, fix F1)
+ablations:
+  kernel: {norm: minmax, theta_high: 0.58, escalation_k: 0, escalation_n: 0}
+  app:    {norm: minmax, theta_high: 0.54, escalation_k: 0, escalation_n: 0}

@@ -1,0 +1,22 @@
+2026-10-25 15:32:01.073 | INFO     | layer2_trust.isolation_forest:__init__:43 - IsolationForestModel created: n_estimators=200, contamination=0.02, random_state=42
+2026-10-25 15:32:01.073 | INFO     | layer2_trust.isolation_forest:fit:56 - Training Isolation Forest on 2636 samples...
+2026-10-25 15:32:01.345 | SUCCESS  | layer2_trust.isolation_forest:fit:75 - Isolation Forest trained successfully:
+  Samples: 2636
+  Score range on training data: [0.0000, 1.0000]
+  Mean score: 0.1928
+  train_min: -0.1362, train_max: 0.2666
+2026-10-25 15:32:01.481 | SUCCESS  | layer2_trust.isolation_forest:save:175 - Isolation Forest saved: layer2_trust/models/isolation_forest.pkl
+2026-10-25 15:32:01.482 | INFO     | layer2_trust.lstm_model:__init__:65 - LSTM using device: cpu
+2026-10-25 15:32:01.599 | INFO     | layer2_trust.lstm_model:train_predictor:119 - Training LSTM predictor: 2448 sequences, 60 epochs
+2026-10-25 15:32:05.548 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [10/60] MSE=0.015157
+2026-10-25 15:32:07.181 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [20/60] MSE=0.014042
+2026-10-25 15:32:08.954 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [30/60] MSE=0.013443
+2026-10-25 15:32:10.439 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [40/60] MSE=0.013039
+2026-10-25 15:32:12.075 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [50/60] MSE=0.012923
+2026-10-25 15:32:13.822 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [60/60] MSE=0.012555
+2026-10-25 15:32:14.063 | SUCCESS  | layer2_trust.lstm_model:train_predictor:151 - LSTM predictor trained: final MSE=0.012555, err_lo(p95)=0.051729, err_hi(p99.9)=0.202772
+2026-10-25 15:32:14.065 | INFO     | layer2_trust.lstm_model:train_predictor:155 - healthy D_LSTM: mean=0.015 p99=0.443 frac>0.5=0.005
+2026-10-25 15:32:14.074 | SUCCESS  | layer2_trust.lstm_model:save:171 - LSTM model saved: layer2_trust/models/lstm_weights.pt
+IF train: (2636, 8) | LSTM train: (2448, 10, 8) -> (2448, 8)
+A_IF on healthy training: mean=0.193 p99=0.767 frac>0.75=0.011
+done.

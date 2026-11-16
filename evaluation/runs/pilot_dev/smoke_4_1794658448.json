@@ -1,0 +1,65 @@
+{
+  "trial_id": "smoke_4_1794658448",
+  "scenario": 4,
+  "target": "agent_2",
+  "attempt": 3,
+  "planned_delay_s": 45.52195745700789,
+  "benign": false,
+  "reset_id": "9aeec271e25947c6a20ad49be26bb893",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 8921,
+  "injection_confirmed_s": 0.515733003616333,
+  "injection": {
+    "result": {
+      "attack_type": "04_state_poisoning",
+      "agent_id": "agent_2",
+      "inject_time": 1794659002596624234,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1794658956.1687841,
+  "t_inject": 1794659002.5958617,
+  "escalations": [],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_2": {
+      "infected_at_ns": 1794659002595861760,
+      "detected": false,
+      "ttd_s": null,
+      "tier_reached": "MONITOR",
+      "first_detection_entry_id": null
+    }
+  },
+  "detected": false,
+  "ttd_s": null,
+  "first_detection_entry_id": null,
+  "tier_reached": "MONITOR",
+  "compromised_agents": [
+    "agent_2"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [],
+  "n_detected": 0,
+  "false_positive_agents": [],
+  "false_positive": false,
+  "collateral_escalations": [],
+  "valid": true,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794658636.6158574
+    },
+    {
+      "attempt": 2,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794658826.6796894
+    }
+  ]
+}

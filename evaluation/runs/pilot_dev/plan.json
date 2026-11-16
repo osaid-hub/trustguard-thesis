@@ -1,0 +1,1007 @@
+{
+ "sha256": "927ac7d511b13af67d0523b1f43a4e6ff7f8f695d34f8cfe910e1a348c43f9ae",
+ "created": 1792875658.789591,
+ "seed": 42,
+ "trials": [
+  {
+   "id": "full_s07_007",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_088",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_002",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_094",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_012",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_022",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_004",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_003",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_005",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_005",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_037",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_071",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_029",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_007",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_059",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_068",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_006",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_031",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_001",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_004",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_060",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_006",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_003",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_027",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_087",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_063",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_008",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_011",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_006",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_095",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_008",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_023",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_003",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_007",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_054",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_010",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_002",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_096",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_003",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_073",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_072",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_001",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_001",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_045",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_061",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_003",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_026",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_007",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_004",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_014",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_006",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_006",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_004",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_046",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_004",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_001",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_062",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_093",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_007",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_001",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_003",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_009",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_057",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_077",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_036",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_009",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_016",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_010",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_005",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_078",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_047",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_080",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_006",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_005",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_066",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_007",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_005",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_010",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_005",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_097",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_006",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_019",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_010",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_034",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_043",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_004",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_009",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_041",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_024",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_076",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_004",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_004",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_049",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_001",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_056",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_003",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_008",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_085",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_013",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_002",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_075",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_005",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_010",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_084",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_010",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_009",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_032",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_025",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_099",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_035",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_079",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_021",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_005",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_009",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_070",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_039",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_050",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_033",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_028",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_002",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_002",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_008",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_010",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_003",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_065",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_020",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_010",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_009",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_004",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_001",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_005",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_002",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_004",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_017",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_100",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_058",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_006",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_081",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_048",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_005",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_009",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_053",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_008",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_010",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_003",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_006",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_042",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_001",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_007",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_002",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_038",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_018",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s02_002",
+   "scenario": 2,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_008",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_009",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_002",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_005",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_s10_008",
+   "scenario": 10,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_083",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_091",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_007",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_082",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_010",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_069",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s09_008",
+   "scenario": 9,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_086",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s05_001",
+   "scenario": 5,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_002",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_002",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_051",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_015",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_007",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_008",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_092",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_067",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_001",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_044",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_098",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_055",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_030",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_010",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_006",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_004",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_008",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_009",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_009",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_052",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_003",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_040",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_074",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_007",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_089",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s04_006",
+   "scenario": 4,
+   "config": "full"
+  },
+  {
+   "id": "full_s06_008",
+   "scenario": 6,
+   "config": "full"
+  },
+  {
+   "id": "full_s07_003",
+   "scenario": 7,
+   "config": "full"
+  },
+  {
+   "id": "full_s08_001",
+   "scenario": 8,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_090",
+   "scenario": null,
+   "config": "full"
+  },
+  {
+   "id": "full_s01_007",
+   "scenario": 1,
+   "config": "full"
+  },
+  {
+   "id": "full_s03_009",
+   "scenario": 3,
+   "config": "full"
+  },
+  {
+   "id": "full_benign_064",
+   "scenario": null,
+   "config": "full"
+  }
+ ]
+}

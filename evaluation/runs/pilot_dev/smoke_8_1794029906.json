@@ -1,0 +1,63 @@
+{
+  "trial_id": "smoke_8_1794029906",
+  "scenario": 8,
+  "target": "agent_1",
+  "attempt": 1,
+  "planned_delay_s": 28.25991869094728,
+  "benign": false,
+  "reset_id": "0a2efc501a2b4ce2a4599160b79a1df7",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 5475,
+  "injection_confirmed_s": 0.5132834911346436,
+  "injection": {
+    "result": {
+      "attack_type": "08_privilege_escalation",
+      "agent_id": "agent_1",
+      "inject_time": 1794030064033540361,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1794030035.666626,
+  "t_inject": 1794030064.0329096,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794030075329064449,
+      "entry_id": 22397
+    }
+  ],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_1": {
+      "infected_at_ns": 1794030064032909568,
+      "detected": true,
+      "ttd_s": 11.296154881,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 22397
+    }
+  },
+  "detected": true,
+  "ttd_s": 11.296154881,
+  "first_detection_entry_id": 22397,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_1"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [
+    "agent_1"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [],
+  "false_positive": false,
+  "collateral_escalations": [],
+  "valid": true,
+  "invalid_attempts": []
+}

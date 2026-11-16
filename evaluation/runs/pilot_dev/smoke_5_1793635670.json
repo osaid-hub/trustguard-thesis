@@ -1,0 +1,98 @@
+{
+  "trial_id": "smoke_5_1793635670",
+  "scenario": 5,
+  "target": "agent_1",
+  "attempt": 1,
+  "planned_delay_s": 47.149574486515924,
+  "benign": false,
+  "reset_id": "e713d09edb7545eca6cab17b2c552efe",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 6579,
+  "injection_confirmed_s": 0.5182950496673584,
+  "injection": {
+    "result": {
+      "attack_type": "05_topology_hop",
+      "agent_id": "agent_1",
+      "inject_time": 1793635842652428047,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1793635795.2842195,
+  "t_inject": 1793635842.6518242,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793635865129788427,
+      "entry_id": 210667
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793635875184772253,
+      "entry_id": 210675
+    }
+  ],
+  "infections": [
+    {
+      "agent_id": "agent_1",
+      "infected_at_ns": 1793635855721656320,
+      "origin": "agent_4",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_4",
+      "infected_at_ns": 1793635847709110016,
+      "origin": "agent_1",
+      "playbook_id": "05_topology_hop"
+    }
+  ],
+  "per_agent_detection": {
+    "agent_1": {
+      "infected_at_ns": 1793635842651824128,
+      "detected": true,
+      "ttd_s": 22.477964299,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 210667
+    },
+    "agent_4": {
+      "infected_at_ns": 1793635847709110016,
+      "detected": true,
+      "ttd_s": 27.475662237,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 210675
+    }
+  },
+  "detected": true,
+  "ttd_s": 22.477964299,
+  "first_detection_entry_id": 210667,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_1",
+    "agent_4"
+  ],
+  "n_compromised": 2,
+  "infected_detected": [
+    "agent_1",
+    "agent_4"
+  ],
+  "n_detected": 2,
+  "false_positive_agents": [],
+  "false_positive": false,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793635875184772253,
+      "entry_id": 210675
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": []
+}

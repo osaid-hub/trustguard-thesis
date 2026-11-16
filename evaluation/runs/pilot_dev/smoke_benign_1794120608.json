@@ -1,0 +1,54 @@
+{
+  "trial_id": "smoke_benign_1794120608",
+  "scenario": null,
+  "target": null,
+  "attempt": 3,
+  "planned_delay_s": 48.254221249463754,
+  "benign": true,
+  "reset_id": "d12fad23934f4c91b37aebdff3e89056",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 3512,
+  "injection": {},
+  "t_ready": 1794121105.9780066,
+  "t_inject": null,
+  "escalations": [
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794121327899694766,
+      "entry_id": 14425
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794121378451312135,
+      "entry_id": 14445
+    }
+  ],
+  "infections": [],
+  "false_positive_agents": [
+    "agent_1",
+    "agent_2"
+  ],
+  "detected": false,
+  "false_positive": true,
+  "valid": true,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794120794.2881644
+    },
+    {
+      "attempt": 2,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794120975.5950582
+    }
+  ]
+}

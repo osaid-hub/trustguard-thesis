@@ -1,0 +1,6 @@
+agent_4 netns=4026532595  orchestrator=172.18.0.5  throttle: 5/s burst 10
+A) MONITOR : 100 connects -> denied: 0   (expect 0)
+B) THROTTLE: 200 connects in ~11 s -> denied: 130, allowed: 70
+   expected allowed ~ burst + rate*duration = 10 + 5*11 = ~65 (50..80 is fine)
+C) back to MONITOR: 40 connects -> new denials: 0   (expect 0)
+== cleaned up (programs detached)

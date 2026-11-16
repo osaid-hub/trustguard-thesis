@@ -1,0 +1,116 @@
+{
+ "rule": "(prereg_final_round2.md; implemented in tools/round2_final_analysis.py l.258-263):\n  condition (a) McNemar on detections significant at Bonferroni alpha (p < 0.0125) AND tg_only > other_only\n  condition (b) TrustGuard - ablation out-of-bag TPR difference at matched FPR <= 10% has 95% CI lower bound > 0\n  SUPPORTED if (a) and (b); PARTIALLY SUPPORTED if exactly one; NOT SUPPORTED if neither.\nH1 = vs kernel-only (AgentSight-like stand-in), H2 = vs app-only. Segments 1+3 is a post-hoc sensitivity\nanalysis (not pre-registered). Every verdict is asserted equal to the file's own `hypotheses` entry.",
+ "alpha": 0.0125,
+ "script": "tools/hypothesis_table.py",
+ "script_sha256": "ead3ad8148cf8727f932ad49ceb666d4031558a18406c2f582f160791a60e29f",
+ "sources_sha256": {
+  "repl_results.json": "71bf35fb562a865c980efc1b15ff274b47a8390bd11596b25a67e122e6f152d1",
+  "round2_final_results.json": "baff4d03eeb12aef32bfd162364db6cc13fe4a3a5cadfe2a24906611695199e3",
+  "round2_sensitivity_seg13.json": "02354d68616631da22e544f8fac7beb8ee08fbf28ddaff6f7b9bc4485c432736"
+ },
+ "created_utc": "2026-11-16T21:43:09Z",
+ "rows": [
+  {
+   "run": "replication (pre-registered, headline)",
+   "file": "repl_results.json",
+   "hypothesis": "H1",
+   "vs": "kernel-only",
+   "mcnemar_tg_only": 23,
+   "mcnemar_other_only": 2,
+   "mcnemar_p": 1.9431114196777344e-05,
+   "cond_a_mcnemar": true,
+   "matched10_diff": 0.2262927700900554,
+   "matched10_ci": [
+    0.06060606060606066,
+    0.3783783783783784
+   ],
+   "cond_b_matched10": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "run": "replication (pre-registered, headline)",
+   "file": "repl_results.json",
+   "hypothesis": "H2",
+   "vs": "app-only",
+   "mcnemar_tg_only": 47,
+   "mcnemar_other_only": 4,
+   "mcnemar_p": 2.4163071543625847e-10,
+   "cond_a_mcnemar": true,
+   "matched10_diff": 0.4071313387243101,
+   "matched10_ci": [
+    0.20000000000000007,
+    0.625
+   ],
+   "cond_b_matched10": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "run": "497-trial run (pre-registered)",
+   "file": "round2_final_results.json",
+   "hypothesis": "H1",
+   "vs": "kernel-only",
+   "mcnemar_tg_only": 59,
+   "mcnemar_other_only": 6,
+   "mcnemar_p": 4.964650327128616e-12,
+   "cond_a_mcnemar": true,
+   "matched10_diff": 0.22795051378486536,
+   "matched10_ci": [
+    0.09890109890109888,
+    0.3516483516483516
+   ],
+   "cond_b_matched10": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "run": "497-trial run (pre-registered)",
+   "file": "round2_final_results.json",
+   "hypothesis": "H2",
+   "vs": "app-only",
+   "mcnemar_tg_only": 128,
+   "mcnemar_other_only": 11,
+   "mcnemar_p": 1.9582705465490264e-26,
+   "cond_a_mcnemar": true,
+   "matched10_diff": 0.29081417744671456,
+   "matched10_ci": [
+    0.1325135707665828,
+    0.43481729879740966
+   ],
+   "cond_b_matched10": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "run": "segments 1+3 (post-hoc sensitivity)",
+   "file": "round2_sensitivity_seg13.json",
+   "hypothesis": "H1",
+   "vs": "kernel-only",
+   "mcnemar_tg_only": 52,
+   "mcnemar_other_only": 5,
+   "mcnemar_p": 6.401865149108231e-11,
+   "cond_a_mcnemar": true,
+   "matched10_diff": 0.1878985694486004,
+   "matched10_ci": [
+    0.0821917808219178,
+    0.3014014059120402
+   ],
+   "cond_b_matched10": true,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "run": "segments 1+3 (post-hoc sensitivity)",
+   "file": "round2_sensitivity_seg13.json",
+   "hypothesis": "H2",
+   "vs": "app-only",
+   "mcnemar_tg_only": 96,
+   "mcnemar_other_only": 11,
+   "mcnemar_p": 4.300826607582504e-18,
+   "cond_a_mcnemar": true,
+   "matched10_diff": 0.39375105168254576,
+   "matched10_ci": [
+    0.2658227848101266,
+    0.513157894736842
+   ],
+   "cond_b_matched10": true,
+   "verdict": "SUPPORTED"
+  }
+ ]
+}

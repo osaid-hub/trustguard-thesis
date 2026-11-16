@@ -1,0 +1,83 @@
+=== 1. TRIALS ===
+saved 500 | invalid 3 ['smoke_10_1794092286', 'smoke_benign_1794014594', 'smoke_benign_1794090936']
+soft lockups since start: 40 [55, 67, 67, 21, 21, 21, 21, 36, 89, 533, 533, 533, 533, 266, 55, 22, 252, 23, 23, 90, 90, 216, 216, 166, 197, 103, 103, 103, 103, 632, 22, 22, 22, 22, 153, 536, 536, 536, 23, 179] s (journal boots listed: 35) | lockup-excluded 0 []
+ANALYSED: 249 attack, 248 benign | per scenario: S1:25, S2:25, S3:25, S4:25, S5:25, S6:25, S7:25, S8:25, S9:25, S10:24
+
+cross-check TrustGuard audit vs live tiers: attack 248/249, benign 248/248
+
+=== 2. PRIMARY RESULT (frozen operating points; TrustGuard = audit log, ablations = live tiers) ===
+  TrustGuard   TP 182/249 TPR 0.731 [0.673,0.782] | FP  41/248 FPR 0.165 [0.124,0.217] | P 0.816 F1 0.771 | TTD(inj) median 21.7s
+  Kernel-only  TP 129/249 TPR 0.518 [0.456,0.579] | FP  50/248 FPR 0.202 [0.156,0.256] | P 0.721 F1 0.603 | TTD(inj) median 23.3s
+  App-only     TP  65/249 TPR 0.261 [0.210,0.319] | FP  21/248 FPR 0.085 [0.056,0.126] | P 0.756 F1 0.388 | TTD(inj) median 53.3s
+  No defence   TP 0 | FP 0
+
+  exact McNemar, TrustGuard vs ablation (same trials), Bonferroni alpha = 0.0125:
+    vs Kernel-only  detections      : TG-only  59  kernel-only   6  p = 5e-12  *
+    vs Kernel-only  false_positives : TG-only   5  kernel-only  14  p = 0.064
+    vs App-only     detections      : TG-only 128  app-only  11  p = 2e-26  *
+    vs App-only     false_positives : TG-only  28  app-only   8  p = 0.0012  *
+
+  TrustGuard highest tier: detections THROTTLE 160 / QUARANTINE 22 | false positives THROTTLE 41 / QUARANTINE 0
+
+  per scenario (detected / trials):
+                    S1     S2     S3     S4     S5     S6     S7     S8     S9    S10
+    TrustGuard    8/25  25/25  22/25   3/25  25/25  24/25  22/25  25/25  25/25   3/24
+    Kernel-only   3/25  25/25  14/25   2/25  25/25   8/25  25/25  16/25  10/25   1/24
+    App-only     13/25  25/25   4/25   0/25   2/25   7/25   0/25   2/25  10/25   2/24
+
+  TrustGuard false positives: {'n': 41, 'onset_lt60': 14, 'onset_60_180': 15, 'onset_ge180': 12, 'agents': {'agent_4': 9, 'agent_2': 10, 'agent_1': 27, 'agent_3': 18}, 'also_kernel': 36, 'also_app': 13, 'also_both': 11, 'tg_only': 3}
+
+loading replay ...
+replaying TrustGuard over 81 thresholds ...
+   replay at frozen θ=0.8: TP 183 FP 41 | live TP 182 FP 41 | trial agreement 248/249, 248/248
+replaying Kernel-only over 81 thresholds ...
+   replay at frozen θ=0.58: TP 129 FP 50 | live TP 129 FP 50 | trial agreement 249/249, 248/248
+replaying App-only over 81 thresholds ...
+   replay at frozen θ=0.54: TP 65 FP 22 | live TP 65 FP 21 | trial agreement 249/249, 247/248
+
+=== 4. TPR AT MATCHED FPR (out-of-bag bootstrap, 2000 resamples, seed 20261110) ===
+ FPR <= 5%
+   TrustGuard   apparent TPR 0.414 | OOB TPR 0.395 [0.261,0.522] at OOB FPR 0.049
+   Kernel-only  apparent TPR 0.277 | OOB TPR 0.265 [0.179,0.356] at OOB FPR 0.050
+   App-only     apparent TPR 0.225 | OOB TPR 0.208 [0.126,0.297] at OOB FPR 0.047
+   TG - Kernel-only  +0.130  95% CI [+0.011, +0.234]  (share <= 0: 0.018)
+   TG - App-only     +0.187  95% CI [+0.034, +0.326]  (share <= 0: 0.007)
+ FPR <= 10%
+   TrustGuard   apparent TPR 0.558 | OOB TPR 0.554 [0.402,0.693] at OOB FPR 0.096
+   Kernel-only  apparent TPR 0.313 | OOB TPR 0.326 [0.239,0.424] at OOB FPR 0.094
+   App-only     apparent TPR 0.261 | OOB TPR 0.263 [0.188,0.344] at OOB FPR 0.091
+   TG - Kernel-only  +0.228  95% CI [+0.099, +0.352]  (share <= 0: 0.000)
+   TG - App-only     +0.291  95% CI [+0.133, +0.435]  (share <= 0: 0.000)
+ FPR <= 15%
+   TrustGuard   apparent TPR 0.699 | OOB TPR 0.686 [0.558,0.792] at OOB FPR 0.144
+   Kernel-only  apparent TPR 0.406 | OOB TPR 0.414 [0.296,0.552] at OOB FPR 0.152
+   App-only     apparent TPR 0.313 | OOB TPR 0.323 [0.228,0.429] at OOB FPR 0.142
+   TG - Kernel-only  +0.273  95% CI [+0.162, +0.380]  (share <= 0: 0.000)
+   TG - App-only     +0.363  95% CI [+0.213, +0.494]  (share <= 0: 0.000)
+ FPR <= 20%
+   TrustGuard   apparent TPR 0.739 | OOB TPR 0.735 [0.651,0.812] at OOB FPR 0.187
+   Kernel-only  apparent TPR 0.514 | OOB TPR 0.514 [0.381,0.640] at OOB FPR 0.198
+   App-only     apparent TPR 0.386 | OOB TPR 0.384 [0.284,0.489] at OOB FPR 0.188
+   TG - Kernel-only  +0.222  95% CI [+0.110, +0.344]  (share <= 0: 0.000)
+   TG - App-only     +0.351  95% CI [+0.231, +0.465]  (share <= 0: 0.000)
+
+=== 5. TRIAL-LEVEL AUC (score = 1 - min 3-window rolling trust), bootstrap 95% CI ===
+   TrustGuard   AUC 0.822 [0.782, 0.859]
+   Kernel-only  AUC 0.747 [0.701, 0.788]
+   App-only     AUC 0.565 [0.512, 0.615]
+   TG - Kernel-only  ΔAUC +0.075  95% CI [+0.048, +0.102]  (share <= 0: 0.000)
+   TG - App-only     ΔAUC +0.256  95% CI [+0.197, +0.311]  (share <= 0: 0.000)
+
+=== 6. TIME-TO-DETECTION (live tiers) ===
+   TrustGuard   from INJECTION median 21.7s IQR [17.6,28.9] mean 32.0 (<=30s 139, <=60s 171) | from INFECTION median 20.4s
+   Kernel-only  from INJECTION median 23.3s IQR [17.9,30.1] mean 31.7 (<=30s 96, <=60s 121) | from INFECTION median 22.3s
+   App-only     from INJECTION median 53.3s IQR [45.2,95.4] mean 80.0 (<=30s 6, <=60s 36) | from INFECTION median 53.2s
+   TrustGuard per scenario (median from injection): S1:148s, S2:40s, S3:20s, S4:75s, S5:17s, S6:19s, S7:30s, S8:18s, S9:25s, S10:153s
+
+=== 7. PRE-REGISTERED HYPOTHESIS DECISIONS ===
+   H1 (vs Kernel-only): McNemar detections OK (p=5e-12) | matched FPR<=10% diff +0.228 CI [+0.099,+0.352] OK  ->  SUPPORTED
+   H2 (vs App-only): McNemar detections OK (p=2e-26) | matched FPR<=10% diff +0.291 CI [+0.133,+0.435] OK  ->  SUPPORTED
+   H3: decided from the overhead re-measurement (separate step)
+saved: /home/trustguard/tg_evidence/round2_final_results.json
+
+saved: /home/trustguard/tg_evidence/round2_final_results.json

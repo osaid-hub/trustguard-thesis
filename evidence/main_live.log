@@ -1,0 +1,218 @@
+2026-11-05 20:12:52.463 | INFO     | __main__:<module>:714 - ============================================================
+2026-11-05 20:12:52.464 | INFO     | __main__:<module>:715 - TrustGuard — Integrated eBPF Multi-Agent Trust Framework
+2026-11-05 20:12:52.465 | INFO     | __main__:<module>:716 - MACS999 — Syed Mohammad Osaid Gilani — 7892883
+2026-11-05 20:12:52.465 | INFO     | __main__:<module>:717 - ============================================================
+2026-11-05 20:12:52.468 | INFO     | __main__:<module>:722 - Resolving container namespace IDs...
+2026-11-05 20:12:52.517 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_1: net_ns_id=4026532537
+2026-11-05 20:12:52.570 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_2: net_ns_id=4026532595
+2026-11-05 20:12:52.634 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_3: net_ns_id=4026532711
+2026-11-05 20:12:52.683 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_4: net_ns_id=4026532653
+2026-11-05 20:12:52.684 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_1 -> 4026532537
+2026-11-05 20:12:52.684 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_2 -> 4026532595
+2026-11-05 20:12:52.684 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_3 -> 4026532711
+2026-11-05 20:12:52.684 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_4 -> 4026532653
+2026-11-05 20:12:52.687 | INFO     | layer2_trust.feature_extractor:__init__:172 - FeatureExtractor initialised: window=10s, baseline_window=180
+2026-11-05 20:12:52.687 | INFO     | layer2_trust.isolation_forest:__init__:56 - IsolationForestModel created: n_estimators=100, contamination=0.05, random_state=42
+2026-11-05 20:12:52.688 | INFO     | layer2_trust.lstm_model:__init__:65 - LSTM using device: cpu
+2026-11-05 20:12:52.690 | INFO     | layer2_trust.trust_fusion:__init__:76 - TrustFusionEngine initialised: alpha=0.5
+2026-11-05 20:12:52.690 | INFO     | layer2_trust.policy_translator:__init__:102 - PolicyTranslator initialised:
+  θ_high=0.91, θ_low=0.35
+  δ_up=0.1, δ_down=0.05
+  hold_period=10s, ema_beta=0.6
+  escalation rule: k-of-n (3/5)
+2026-11-05 20:12:52.714 | INFO     | layer2_trust.policy_translator:__init__:102 - PolicyTranslator initialised:
+  θ_high=0.62, θ_low=0.35
+  δ_up=0.1, δ_down=0.05
+  hold_period=10s, ema_beta=0.6
+  escalation rule: sustained-for-H
+2026-11-05 20:12:52.714 | INFO     | layer2_trust.policy_translator:__init__:102 - PolicyTranslator initialised:
+  θ_high=0.55, θ_low=0.35
+  δ_up=0.1, δ_down=0.05
+  hold_period=10s, ema_beta=0.6
+  escalation rule: k-of-n (2/4)
+2026-11-05 20:12:52.851 | INFO     | layer3_ebpf.audit_logger:_resume_chain:49 - Resuming audit chain from entry #225
+2026-11-05 20:12:52.867 | INFO     | layer3_ebpf.audit_logger:__init__:37 - AuditLogger initialised: logs/audit_log.json
+2026-11-05 20:12:52.868 | INFO     | layer3_ebpf.audit_logger:__init__:38 - Chain starts at entry #225
+2026-11-05 20:12:52.868 | INFO     | __main__:__init__:163 - Kernel enforcement: OFF (collection mode)
+2026-11-05 20:12:52.868 | INFO     | layer1_agents.message_logger:__init__:42 - MessageLogger initialised: 4 agents, poll_interval=10s
+2026-11-05 20:12:52.929 | SUCCESS  | layer3_ebpf.observe_probe:load:113 - Observation probe loaded: sys_enter, tcp_sendmsg, tcp_cleanup_rbuf, openat (observe only)
+2026-11-05 20:12:53.143 | INFO     | __main__:__init__:196 - Monitor addresses (excluded from f5): ['172.18.0.1']
+2026-11-05 20:12:53.143 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_1
+2026-11-05 20:12:53.143 | INFO     | __main__:__init__:201 - Agent registered: agent_1 → ns_id=4026532537
+2026-11-05 20:12:53.143 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_2
+2026-11-05 20:12:53.143 | INFO     | __main__:__init__:201 - Agent registered: agent_2 → ns_id=4026532595
+2026-11-05 20:12:53.144 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_3
+2026-11-05 20:12:53.144 | INFO     | __main__:__init__:201 - Agent registered: agent_3 → ns_id=4026532711
+2026-11-05 20:12:53.144 | INFO     | layer2_trust.feature_extractor:register_agent:189 - Agent registered: agent_4
+2026-11-05 20:12:53.144 | INFO     | __main__:__init__:201 - Agent registered: agent_4 → ns_id=4026532653
+2026-11-05 20:12:53.145 | SUCCESS  | __main__:__init__:209 - TrustGuard fully initialised
+2026-11-05 20:12:53.150 | INFO     | layer2_trust.isolation_forest:__init__:56 - IsolationForestModel created: n_estimators=200, contamination=0.02, random_state=42
+2026-11-05 20:12:53.150 | SUCCESS  | layer2_trust.isolation_forest:load:209 - Isolation Forest loaded from layer2_trust/models/isolation_forest.pkl (trained on 5764 samples; quantiles: yes)
+2026-11-05 20:12:53.150 | SUCCESS  | __main__:load_models:226 - Isolation Forest loaded: layer2_trust/models/isolation_forest.pkl
+2026-11-05 20:12:53.152 | INFO     | layer2_trust.isolation_forest:set_norm_mode:125 - IsolationForest normalisation: quantile (p95.0->0, p99.5->1, 4 per-agent)
+2026-11-05 20:12:53.153 | INFO     | layer2_trust.lstm_model:__init__:65 - LSTM using device: cpu
+2026-11-05 20:12:53.155 | SUCCESS  | layer2_trust.lstm_model:load:183 - LSTM predictor loaded from layer2_trust/models/lstm_weights.pt (err_lo=0.02296, err_hi=0.11985)
+2026-11-05 20:12:53.155 | SUCCESS  | __main__:load_models:234 - LSTM loaded: layer2_trust/models/lstm_weights.pt
+2026-11-05 20:12:53.185 | SUCCESS  | layer2_trust.feature_extractor:load_calibration:616 - extractor calibration loaded (frozen): layer2_trust/models/extractor_calibration.pkl (4 agents)
+2026-11-05 20:12:53.185 | INFO     | __main__:start:249 - Starting TrustGuard — full integration mode
+2026-11-05 20:12:53.245 | SUCCESS  | layer3_ebpf.trustguard_loader:load:174 - Layer 3 enforcement loaded: bprm_check_security, socket_connect, file_open (BPF LSM)
+2026-11-05 20:12:53.246 | INFO     | layer3_ebpf.trustguard_loader:load:176 - THROTTLE budget: 5/s, burst 10
+2026-11-05 20:12:53.246 | INFO     | layer3_ebpf.trustguard_loader:start_event_listener:276 - Layer 3 denial poller started (1 s)
+2026-11-05 20:12:53.247 | INFO     | layer1_agents.message_logger:start:57 - MessageLogger polling started
+2026-11-05 20:12:53.264 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=406 | tasks_delta=388
+2026-11-05 20:12:53.276 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=406 | tasks_delta=386
+2026-11-05 20:12:53.288 | INFO     | __main__:start:264 - Agent health check: 4/4 online
+2026-11-05 20:12:53.288 | INFO     | __main__:start:267 -   agent_1: ✓ ONLINE
+2026-11-05 20:12:53.289 | INFO     | __main__:start:267 -   agent_2: ✓ ONLINE
+2026-11-05 20:12:53.289 | INFO     | __main__:start:267 -   agent_3: ✓ ONLINE
+2026-11-05 20:12:53.289 | INFO     | __main__:start:267 -   agent_4: ✓ ONLINE
+2026-11-05 20:12:53.289 | SUCCESS  | __main__:start:274 - TrustGuard running — evaluation window: 10s
+2026-11-05 20:12:53.290 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=405 | tasks_delta=387
+2026-11-05 20:12:53.311 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=405 | tasks_delta=400
+2026-11-05 20:12:53.492 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_1
+2026-11-05 20:12:53.492 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_1
+2026-11-05 20:12:53.495 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_1
+2026-11-05 20:12:53.497 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_1
+2026-11-05 20:12:53.497 | INFO     | __main__:_process_agent:452 - [Cycle 001] agent_1 | A_IF=0.5297 | D_LSTM=0.0000 | T=0.7352 | MONITOR | 13.7ms
+2026-11-05 20:12:53.503 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_2
+2026-11-05 20:12:53.503 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_2
+2026-11-05 20:12:53.507 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_2
+2026-11-05 20:12:53.509 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_2
+2026-11-05 20:12:53.509 | INFO     | __main__:_process_agent:452 - [Cycle 001] agent_2 | A_IF=0.6044 | D_LSTM=0.0000 | T=0.6978 | MONITOR | 11.7ms
+2026-11-05 20:12:53.516 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_3
+2026-11-05 20:12:53.516 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_3
+2026-11-05 20:12:53.518 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_3
+2026-11-05 20:12:53.521 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_3
+2026-11-05 20:12:53.521 | INFO     | __main__:_process_agent:452 - [Cycle 001] agent_3 | A_IF=0.6684 | D_LSTM=0.0000 | T=0.6658 | MONITOR | 11.7ms
+2026-11-05 20:12:53.528 | INFO     | layer2_trust.lstm_model:update_history:88 - LSTM: initialised history for agent_4
+2026-11-05 20:12:53.528 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_4
+2026-11-05 20:12:53.531 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_4
+2026-11-05 20:12:53.533 | INFO     | layer2_trust.policy_translator:_initialise_agent:214 - PolicyTranslator: agent registered: agent_4
+2026-11-05 20:12:53.533 | INFO     | __main__:_process_agent:452 - [Cycle 001] agent_4 | A_IF=0.4754 | D_LSTM=0.0000 | T=0.7623 | MONITOR | 12.5ms
+2026-11-05 20:13:03.289 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=4
+2026-11-05 20:13:03.318 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=4
+2026-11-05 20:13:03.326 | INFO     | __main__:_process_agent:452 - [Cycle 002] agent_1 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 29.9ms
+2026-11-05 20:13:03.340 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:03.354 | INFO     | __main__:_process_agent:452 - [Cycle 002] agent_2 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 27.2ms
+2026-11-05 20:13:03.366 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:03.378 | INFO     | __main__:_process_agent:452 - [Cycle 002] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 23.8ms
+2026-11-05 20:13:03.398 | INFO     | __main__:_process_agent:452 - [Cycle 002] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 20.2ms
+2026-11-05 20:13:13.265 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=2
+2026-11-05 20:13:13.279 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=2
+2026-11-05 20:13:13.288 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:13.297 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:13.309 | INFO     | __main__:_process_agent:452 - [Cycle 003] agent_1 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 9.5ms
+2026-11-05 20:13:13.318 | INFO     | __main__:_process_agent:452 - [Cycle 003] agent_2 | A_IF=0.8650 | D_LSTM=0.0000 | T=0.5675 | MONITOR | 8.5ms
+2026-11-05 20:13:13.327 | INFO     | __main__:_process_agent:452 - [Cycle 003] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 8.9ms
+2026-11-05 20:13:13.335 | INFO     | __main__:_process_agent:452 - [Cycle 003] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 8.5ms
+2026-11-05 20:13:23.270 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=4
+2026-11-05 20:13:23.281 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:23.293 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=4 | tasks_delta=4
+2026-11-05 20:13:23.312 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=4 | tasks_delta=3
+2026-11-05 20:13:23.314 | INFO     | __main__:_process_agent:452 - [Cycle 004] agent_1 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 12.2ms
+2026-11-05 20:13:23.325 | INFO     | __main__:_process_agent:452 - [Cycle 004] agent_2 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 11.1ms
+2026-11-05 20:13:23.334 | INFO     | __main__:_process_agent:452 - [Cycle 004] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 9.2ms
+2026-11-05 20:13:23.344 | INFO     | __main__:_process_agent:452 - [Cycle 004] agent_4 | A_IF=0.2927 | D_LSTM=0.0000 | T=0.8537 | MONITOR | 9.2ms
+2026-11-05 20:13:33.273 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:33.293 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:33.309 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:33.316 | INFO     | __main__:_process_agent:452 - [Cycle 005] agent_1 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 15.6ms
+2026-11-05 20:13:33.325 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:33.329 | INFO     | __main__:_process_agent:452 - [Cycle 005] agent_2 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 12.9ms
+2026-11-05 20:13:33.338 | INFO     | __main__:_process_agent:452 - [Cycle 005] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 9.3ms
+2026-11-05 20:13:33.348 | INFO     | __main__:_process_agent:452 - [Cycle 005] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 9.1ms
+2026-11-05 20:13:43.285 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:43.297 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:43.308 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:43.314 | INFO     | __main__:_process_agent:452 - [Cycle 006] agent_1 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 13.0ms
+2026-11-05 20:13:43.324 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=4
+2026-11-05 20:13:43.330 | INFO     | __main__:_process_agent:452 - [Cycle 006] agent_2 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 15.7ms
+2026-11-05 20:13:43.339 | INFO     | __main__:_process_agent:452 - [Cycle 006] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 9.3ms
+2026-11-05 20:13:43.348 | INFO     | __main__:_process_agent:452 - [Cycle 006] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 9.1ms
+2026-11-05 20:13:43.454 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_1: net_ns_id=4026532537
+2026-11-05 20:13:43.508 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_2: net_ns_id=4026532595
+2026-11-05 20:13:43.555 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_3: net_ns_id=4026532711
+2026-11-05 20:13:43.596 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_4: net_ns_id=4026532653
+2026-11-05 20:13:43.596 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_1 -> 4026532537
+2026-11-05 20:13:43.596 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_2 -> 4026532595
+2026-11-05 20:13:43.596 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_3 -> 4026532711
+2026-11-05 20:13:43.596 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_4 -> 4026532653
+2026-11-05 20:13:43.597 | INFO     | __main__:_log_cycle_summary:610 - ────────────────────────────────────────────────────────────
+2026-11-05 20:13:43.597 | INFO     | __main__:_log_cycle_summary:611 - SUMMARY — Cycle 6 | Audit entries: 250
+2026-11-05 20:13:43.597 | INFO     | __main__:_log_cycle_summary:617 -   agent_1: MONITOR      | EMA=0.9918
+2026-11-05 20:13:43.597 | INFO     | __main__:_log_cycle_summary:617 -   agent_2: MONITOR      | EMA=0.9532
+2026-11-05 20:13:43.597 | INFO     | __main__:_log_cycle_summary:617 -   agent_3: MONITOR      | EMA=0.9896
+2026-11-05 20:13:43.598 | INFO     | __main__:_log_cycle_summary:617 -   agent_4: MONITOR      | EMA=0.9715
+2026-11-05 20:13:43.598 | INFO     | __main__:_log_cycle_summary:621 - ────────────────────────────────────────────────────────────
+2026-11-05 20:13:53.419 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=2
+2026-11-05 20:13:53.425 | INFO     | __main__:_process_agent:452 - [Cycle 007] agent_1 | A_IF=0.3266 | D_LSTM=0.0000 | T=0.8367 | MONITOR | 16.2ms
+2026-11-05 20:13:53.438 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:53.440 | INFO     | __main__:_process_agent:452 - [Cycle 007] agent_2 | A_IF=0.2543 | D_LSTM=0.0000 | T=0.8729 | MONITOR | 15.5ms
+2026-11-05 20:13:53.449 | INFO     | __main__:_process_agent:452 - [Cycle 007] agent_3 | A_IF=0.9144 | D_LSTM=0.0000 | T=0.5428 | MONITOR | 8.9ms
+2026-11-05 20:13:53.457 | INFO     | __main__:_process_agent:452 - [Cycle 007] agent_4 | A_IF=1.0000 | D_LSTM=0.0000 | T=0.5000 | MONITOR | 7.7ms
+2026-11-05 20:13:53.459 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:13:53.476 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:14:03.452 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:14:03.464 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:14:03.477 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:14:03.492 | INFO     | __main__:_process_agent:452 - [Cycle 008] agent_1 | A_IF=0.8898 | D_LSTM=0.0000 | T=0.5551 | MONITOR | 22.5ms
+2026-11-05 20:14:03.511 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:14:03.519 | INFO     | __main__:_process_agent:452 - [Cycle 008] agent_2 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 27.4ms
+2026-11-05 20:14:03.530 | INFO     | __main__:_process_agent:452 - [Cycle 008] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 10.7ms
+2026-11-05 20:14:03.538 | WARNING  | layer2_trust.policy_translator:_record_transition:241 - POLICY CHANGE | agent_4 | MONITOR → THROTTLE | EMA_score=0.5489
+2026-11-05 20:14:03.541 | INFO     | __main__:_process_agent:452 - [Cycle 008] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 9.9ms
+2026-11-05 20:14:13.463 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=4 | tasks_delta=4
+2026-11-05 20:14:13.476 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=4 | tasks_delta=4
+2026-11-05 20:14:13.495 | INFO     | __main__:_process_agent:452 - [Cycle 009] agent_1 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 21.7ms
+2026-11-05 20:14:13.513 | INFO     | __main__:_process_agent:452 - [Cycle 009] agent_2 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 16.6ms
+2026-11-05 20:14:13.514 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=4 | tasks_delta=4
+2026-11-05 20:14:13.532 | INFO     | __main__:_process_agent:452 - [Cycle 009] agent_3 | A_IF=0.7107 | D_LSTM=0.0000 | T=0.6446 | MONITOR | 18.5ms
+2026-11-05 20:14:13.545 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=4 | tasks_delta=3
+2026-11-05 20:14:13.546 | INFO     | __main__:_process_agent:452 - [Cycle 009] agent_4 | A_IF=0.5891 | D_LSTM=0.0000 | T=0.7054 | MONITOR | 12.5ms
+2026-11-05 20:14:23.483 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=4 | tasks_delta=4
+2026-11-05 20:14:23.493 | WARNING  | layer2_trust.policy_translator:_record_transition:241 - POLICY CHANGE | agent_1 | MONITOR → THROTTLE | EMA_score=0.4335
+2026-11-05 20:14:23.493 | INFO     | __main__:_process_agent:452 - [Cycle 010] agent_1 | A_IF=0.5442 | D_LSTM=0.0000 | T=0.7279 | MONITOR | 19.8ms
+2026-11-05 20:14:23.508 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=4 | tasks_delta=3
+2026-11-05 20:14:23.525 | INFO     | __main__:_process_agent:452 - [Cycle 010] agent_2 | A_IF=0.0656 | D_LSTM=0.0000 | T=0.9672 | MONITOR | 31.2ms
+2026-11-05 20:14:23.544 | INFO     | __main__:_process_agent:452 - [Cycle 010] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 18.1ms
+2026-11-05 20:14:23.547 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=4 | tasks_delta=3
+2026-11-05 20:14:23.563 | INFO     | __main__:_process_agent:452 - [Cycle 010] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 19.7ms
+2026-11-05 20:14:23.573 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=4
+2026-11-05 20:14:33.484 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=3 | tasks_delta=2
+2026-11-05 20:14:33.499 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=3 | tasks_delta=4
+2026-11-05 20:14:33.525 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=3 | tasks_delta=3
+2026-11-05 20:14:33.535 | INFO     | layer2_trust.lstm_model:update_history:93 - LSTM: warm-up complete for agent_1
+2026-11-05 20:14:33.555 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=4 | tasks_delta=2
+2026-11-05 20:14:33.778 | WARNING  | layer2_trust.policy_translator:_record_transition:241 - POLICY CHANGE | agent_1 | MONITOR → THROTTLE | EMA_score=0.6972
+2026-11-05 20:14:33.781 | WARNING  | layer2_trust.policy_translator:_record_transition:241 - POLICY CHANGE | agent_1 | MONITOR → THROTTLE | EMA_score=0.3944
+2026-11-05 20:14:33.784 | INFO     | __main__:_process_agent:452 - [Cycle 011] agent_1 | A_IF=0.9499 | D_LSTM=0.0000 | T=0.5251 | THROTTLE | 272.6ms
+2026-11-05 20:14:33.793 | INFO     | layer2_trust.lstm_model:update_history:93 - LSTM: warm-up complete for agent_2
+2026-11-05 20:14:33.803 | INFO     | __main__:_process_agent:452 - [Cycle 011] agent_2 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 18.3ms
+2026-11-05 20:14:33.810 | INFO     | layer2_trust.lstm_model:update_history:93 - LSTM: warm-up complete for agent_3
+2026-11-05 20:14:33.819 | INFO     | __main__:_process_agent:452 - [Cycle 011] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 16.0ms
+2026-11-05 20:14:33.827 | INFO     | layer2_trust.lstm_model:update_history:93 - LSTM: warm-up complete for agent_4
+2026-11-05 20:14:33.833 | INFO     | layer2_trust.policy_translator:_record_transition:241 - POLICY CHANGE | agent_4 | THROTTLE → MONITOR | EMA_score=0.7387
+2026-11-05 20:14:33.837 | INFO     | __main__:_process_agent:452 - [Cycle 011] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 17.5ms
+2026-11-05 20:14:43.492 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_1 | msgs_delta=4 | tasks_delta=4
+2026-11-05 20:14:43.510 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_2 | msgs_delta=4 | tasks_delta=3
+2026-11-05 20:14:43.541 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_3 | msgs_delta=4 | tasks_delta=4
+2026-11-05 20:14:43.541 | INFO     | __main__:_process_agent:452 - [Cycle 012] agent_1 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | THROTTLE | 26.7ms
+2026-11-05 20:14:43.561 | INFO     | __main__:_process_agent:452 - [Cycle 012] agent_2 | A_IF=0.1518 | D_LSTM=0.4250 | T=0.7116 | MONITOR | 19.0ms
+2026-11-05 20:14:43.569 | DEBUG    | layer1_agents.message_logger:_process_telemetry:117 - Telemetry | agent_4 | msgs_delta=3 | tasks_delta=4
+2026-11-05 20:14:43.579 | INFO     | __main__:_process_agent:452 - [Cycle 012] agent_3 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 18.4ms
+2026-11-05 20:14:43.596 | INFO     | __main__:_process_agent:452 - [Cycle 012] agent_4 | A_IF=0.0000 | D_LSTM=0.0000 | T=1.0000 | MONITOR | 16.0ms
+2026-11-05 20:14:43.667 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_1: net_ns_id=4026532537
+2026-11-05 20:14:43.732 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_2: net_ns_id=4026532595
+2026-11-05 20:14:43.793 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_3: net_ns_id=4026532711
+2026-11-05 20:14:43.857 | INFO     | layer3_ebpf.ns_registry:refresh:64 - agent_4: net_ns_id=4026532653
+2026-11-05 20:14:43.857 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_1 -> 4026532537
+2026-11-05 20:14:43.858 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_2 -> 4026532595
+2026-11-05 20:14:43.858 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_3 -> 4026532711
+2026-11-05 20:14:43.858 | INFO     | __main__:get_container_ns_ids:73 - ns_id resolved: agent_4 -> 4026532653
+2026-11-05 20:14:43.859 | INFO     | __main__:_log_cycle_summary:610 - ────────────────────────────────────────────────────────────
+2026-11-05 20:14:43.860 | INFO     | __main__:_log_cycle_summary:611 - SUMMARY — Cycle 12 | Audit entries: 275
+2026-11-05 20:14:43.860 | INFO     | __main__:_log_cycle_summary:617 -   agent_1: THROTTLE     | EMA=0.8183
+2026-11-05 20:14:43.860 | INFO     | __main__:_log_cycle_summary:617 -   agent_2: MONITOR      | EMA=0.8738
+2026-11-05 20:14:43.860 | INFO     | __main__:_log_cycle_summary:617 -   agent_3: MONITOR      | EMA=0.9546
+2026-11-05 20:14:43.861 | INFO     | __main__:_log_cycle_summary:617 -   agent_4: MONITOR      | EMA=0.9577
+2026-11-05 20:14:43.861 | INFO     | __main__:_log_cycle_summary:621 - ────────────────────────────────────────────────────────────

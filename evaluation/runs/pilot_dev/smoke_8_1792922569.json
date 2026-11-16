@@ -1,0 +1,22 @@
+{
+  "trial_id": "smoke_8_1792922569",
+  "scenario": 8,
+  "valid": false,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1792922988.9979815
+    },
+    {
+      "attempt": 2,
+      "reason": "status_stale: 355s old (TrustGuard not running?)",
+      "t": 1792922989.047475
+    },
+    {
+      "attempt": 3,
+      "reason": "status_stale: 355s old (TrustGuard not running?)",
+      "t": 1792922989.0480187
+    }
+  ]
+}

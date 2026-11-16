@@ -1,0 +1,7 @@
+INFO:     Started server process [12473]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1INFO:     127.0.0.1:54330 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54334 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52028 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52034 - "GET /favicon.ico HTTP/1.1" 404 Not Found

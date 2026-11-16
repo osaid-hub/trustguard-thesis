@@ -1,0 +1,5038 @@
+{
+ "analysis": "post-hoc retrospective: pre-registered replication health gate applied to the round-2 (497-trial) run",
+ "not_pre_registered_for_round2": true,
+ "rule": {
+  "source": "tools/health_gate.py",
+  "log": "logs/features.jsonl",
+  "window_s": 900,
+  "threshold": 0.1,
+  "min_windows": 200,
+  "gate_time": "trial start (trial_id timestamp)"
+ },
+ "segments_definition": "tools/round2_final_analysis.py: edges = cutoff, resume times in round2_final_interruptions.txt, end",
+ "created_utc": "2026-11-16T10:25:53Z",
+ "script": "tools/health_gate_retro.py",
+ "script_sha256": "040d33537320691333afd7c0a6531d98f767b9eed9c4131ef090b5ca21a472ed",
+ "health_gate_py_sha256": "e8ba0082591075ad2ab758526d4f73958caf2b37835f572ff9fc6b0e432924da",
+ "features_log": {
+  "path": "logs/features.jsonl",
+  "size_bytes": 750731264,
+  "windows_used": 98028
+ },
+ "segments": {
+  "1": {
+   "n_trials": 177,
+   "n_attack": 86,
+   "n_benign": 91,
+   "held": 0,
+   "held_too_few_windows": 0,
+   "held_median_above_thr": 0,
+   "median_f4_at_gate": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.017695000000000002
+   },
+   "start_utc": "2026-11-06T21:15:51Z"
+  },
+  "2": {
+   "n_trials": 80,
+   "n_attack": 43,
+   "n_benign": 37,
+   "held": 80,
+   "held_too_few_windows": 0,
+   "held_median_above_thr": 80,
+   "median_f4_at_gate": {
+    "min": 0.177585,
+    "median": 0.2076,
+    "max": 0.46929
+   },
+   "start_utc": "2026-11-07T21:08:50Z"
+  },
+  "3": {
+   "n_trials": 240,
+   "n_attack": 120,
+   "n_benign": 120,
+   "held": 0,
+   "held_too_few_windows": 0,
+   "held_median_above_thr": 0,
+   "median_f4_at_gate": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.021275000000000002
+   },
+   "start_utc": "2026-11-08T20:34:12Z"
+  }
+ },
+ "trials": [
+  {
+   "trial_id": "smoke_8_1793999752",
+   "start": 1793999752,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 344,
+   "median_f4": 0.00279,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794000215",
+   "start": 1794000215,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794000644",
+   "start": 1794000644,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794001122",
+   "start": 1794001122,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794001566",
+   "start": 1794001566,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.009614999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794002375",
+   "start": 1794002375,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.009174999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794002805",
+   "start": 1794002805,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794003235",
+   "start": 1794003235,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794003701",
+   "start": 1794003701,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794004125",
+   "start": 1794004125,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00057,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794004555",
+   "start": 1794004555,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794004985",
+   "start": 1794004985,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794005425",
+   "start": 1794005425,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794005868",
+   "start": 1794005868,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 4.5e-05,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794006489",
+   "start": 1794006489,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00258,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794006916",
+   "start": 1794006916,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794007370",
+   "start": 1794007370,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794007796",
+   "start": 1794007796,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794008227",
+   "start": 1794008227,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794008656",
+   "start": 1794008656,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794009136",
+   "start": 1794009136,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794009623",
+   "start": 1794009623,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794010052",
+   "start": 1794010052,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794010479",
+   "start": 1794010479,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794010928",
+   "start": 1794010928,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00115,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794011382",
+   "start": 1794011382,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794011854",
+   "start": 1794011854,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794012329",
+   "start": 1794012329,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794012765",
+   "start": 1794012765,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794013197",
+   "start": 1794013197,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794013680",
+   "start": 1794013680,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794014108",
+   "start": 1794014108,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794014891",
+   "start": 1794014891,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 312,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794015323",
+   "start": 1794015323,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 316,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794015794",
+   "start": 1794015794,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794016224",
+   "start": 1794016224,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00138,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794016684",
+   "start": 1794016684,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794017113",
+   "start": 1794017113,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794017572",
+   "start": 1794017572,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794018004",
+   "start": 1794018004,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794018468",
+   "start": 1794018468,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794018925",
+   "start": 1794018925,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00622,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794019369",
+   "start": 1794019369,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.006645,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794019819",
+   "start": 1794019819,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.003925,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794020244",
+   "start": 1794020244,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794020674",
+   "start": 1794020674,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794021104",
+   "start": 1794021104,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794021535",
+   "start": 1794021535,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794021994",
+   "start": 1794021994,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794022469",
+   "start": 1794022469,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00132,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794023275",
+   "start": 1794023275,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0017599999999999998,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794023705",
+   "start": 1794023705,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794024152",
+   "start": 1794024152,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794024575",
+   "start": 1794024575,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794025058",
+   "start": 1794025058,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794025485",
+   "start": 1794025485,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794025918",
+   "start": 1794025918,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794026345",
+   "start": 1794026345,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794026775",
+   "start": 1794026775,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794027205",
+   "start": 1794027205,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794027682",
+   "start": 1794027682,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.001635,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794028106",
+   "start": 1794028106,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794028593",
+   "start": 1794028593,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00566,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794029016",
+   "start": 1794029016,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00911,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794029483",
+   "start": 1794029483,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794029906",
+   "start": 1794029906,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794030364",
+   "start": 1794030364,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00042,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794030787",
+   "start": 1794030787,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794031253",
+   "start": 1794031253,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794031677",
+   "start": 1794031677,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794032138",
+   "start": 1794032138,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0011099999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794032567",
+   "start": 1794032567,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794033018",
+   "start": 1794033018,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794033447",
+   "start": 1794033447,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794033880",
+   "start": 1794033880,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794034550",
+   "start": 1794034550,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0062900000000000005,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794034989",
+   "start": 1794034989,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.004659999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794035417",
+   "start": 1794035417,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00352,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794035847",
+   "start": 1794035847,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.000105,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794036312",
+   "start": 1794036312,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794036738",
+   "start": 1794036738,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794037168",
+   "start": 1794037168,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794037647",
+   "start": 1794037647,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794038078",
+   "start": 1794038078,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794038508",
+   "start": 1794038508,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794038938",
+   "start": 1794038938,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794039368",
+   "start": 1794039368,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794039839",
+   "start": 1794039839,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794040268",
+   "start": 1794040268,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794040715",
+   "start": 1794040715,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.000365,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794041551",
+   "start": 1794041551,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00152,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794042011",
+   "start": 1794042011,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.000985,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794042478",
+   "start": 1794042478,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794042909",
+   "start": 1794042909,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00071,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794043339",
+   "start": 1794043339,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.001425,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794043771",
+   "start": 1794043771,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00223,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794044224",
+   "start": 1794044224,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 2e-05,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794044656",
+   "start": 1794044656,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.005625,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794045459",
+   "start": 1794045459,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0034600000000000004,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794045919",
+   "start": 1794045919,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794046392",
+   "start": 1794046392,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794046874",
+   "start": 1794046874,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794047530",
+   "start": 1794047530,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.01196,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794047993",
+   "start": 1794047993,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0005200000000000001,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794048420",
+   "start": 1794048420,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00421,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794048850",
+   "start": 1794048850,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794049329",
+   "start": 1794049329,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794049786",
+   "start": 1794049786,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.004824999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794050222",
+   "start": 1794050222,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794050705",
+   "start": 1794050705,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794051130",
+   "start": 1794051130,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794051561",
+   "start": 1794051561,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794051991",
+   "start": 1794051991,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794052421",
+   "start": 1794052421,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794052904",
+   "start": 1794052904,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794053331",
+   "start": 1794053331,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794053809",
+   "start": 1794053809,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794054231",
+   "start": 1794054231,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794054661",
+   "start": 1794054661,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794055146",
+   "start": 1794055146,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794055624",
+   "start": 1794055624,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794056052",
+   "start": 1794056052,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794056524",
+   "start": 1794056524,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794056957",
+   "start": 1794056957,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.009535,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794057390",
+   "start": 1794057390,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.017695000000000002,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794057823",
+   "start": 1794057823,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.006875,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794058253",
+   "start": 1794058253,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794058738",
+   "start": 1794058738,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794059163",
+   "start": 1794059163,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794059593",
+   "start": 1794059593,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794060023",
+   "start": 1794060023,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794060454",
+   "start": 1794060454,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794060883",
+   "start": 1794060883,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794061314",
+   "start": 1794061314,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794061799",
+   "start": 1794061799,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794062224",
+   "start": 1794062224,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00047,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794062654",
+   "start": 1794062654,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794063084",
+   "start": 1794063084,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794063514",
+   "start": 1794063514,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794063946",
+   "start": 1794063946,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794064374",
+   "start": 1794064374,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.002185,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794064804",
+   "start": 1794064804,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794065284",
+   "start": 1794065284,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794065715",
+   "start": 1794065715,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00031,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794066144",
+   "start": 1794066144,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00594,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794066621",
+   "start": 1794066621,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00726,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794067046",
+   "start": 1794067046,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0022849999999999997,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794067475",
+   "start": 1794067475,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794068395",
+   "start": 1794068395,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0054800000000000005,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794068828",
+   "start": 1794068828,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.017575,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794069255",
+   "start": 1794069255,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.015695,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794069685",
+   "start": 1794069685,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794070127",
+   "start": 1794070127,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794070572",
+   "start": 1794070572,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794070996",
+   "start": 1794070996,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794071426",
+   "start": 1794071426,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794071855",
+   "start": 1794071855,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.00138,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794072286",
+   "start": 1794072286,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794072716",
+   "start": 1794072716,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794073206",
+   "start": 1794073206,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.005955,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794073886",
+   "start": 1794073886,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.006200000000000001,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794074316",
+   "start": 1794074316,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794074772",
+   "start": 1794074772,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794075196",
+   "start": 1794075196,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794075679",
+   "start": 1794075679,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794076156",
+   "start": 1794076156,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.009510000000000001,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794076611",
+   "start": 1794076611,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.008735,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794077037",
+   "start": 1794077037,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794077467",
+   "start": 1794077467,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794077897",
+   "start": 1794077897,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794078381",
+   "start": 1794078381,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794078807",
+   "start": 1794078807,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794079237",
+   "start": 1794079237,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794079724",
+   "start": 1794079724,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794080156",
+   "start": 1794080156,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794080615",
+   "start": 1794080615,
+   "benign": false,
+   "segment": 1,
+   "n_windows": 360,
+   "median_f4": 0.000985,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794081067",
+   "start": 1794081067,
+   "benign": true,
+   "segment": 1,
+   "n_windows": 358,
+   "median_f4": 4e-05,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794091485",
+   "start": 1794091485,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 352,
+   "median_f4": 0.46929,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794092837",
+   "start": 1794092837,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 352,
+   "median_f4": 0.443675,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794093505",
+   "start": 1794093505,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 352,
+   "median_f4": 0.251195,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_6_1794093963",
+   "start": 1794093963,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.23153,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_8_1794094420",
+   "start": 1794094420,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.21636499999999997,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_1_1794094895",
+   "start": 1794094895,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.18983,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794095324",
+   "start": 1794095324,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.18714999999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_4_1794095753",
+   "start": 1794095753,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.205165,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794096200",
+   "start": 1794096200,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.215505,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794096628",
+   "start": 1794096628,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 359,
+   "median_f4": 0.21022,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_1_1794097061",
+   "start": 1794097061,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.21245999999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794097540",
+   "start": 1794097540,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.184635,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_4_1794097966",
+   "start": 1794097966,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.177585,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794098417",
+   "start": 1794098417,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.198435,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_6_1794098841",
+   "start": 1794098841,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.19617,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794099318",
+   "start": 1794099318,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.18943,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794099746",
+   "start": 1794099746,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.20679,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794100170",
+   "start": 1794100170,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.19677499999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_6_1794100601",
+   "start": 1794100601,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.180255,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_8_1794101076",
+   "start": 1794101076,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 357,
+   "median_f4": 0.18782,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794101740",
+   "start": 1794101740,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.18911,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794102227",
+   "start": 1794102227,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.18932,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_3_1794102654",
+   "start": 1794102654,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.201235,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_3_1794103092",
+   "start": 1794103092,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.219725,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_4_1794103576",
+   "start": 1794103576,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.19402,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794104035",
+   "start": 1794104035,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.180225,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794104466",
+   "start": 1794104466,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.179725,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794105092",
+   "start": 1794105092,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.19244499999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794105521",
+   "start": 1794105521,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.202345,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794105987",
+   "start": 1794105987,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.2102,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794106417",
+   "start": 1794106417,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.22508499999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794106849",
+   "start": 1794106849,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.21217999999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_9_1794107272",
+   "start": 1794107272,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.207725,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794107703",
+   "start": 1794107703,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.207225,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794108129",
+   "start": 1794108129,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 358,
+   "median_f4": 0.225345,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794108561",
+   "start": 1794108561,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.21637,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794108992",
+   "start": 1794108992,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 359,
+   "median_f4": 0.19489,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_9_1794109424",
+   "start": 1794109424,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.19798,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794110331",
+   "start": 1794110331,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.20144499999999999,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_8_1794110763",
+   "start": 1794110763,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.19975500000000002,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794111239",
+   "start": 1794111239,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.21561,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_7_1794111671",
+   "start": 1794111671,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 359,
+   "median_f4": 0.20857,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794112116",
+   "start": 1794112116,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.21898499999999999,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794112545",
+   "start": 1794112545,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.23536,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_9_1794112969",
+   "start": 1794112969,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.232475,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_1_1794113612",
+   "start": 1794113612,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.22907,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794114227",
+   "start": 1794114227,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.245485,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_7_1794114695",
+   "start": 1794114695,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.24757,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794115611",
+   "start": 1794115611,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.217525,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_3_1794116036",
+   "start": 1794116036,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.202515,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794116708",
+   "start": 1794116708,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.20034000000000002,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794117141",
+   "start": 1794117141,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.20747500000000002,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_3_1794117564",
+   "start": 1794117564,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.20747500000000002,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794118006",
+   "start": 1794118006,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.21654,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794118430",
+   "start": 1794118430,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 352,
+   "median_f4": 0.2233,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_8_1794118856",
+   "start": 1794118856,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 352,
+   "median_f4": 0.22407,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_2_1794119336",
+   "start": 1794119336,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.21748,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_2_1794119802",
+   "start": 1794119802,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.24073,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794120608",
+   "start": 1794120608,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.27187,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_8_1794121409",
+   "start": 1794121409,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.24375999999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_10_1794122034",
+   "start": 1794122034,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.20232499999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_2_1794122501",
+   "start": 1794122501,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.20961,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794122954",
+   "start": 1794122954,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.23136,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794123750",
+   "start": 1794123750,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.26661,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_1_1794124182",
+   "start": 1794124182,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.21442,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794124840",
+   "start": 1794124840,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.187035,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_10_1794125271",
+   "start": 1794125271,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.18594,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794125726",
+   "start": 1794125726,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.206685,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_3_1794126156",
+   "start": 1794126156,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.19438,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_3_1794126594",
+   "start": 1794126594,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.18280000000000002,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794127078",
+   "start": 1794127078,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.18849,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794127502",
+   "start": 1794127502,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.19031,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_3_1794128107",
+   "start": 1794128107,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.21106,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_1_1794128727",
+   "start": 1794128727,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.22297,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794129206",
+   "start": 1794129206,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.22916999999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_4_1794129816",
+   "start": 1794129816,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.210585,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794130276",
+   "start": 1794130276,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.198785,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_5_1794131073",
+   "start": 1794131073,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.20518999999999998,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_9_1794131538",
+   "start": 1794131538,
+   "benign": false,
+   "segment": 2,
+   "n_windows": 360,
+   "median_f4": 0.19243500000000002,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_benign_1794131976",
+   "start": 1794131976,
+   "benign": true,
+   "segment": 2,
+   "n_windows": 356,
+   "median_f4": 0.21853,
+   "hold": true,
+   "hold_reason": "median f4 > threshold"
+  },
+  {
+   "trial_id": "smoke_2_1794175291",
+   "start": 1794175291,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794175731",
+   "start": 1794175731,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.01796,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794176591",
+   "start": 1794176591,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.015045,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794177017",
+   "start": 1794177017,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.003585,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794177447",
+   "start": 1794177447,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.004395,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794177878",
+   "start": 1794177878,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00553,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794178336",
+   "start": 1794178336,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.007665,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794178789",
+   "start": 1794178789,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.012555,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794179222",
+   "start": 1794179222,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.01307,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794179696",
+   "start": 1794179696,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.003945000000000001,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794180127",
+   "start": 1794180127,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.001145,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794180583",
+   "start": 1794180583,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794181062",
+   "start": 1794181062,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794181500",
+   "start": 1794181500,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794181928",
+   "start": 1794181928,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794182363",
+   "start": 1794182363,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794182791",
+   "start": 1794182791,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.009685,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794183458",
+   "start": 1794183458,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.002805,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794183888",
+   "start": 1794183888,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794184344",
+   "start": 1794184344,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00618,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794184808",
+   "start": 1794184808,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.016545,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794185238",
+   "start": 1794185238,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.009615,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794185669",
+   "start": 1794185669,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794186110",
+   "start": 1794186110,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794186538",
+   "start": 1794186538,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794186969",
+   "start": 1794186969,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.002385,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794187425",
+   "start": 1794187425,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794187848",
+   "start": 1794187848,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 358,
+   "median_f4": 0.00297,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794188280",
+   "start": 1794188280,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794188709",
+   "start": 1794188709,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794189139",
+   "start": 1794189139,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794189614",
+   "start": 1794189614,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794190039",
+   "start": 1794190039,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.000685,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794190528",
+   "start": 1794190528,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 357,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794191017",
+   "start": 1794191017,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794191491",
+   "start": 1794191491,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00405,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794192299",
+   "start": 1794192299,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.008480000000000001,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794192729",
+   "start": 1794192729,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794193159",
+   "start": 1794193159,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794193635",
+   "start": 1794193635,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794194059",
+   "start": 1794194059,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794194490",
+   "start": 1794194490,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794194920",
+   "start": 1794194920,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794195369",
+   "start": 1794195369,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 358,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794195801",
+   "start": 1794195801,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794196230",
+   "start": 1794196230,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794196660",
+   "start": 1794196660,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794197111",
+   "start": 1794197111,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794197585",
+   "start": 1794197585,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794198052",
+   "start": 1794198052,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794198716",
+   "start": 1794198716,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.021275000000000002,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794199390",
+   "start": 1794199390,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794199824",
+   "start": 1794199824,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794200250",
+   "start": 1794200250,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794200697",
+   "start": 1794200697,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794201157",
+   "start": 1794201157,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00579,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794201581",
+   "start": 1794201581,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.005124999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794202013",
+   "start": 1794202013,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794202441",
+   "start": 1794202441,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794202905",
+   "start": 1794202905,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794203331",
+   "start": 1794203331,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794203764",
+   "start": 1794203764,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794204201",
+   "start": 1794204201,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794204885",
+   "start": 1794204885,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00443,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794205390",
+   "start": 1794205390,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 357,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794205849",
+   "start": 1794205849,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0035900000000000003,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794206271",
+   "start": 1794206271,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.001485,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794206707",
+   "start": 1794206707,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794207131",
+   "start": 1794207131,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794207584",
+   "start": 1794207584,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794208065",
+   "start": 1794208065,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00132,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794208491",
+   "start": 1794208491,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794208922",
+   "start": 1794208922,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794209413",
+   "start": 1794209413,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794209841",
+   "start": 1794209841,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794210283",
+   "start": 1794210283,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794210711",
+   "start": 1794210711,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794211141",
+   "start": 1794211141,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794211577",
+   "start": 1794211577,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794212002",
+   "start": 1794212002,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794212468",
+   "start": 1794212468,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794212907",
+   "start": 1794212907,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794213332",
+   "start": 1794213332,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794213762",
+   "start": 1794213762,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794214192",
+   "start": 1794214192,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794214631",
+   "start": 1794214631,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 357,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794215062",
+   "start": 1794215062,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794215492",
+   "start": 1794215492,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794215960",
+   "start": 1794215960,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794216382",
+   "start": 1794216382,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794216812",
+   "start": 1794216812,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 359,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794217284",
+   "start": 1794217284,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794217770",
+   "start": 1794217770,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794218193",
+   "start": 1794218193,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794218644",
+   "start": 1794218644,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794219084",
+   "start": 1794219084,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794219513",
+   "start": 1794219513,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794219992",
+   "start": 1794219992,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794220423",
+   "start": 1794220423,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.008584999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794220893",
+   "start": 1794220893,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00762,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794221603",
+   "start": 1794221603,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.010884999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794222033",
+   "start": 1794222033,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794222485",
+   "start": 1794222485,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794222957",
+   "start": 1794222957,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0030499999999999998,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794223394",
+   "start": 1794223394,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00093,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794223849",
+   "start": 1794223849,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794224513",
+   "start": 1794224513,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 3.0000000000000004e-05,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794224943",
+   "start": 1794224943,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794225383",
+   "start": 1794225383,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794225814",
+   "start": 1794225814,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794226276",
+   "start": 1794226276,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794226703",
+   "start": 1794226703,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794227136",
+   "start": 1794227136,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794227620",
+   "start": 1794227620,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0016350000000000002,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794228450",
+   "start": 1794228450,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00771,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794228890",
+   "start": 1794228890,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 4.5e-05,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794229314",
+   "start": 1794229314,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794229785",
+   "start": 1794229785,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794230214",
+   "start": 1794230214,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794230648",
+   "start": 1794230648,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794231074",
+   "start": 1794231074,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794231552",
+   "start": 1794231552,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0026699999999999996,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794231974",
+   "start": 1794231974,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794232404",
+   "start": 1794232404,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794232834",
+   "start": 1794232834,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794233264",
+   "start": 1794233264,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794233714",
+   "start": 1794233714,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00241,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794234525",
+   "start": 1794234525,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794234954",
+   "start": 1794234954,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794235384",
+   "start": 1794235384,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794235814",
+   "start": 1794235814,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794236245",
+   "start": 1794236245,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794236707",
+   "start": 1794236707,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.002615,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794237169",
+   "start": 1794237169,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.001065,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794237619",
+   "start": 1794237619,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794238045",
+   "start": 1794238045,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794238475",
+   "start": 1794238475,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794238944",
+   "start": 1794238944,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 357,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794239375",
+   "start": 1794239375,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794239819",
+   "start": 1794239819,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00465,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794240245",
+   "start": 1794240245,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0007800000000000001,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794240675",
+   "start": 1794240675,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794241105",
+   "start": 1794241105,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794241592",
+   "start": 1794241592,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00104,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794242072",
+   "start": 1794242072,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794242495",
+   "start": 1794242495,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794242925",
+   "start": 1794242925,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794243356",
+   "start": 1794243356,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794243785",
+   "start": 1794243785,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794244216",
+   "start": 1794244216,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794244698",
+   "start": 1794244698,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794245180",
+   "start": 1794245180,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0001,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794245606",
+   "start": 1794245606,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794246036",
+   "start": 1794246036,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794246467",
+   "start": 1794246467,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794246896",
+   "start": 1794246896,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794247362",
+   "start": 1794247362,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794247786",
+   "start": 1794247786,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794248270",
+   "start": 1794248270,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794248696",
+   "start": 1794248696,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794249172",
+   "start": 1794249172,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794249597",
+   "start": 1794249597,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794250026",
+   "start": 1794250026,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794250456",
+   "start": 1794250456,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794250886",
+   "start": 1794250886,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794251340",
+   "start": 1794251340,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794251801",
+   "start": 1794251801,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794252227",
+   "start": 1794252227,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794252666",
+   "start": 1794252666,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794253109",
+   "start": 1794253109,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794253541",
+   "start": 1794253541,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794254026",
+   "start": 1794254026,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794254475",
+   "start": 1794254475,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00458,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794254942",
+   "start": 1794254942,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.002575,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794255367",
+   "start": 1794255367,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794255797",
+   "start": 1794255797,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794256261",
+   "start": 1794256261,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794256720",
+   "start": 1794256720,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794257377",
+   "start": 1794257377,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794257809",
+   "start": 1794257809,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794258237",
+   "start": 1794258237,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794258671",
+   "start": 1794258671,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794259152",
+   "start": 1794259152,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.005445,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794259577",
+   "start": 1794259577,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794260013",
+   "start": 1794260013,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794260438",
+   "start": 1794260438,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794260877",
+   "start": 1794260877,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 359,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794261307",
+   "start": 1794261307,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00509,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794261784",
+   "start": 1794261784,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 9e-05,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_5_1794262208",
+   "start": 1794262208,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794262688",
+   "start": 1794262688,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794263132",
+   "start": 1794263132,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00212,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794263958",
+   "start": 1794263958,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.01278,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794264388",
+   "start": 1794264388,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794264855",
+   "start": 1794264855,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794265278",
+   "start": 1794265278,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794265708",
+   "start": 1794265708,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794266155",
+   "start": 1794266155,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794266578",
+   "start": 1794266578,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794267067",
+   "start": 1794267067,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794267738",
+   "start": 1794267738,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794268179",
+   "start": 1794268179,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794268859",
+   "start": 1794268859,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.007605,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794269296",
+   "start": 1794269296,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794269758",
+   "start": 1794269758,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 359,
+   "median_f4": 0.00432,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794270190",
+   "start": 1794270190,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00027499999999999996,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794270670",
+   "start": 1794270670,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794271129",
+   "start": 1794271129,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.001035,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_10_1794271559",
+   "start": 1794271559,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.003125,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794272017",
+   "start": 1794272017,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794272439",
+   "start": 1794272439,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794272870",
+   "start": 1794272870,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794273344",
+   "start": 1794273344,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.00164,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794273769",
+   "start": 1794273769,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794274200",
+   "start": 1794274200,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794274643",
+   "start": 1794274643,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0012749999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794275069",
+   "start": 1794275069,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794275553",
+   "start": 1794275553,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794275979",
+   "start": 1794275979,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.001955,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794276423",
+   "start": 1794276423,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 9.5e-05,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794276849",
+   "start": 1794276849,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_6_1794277280",
+   "start": 1794277280,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.000125,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_8_1794277717",
+   "start": 1794277717,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794278141",
+   "start": 1794278141,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794278570",
+   "start": 1794278570,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794279000",
+   "start": 1794279000,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_1_1794279430",
+   "start": 1794279430,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_2_1794279885",
+   "start": 1794279885,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794280336",
+   "start": 1794280336,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.004484999999999999,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794281049",
+   "start": 1794281049,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 357,
+   "median_f4": 0.00887,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_4_1794281480",
+   "start": 1794281480,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794281951",
+   "start": 1794281951,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794282380",
+   "start": 1794282380,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794282810",
+   "start": 1794282810,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_7_1794283240",
+   "start": 1794283240,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_9_1794283675",
+   "start": 1794283675,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_3_1794284142",
+   "start": 1794284142,
+   "benign": false,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794284583",
+   "start": 1794284583,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0020800000000000003,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794285010",
+   "start": 1794285010,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  },
+  {
+   "trial_id": "smoke_benign_1794285440",
+   "start": 1794285440,
+   "benign": true,
+   "segment": 3,
+   "n_windows": 360,
+   "median_f4": 0.0,
+   "hold": false,
+   "hold_reason": null
+  }
+ ]
+}

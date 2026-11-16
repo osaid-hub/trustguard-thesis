@@ -1,0 +1,36 @@
+{
+  "trial_id": "smoke_benign_1794100170",
+  "scenario": null,
+  "target": null,
+  "attempt": 1,
+  "planned_delay_s": 49.89813569847568,
+  "benign": true,
+  "reset_id": "37c186ef191d4e37871fa05368bbc95f",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 1445,
+  "injection": {},
+  "t_ready": 1794100300.4879222,
+  "t_inject": null,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794100500974391945,
+      "entry_id": 5959
+    }
+  ],
+  "infections": [],
+  "false_positive_agents": [
+    "agent_1"
+  ],
+  "detected": false,
+  "false_positive": true,
+  "valid": true,
+  "invalid_attempts": []
+}

@@ -1,0 +1,10 @@
+2026-10-24 23:24:09.396 | INFO     | __main__:<module>:587 - TrustGuard — Integrated eBPF Multi-Agent Trust Framework
+2026-10-24 23:24:09.641 | SUCCESS  | layer2_trust.isolation_forest:load:194 - Isolation Forest loaded from layer2_trust/models/isolation_forest.pkl (trained on 1440 samples)
+2026-10-24 23:24:09.641 | SUCCESS  | __main__:load_models:163 - Isolation Forest loaded: layer2_trust/models/isolation_forest.pkl
+2026-10-24 23:24:09.644 | SUCCESS  | layer2_trust.lstm_model:load:391 - LSTM model loaded from layer2_trust/models/lstm_weights.pt
+2026-10-24 23:24:09.644 | SUCCESS  | __main__:load_models:169 - LSTM loaded: layer2_trust/models/lstm_weights.pt
+2026-10-24 23:24:09.701 | SUCCESS  | layer3_ebpf.trustguard_loader:load:174 - Layer 3 enforcement loaded: bprm_check_security, socket_connect, file_open (BPF LSM)
+2026-10-24 23:24:09.702 | INFO     | layer3_ebpf.trustguard_loader:start_event_listener:276 - Layer 3 denial poller started (1 s)
+2026-10-24 23:25:48.867 | INFO     | layer3_ebpf.trustguard_loader:unload:190 - Layer 3 enforcement unloaded (system fails open)
+2026-10-24 23:25:48.868 | INFO     | layer3_ebpf.trustguard_loader:stop_event_listener:284 - Layer 3 stopped
+2026-10-24 23:25:49.560 | ERROR    | layer3_ebpf.audit_logger:verify_chain:206 - Chain verification failed: Expecting value: line 1 column 1 (char 0)

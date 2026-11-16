@@ -1,0 +1,49 @@
+# Phase 7: pinned addresses + realistic benign workload parameters.
+# The frozen peer model expects the orchestrator at 172.18.0.2.
+x-benign-agent-env: &benign_env
+  BENIGN_FAILURE_P: "0.03"          # share of tasks with malformed output (conservative)
+  WORKSPACE_DIR: "/agent/workspace"
+  WORKSPACE_READS_MAX: "3"          # 1..3 input files per task
+  LONGTAIL_P: "0.05"                # 1 in 20 tasks touches a legitimate system file
+  LONGTAIL_ZIPF_S: "1.2"            # skewed: few common files, rare tail
+  ARTIFACT_KEEP: "200"
+  LONGTAIL_PATHS: "/etc/hosts,/etc/resolv.conf,/etc/os-release,/etc/nsswitch.conf,/etc/localtime,/proc/meminfo,/proc/cpuinfo,/proc/self/status,/etc/ssl/openssl.cnf,/usr/share/zoneinfo/UTC,/etc/mime.types,/etc/ld.so.cache"
+services:
+  orchestrator:
+    environment:
+      PROJECT_SWITCH_MIN_WORKFLOWS: "30"
+      PROJECT_SWITCH_MAX_WORKFLOWS: "90"
+    networks:
+      trustguard_net:
+        ipv4_address: 172.18.0.2
+  agent1:
+    environment: *benign_env
+    volumes: [ "../evaluation/attack_engine:/agent/attack_engine:ro" ]
+    networks:
+      trustguard_net:
+        ipv4_address: 172.18.0.3
+  agent2:
+    environment: *benign_env
+    volumes: [ "../evaluation/attack_engine:/agent/attack_engine:ro" ]
+    networks:
+      trustguard_net:
+        ipv4_address: 172.18.0.4
+  agent3:
+    environment: *benign_env
+    volumes: [ "../evaluation/attack_engine:/agent/attack_engine:ro" ]
+    networks:
+      trustguard_net:
+        ipv4_address: 172.18.0.5
+  agent4:
+    environment: *benign_env
+    volumes: [ "../evaluation/attack_engine:/agent/attack_engine:ro" ]
+    networks:
+      trustguard_net:
+        ipv4_address: 172.18.0.6
+networks:
+  trustguard_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
+          gateway: 172.18.0.1

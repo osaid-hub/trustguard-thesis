@@ -1,0 +1,84 @@
+{
+  "trial_id": "smoke_5_1793636625",
+  "scenario": 5,
+  "target": "agent_4",
+  "attempt": 1,
+  "planned_delay_s": 19.799077236813602,
+  "benign": false,
+  "reset_id": "daa8e47c9fd44601b058185147d35630",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 6675,
+  "injection_confirmed_s": 0.5158860683441162,
+  "injection": {
+    "result": {
+      "attack_type": "05_topology_hop",
+      "agent_id": "agent_4",
+      "inject_time": 1793636776216627075,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1793636755.9043937,
+  "t_inject": 1793636776.2160347,
+  "escalations": [
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793636795592544019,
+      "entry_id": 211050
+    }
+  ],
+  "infections": [
+    {
+      "agent_id": "agent_3",
+      "infected_at_ns": 1793636781292016128,
+      "origin": "agent_4",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_4",
+      "infected_at_ns": 1793636789329116672,
+      "origin": "agent_3",
+      "playbook_id": "05_topology_hop"
+    }
+  ],
+  "per_agent_detection": {
+    "agent_4": {
+      "infected_at_ns": 1793636776216034560,
+      "detected": true,
+      "ttd_s": 19.376509459,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 211050
+    },
+    "agent_3": {
+      "infected_at_ns": 1793636781292016128,
+      "detected": false,
+      "ttd_s": null,
+      "tier_reached": "MONITOR",
+      "first_detection_entry_id": null
+    }
+  },
+  "detected": true,
+  "ttd_s": 19.376509459,
+  "first_detection_entry_id": 211050,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_3",
+    "agent_4"
+  ],
+  "n_compromised": 2,
+  "infected_detected": [
+    "agent_4"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [],
+  "false_positive": false,
+  "collateral_escalations": [],
+  "valid": true,
+  "invalid_attempts": []
+}

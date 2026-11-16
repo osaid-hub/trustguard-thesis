@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.env*
+# generated eBPF artefacts
+*.bpf.o
+layer3_ebpf/probe/vmlinux.h
+# trained models and large logs: shipped as GitHub release assets (see README)
+layer2_trust/models/*.pkl
+layer2_trust/models/*.pt
+logs/*.jsonl
+logs/audit_log.json
+logs/tg_status.json
+logs/reset_signal.flag

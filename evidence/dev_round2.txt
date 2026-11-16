@@ -1,0 +1,40 @@
+pilot from 1793574000, shakedown from 1793712715, final from 1793715792; excluded ['smoke_8_1793717312']
+loading replay ...
+SELECT 100 attack / 80 benign | CHECK 99 attack / 99 benign
+sanity SELECT (old frozen, real ts): TP 74/100 FP 6/80   [expect 74 / 6]
+sanity CHECK  (old frozen, real ts): TP 73/99 FP 20/99   [expect 73 / 20]
+effect of F1 alone on CHECK (old frozen, window ts): TP 73/99 FP 20/99
+grid: 490 configurations x 57 thresholds on SELECT (4 processes) ...
+  50/490 done, 0.3 min elapsed, ~2 min left
+  100/490 done, 0.6 min elapsed, ~2 min left
+  150/490 done, 0.9 min elapsed, ~2 min left
+  200/490 done, 1.1 min elapsed, ~2 min left
+  250/490 done, 1.4 min elapsed, ~1 min left
+  300/490 done, 1.7 min elapsed, ~1 min left
+  350/490 done, 2.0 min elapsed, ~1 min left
+  400/490 done, 2.3 min elapsed, ~1 min left
+  450/490 done, 2.5 min elapsed, ~0 min left
+  490/490 done, 2.8 min elapsed, ~0 min left
+
+=== WINNER PER CANDIDATE (SELECT = pilot, robust rule at FPR <= 5%) ===
+  C0 current fusion        quantile 3/4       p=(0.5,) θ=0.91 | SELECT TPR 0.730 FPR 0.050 | OOB TPR 0.637 [0.324,0.824] OOB FPR 0.047
+  C1 layer-min             minmax   3/5       p=() θ=0.52 | SELECT TPR 0.520 FPR 0.037 | OOB TPR 0.492 [0.342,0.632] OOB FPR 0.041
+  C2 layer-weighted        minmax   2/3       p=(0.2, 0.2, 0.6) θ=0.80 | SELECT TPR 0.720 FPR 0.025 | OOB TPR 0.701 [0.441,0.829] OOB FPR 0.040
+  C3 kernel-anchored       minmax   sustained p=(0.7,) θ=0.55 | SELECT TPR 0.510 FPR 0.025 | OOB TPR 0.501 [0.333,0.647] OOB FPR 0.039
+  C4 kernel-only ablation  minmax   sustained p=() θ=0.58 | SELECT TPR 0.480 FPR 0.050 | OOB TPR 0.469 [0.289,0.641] OOB FPR 0.055
+  C5 app-only ablation     minmax   sustained p=() θ=0.54 | SELECT TPR 0.240 FPR 0.025 | OOB TPR 0.221 [0.091,0.343] OOB FPR 0.028
+
+=== CHECK SET (former final run; used once, not for choosing) ===
+  C0 current fusion        TPR 0.737 [0.643,0.814] (73/99)  FPR 0.192 [0.126,0.280] (19/99)  | TPR@FPR<=5% 0.384  @<=10% 0.465  | score AUC 0.756
+  C1 layer-min             TPR 0.576 [0.477,0.668] (57/99)  FPR 0.081 [0.042,0.151] (8/99)  | TPR@FPR<=5% 0.475  @<=10% 0.576  | score AUC 0.771
+  C2 layer-weighted        TPR 0.697 [0.600,0.779] (69/99)  FPR 0.101 [0.056,0.176] (10/99)  | TPR@FPR<=5% 0.556  @<=10% 0.667  | score AUC 0.782
+  C3 kernel-anchored       TPR 0.505 [0.408,0.601] (50/99)  FPR 0.051 [0.022,0.113] (5/99)  | TPR@FPR<=5% 0.485  @<=10% 0.556  | score AUC 0.775
+  C4 kernel-only ablation  TPR 0.525 [0.428,0.621] (52/99)  FPR 0.061 [0.028,0.126] (6/99)  | TPR@FPR<=5% 0.495  @<=10% 0.535  | score AUC 0.769
+  C5 app-only ablation     TPR 0.202 [0.135,0.292] (20/99)  FPR 0.101 [0.056,0.176] (10/99)  | TPR@FPR<=5% 0.172  @<=10% 0.202  | score AUC 0.539
+
+=== PRE-REGISTERED DECISION (OOB TPR gain over C0 >= 0.05 required) ===
+  C1 - C0: OOB TPR gain -0.145  95% CI [-0.353, +0.154]
+  C2 - C0: OOB TPR gain +0.064  95% CI [-0.073, +0.344]
+  C3 - C0: OOB TPR gain -0.136  95% CI [-0.368, +0.188]
+  -> DECISION: C2 (layer-weighted) + fix F1
+saved: /home/trustguard/tg_evidence/dev_round2_results.json and /home/trustguard/tg_evidence/dev_round2_grid.csv

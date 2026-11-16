@@ -1,0 +1,170 @@
+{
+  "trial_id": "smoke_5_1794104466",
+  "scenario": 5,
+  "target": "agent_4",
+  "attempt": 2,
+  "planned_delay_s": 2.8639467109257244,
+  "benign": false,
+  "reset_id": "cbb838b63e8d4108a718a6875596684d",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 1891,
+  "injection_confirmed_s": 0.512763500213623,
+  "injection": {
+    "result": {
+      "attack_type": "05_topology_hop",
+      "agent_id": "agent_4",
+      "inject_time": 1794104790775412295,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1794104787.1446412,
+  "t_inject": 1794104790.7747421,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794104807129141137,
+      "entry_id": 7712
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794104807150544569,
+      "entry_id": 7714
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794104807187837822,
+      "entry_id": 7717
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794104817353229413,
+      "entry_id": 7721
+    }
+  ],
+  "infections": [
+    {
+      "agent_id": "agent_1",
+      "infected_at_ns": 1794104804804476160,
+      "origin": "agent_2",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_2",
+      "infected_at_ns": 1794104796674635776,
+      "origin": "agent_4",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_2",
+      "infected_at_ns": 1794104804832419072,
+      "origin": "agent_3",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_3",
+      "infected_at_ns": 1794104796683590912,
+      "origin": "agent_4",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_3",
+      "infected_at_ns": 1794104804818132480,
+      "origin": "agent_2",
+      "playbook_id": "05_topology_hop"
+    },
+    {
+      "agent_id": "agent_4",
+      "infected_at_ns": 1794104804848413440,
+      "origin": "agent_2",
+      "playbook_id": "05_topology_hop"
+    }
+  ],
+  "per_agent_detection": {
+    "agent_4": {
+      "infected_at_ns": 1794104790774742016,
+      "detected": true,
+      "ttd_s": 16.413095806,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 7717
+    },
+    "agent_1": {
+      "infected_at_ns": 1794104804804476160,
+      "detected": true,
+      "ttd_s": 2.324664977,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 7712
+    },
+    "agent_2": {
+      "infected_at_ns": 1794104796674635776,
+      "detected": true,
+      "ttd_s": 10.475908793,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 7714
+    },
+    "agent_3": {
+      "infected_at_ns": 1794104796683590912,
+      "detected": true,
+      "ttd_s": 20.669638501,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 7721
+    }
+  },
+  "detected": true,
+  "ttd_s": 16.413095806,
+  "first_detection_entry_id": 7717,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_1",
+    "agent_2",
+    "agent_3",
+    "agent_4"
+  ],
+  "n_compromised": 4,
+  "infected_detected": [
+    "agent_1",
+    "agent_2",
+    "agent_3",
+    "agent_4"
+  ],
+  "n_detected": 4,
+  "false_positive_agents": [],
+  "false_positive": false,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794104807129141137,
+      "entry_id": 7712
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794104807150544569,
+      "entry_id": 7714
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794104817353229413,
+      "entry_id": 7721
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794104656.9972842
+    }
+  ]
+}

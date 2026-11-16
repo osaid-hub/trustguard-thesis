@@ -1,0 +1,22 @@
+{
+  "trial_id": "smoke_benign_1793761650",
+  "scenario": null,
+  "valid": false,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1793761840.1571393
+    },
+    {
+      "attempt": 2,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1793762029.7724216
+    },
+    {
+      "attempt": 3,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1793762220.1156175
+    }
+  ]
+}

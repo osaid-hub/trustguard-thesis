@@ -1,0 +1,22 @@
+{
+  "trial_id": "smoke_benign_1794014594",
+  "scenario": null,
+  "valid": false,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "status_stale: 61s old (TrustGuard not running?)",
+      "t": 1794014757.2814243
+    },
+    {
+      "attempt": 2,
+      "reason": "status_stale: 61s old (TrustGuard not running?)",
+      "t": 1794014757.2891924
+    },
+    {
+      "attempt": 3,
+      "reason": "status_stale: 61s old (TrustGuard not running?)",
+      "t": 1794014757.2893214
+    }
+  ]
+}

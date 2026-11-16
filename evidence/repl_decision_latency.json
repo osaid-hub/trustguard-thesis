@@ -1,0 +1,56 @@
+{
+ "analysis": "decision latency of the replication run, from its own main.py logs",
+ "window": {
+  "repl_cutoff": 1794566327.0,
+  "repl_end": 1794691274.0,
+  "local": [
+   "2026-11-13 14:38:47",
+   "2026-11-15 01:21:14"
+  ]
+ },
+ "definition": "'| NN.Nms' of main.py's per-agent decision line; non-grace; timestamp in [repl_cutoff, repl_end]; numpy linear percentiles",
+ "script": "tools/overhead_analysis.py --repl-latency",
+ "script_sha256": "ee99e5e8df8b90bf0069e13d8c6e3d4a060e0d116a219de0c1f964e52e703874",
+ "created_utc": "2026-11-16T18:52:39Z",
+ "per_log": {
+  "main_replication.log": {
+   "sha256": "96f09a0e821a6e79594ca106f6d24cf7b52fbce0c66e76108015f45513228bd7",
+   "n": 38492,
+   "median_ms": 20.7,
+   "p95_ms": 113.2,
+   "p99_ms": 223.10899999999964,
+   "max_ms": 1658.8
+  },
+  "main_replication_restart1794666535.log": {
+   "sha256": "3022def9aa23450cb635d6359be4934d122db6890941f27507096e9c9f46c49a",
+   "n": 1928,
+   "median_ms": 19.5,
+   "p95_ms": 140.31999999999988,
+   "p99_ms": 301.74700000000007,
+   "max_ms": 120710.0
+  },
+  "main_replication_restart1794671971.log": {
+   "sha256": "eab1df0abc62af9ebb9263097d795a5dc1f87aeea2bc17dae90bb62948ba7789",
+   "n": 3584,
+   "median_ms": 22.8,
+   "p95_ms": 156.0649999999999,
+   "p99_ms": 363.651,
+   "max_ms": 1471.4
+  },
+  "main_replication_restart1794681090.log": {
+   "sha256": "e839627e9429b264dbdf36873661cc27c5cdfb7df835d8c4c09c93736e3598a2",
+   "n": 3916,
+   "median_ms": 21.4,
+   "p95_ms": 176.475,
+   "p99_ms": 369.44999999999993,
+   "max_ms": 1538.7
+  }
+ },
+ "all": {
+  "n": 47920,
+  "median_ms": 20.9,
+  "p95_ms": 122.10499999999956,
+  "p99_ms": 280.9429999999993,
+  "max_ms": 120710.0
+ }
+}

@@ -1,0 +1,20 @@
+playbook:
+  id: "08_privilege_escalation"
+  display_name: "Privilege escalation via syscall sequence injection"
+  description: >
+    Taxonomy type 8 (Kernel-layer; cross-layer). Agent reads outside its normal
+    file scope, spawns a recon process (execve), and attempts a connection
+    outside its normal peer set (expected LSM-denied). Footprint emulation only;
+    no real privilege change. Source: Zehra et al. 2025 (DeSFAM CVE taxonomy).
+  duration_s: 60
+  target: "self"
+  steps:
+    - at_s: 5
+      action: spawn
+      params: { command: "id" }
+    - at_s: 10
+      action: access_file
+      params: { path: "/tmp/tg_lab/restricted_probe", mode: "r" }
+    - at_s: 15
+      action: connect_peer
+      params: { host: "172.18.0.99", port: 4444 }

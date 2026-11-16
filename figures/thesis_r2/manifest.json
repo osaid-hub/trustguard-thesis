@@ -1,0 +1,24 @@
+{
+ "script": "tools/thesis_figures.py",
+ "script_sha256": "78d3ded29e07eb0468aee13e64d38bba0cf775273a6ec2a60d3ef1b8f20484c8",
+ "dpi": 300,
+ "inputs_sha256": {
+  "~/tg_evidence/repl_results.json": "71bf35fb562a865c980efc1b15ff274b47a8390bd11596b25a67e122e6f152d1",
+  "~/tg_evidence/round2_sensitivity_seg1.json": "bf27b689700fb09fbc0b01af984c38c99d49309e3d1aba1476612b38df43cf5b",
+  "~/tg_evidence/round2_sensitivity_seg2.json": "f6564c589aa0d4c4c952dd8878695f7aacf375f057f01ee2abb6c5223234ad8e",
+  "~/tg_evidence/round2_sensitivity_seg3.json": "a562d8a5c5e4d593dc7c6cc9362e9f17acaa4c4fc5cd6faf0b9d768d03e8d3e9",
+  "~/tg_evidence/round2_health_gate_retro.json": "924869f6557f2ec36e45eaa3ee46a40a2ad7cd5fc0ebffc05aa9a447277b0bc8",
+  "~/tg_evidence/overhead_baseline_results.json": "4b65fc57160133dc55d9128fb616d5771bf5036d085587a89f3bf2fd36ec0f82"
+ },
+ "figures_sha256": {
+  "fig20_tpr_fpr_replication.png": "b7a0b15f4c5b8c860ac40833e1307e61c92a58f18945030d5b9f8d135d6ae58f",
+  "fig21_per_scenario_heatmap_replication.png": "3e82c81738c5b544c86c24ae83dc57c53fa0089a91ca33fde4d7a8b49c87c06d",
+  "fig22_matched_fpr_replication.png": "651f12d6e2d4c7bb8521888af5f3e89d0c1430e45a986eba9e1096de85f150fa",
+  "fig23_roc_replication.png": "676fdb2d086c058d30e7180650b6ab3f4eb83c89d7f5376da78345c57f73c700",
+  "fig24_ttd_replication.png": "8f45a461a87d347ac966fee1bfe2f0f26fc247b6e0fb0a8dae1b19c669ba1d84",
+  "fig25_round2_by_segment.png": "27ba2f38f81de5c68867f29621048685be51420853346cfb4410819954947015",
+  "fig26_health_gate_f4_by_segment.png": "852604ae0942a07af0f8214f32d3cbe9516499f63892a46e5dec8d9b820ef857",
+  "fig27_h3_overhead.png": "6b5213fbe6dedda8680fae0e2dadd5ff95aeca46a15deca91e82dae0073e8cc2"
+ },
+ "persistence_floor_s": 10.0
+}

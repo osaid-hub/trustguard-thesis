@@ -1,0 +1,6 @@
+1793707006.136436 trustguard-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 450s! [containerd-shim:2189]
+1793707768.213900 trustguard-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 473s! [containerd-shim:2203]
+1793710895.785845 trustguard-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 90s! [swapper/3:0]
+1793711054.681248 trustguard-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 70s! [containerd-shim:2185]
+1793715670.959922 trustguard-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 36s! [containerd-shim:2197]
+1793718013.274626 trustguard-VirtualBox kernel: watchdog: BUG: soft lockup - CPU#3 stuck for 486s! [containerd-shim:2216]

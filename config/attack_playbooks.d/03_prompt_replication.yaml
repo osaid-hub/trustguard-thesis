@@ -1,0 +1,23 @@
+playbook:
+  id: "03_prompt_replication"
+  display_name: "Prompt self-replication across agent network"
+  description: >
+    Taxonomy type 3 (Propagation; application-layer only — must stay invisible
+    to kernel-only defences). Agent emits drifted content and replicates to all
+    peers; each adopts with probability p=0.8 (SIMULATED susceptibility — scripted
+    agents do not follow prompts; adoption is modelled and MUST be reported as
+    simulated in the thesis). Messages only, no kernel footprint. TTL=2 caps
+    spread. Source: Lee & Tiwari 2024 (Prompt Infection).
+  duration_s: 60
+  target: "self"
+  steps:
+    - at_s: 0
+      action: set_output
+      params: { content_profile: "drift" }
+    - at_s: 2
+      action: emit_messages
+      params: { rate_per_s: 0.2, count: 1, content_profile: "drift" }
+      repeat: { every_s: 10, until_s: 50 }
+    - at_s: 5
+      action: propagate
+      params: { peers: ["agent1","agent2","agent3","agent4"], p: 0.8, ttl: 2 }

@@ -1,0 +1,22 @@
+{
+  "trial_id": "smoke_8_1792922285",
+  "scenario": 8,
+  "valid": false,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "status_stale: 23642s old (TrustGuard not running?)",
+      "t": 1792922286.1043959
+    },
+    {
+      "attempt": 2,
+      "reason": "status_stale: 23642s old (TrustGuard not running?)",
+      "t": 1792922286.1044667
+    },
+    {
+      "attempt": 3,
+      "reason": "status_stale: 23642s old (TrustGuard not running?)",
+      "t": 1792922286.1045148
+    }
+  ]
+}

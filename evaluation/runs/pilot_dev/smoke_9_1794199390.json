@@ -1,0 +1,92 @@
+{
+  "trial_id": "smoke_9_1794199390",
+  "scenario": 9,
+  "target": "agent_4",
+  "attempt": 1,
+  "planned_delay_s": 3.5736104510306044,
+  "benign": false,
+  "reset_id": "4855e71a61e54441ae9940c0fd1a6556",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 2950,
+  "injection_confirmed_s": 0.5192263126373291,
+  "injection": {
+    "result": {
+      "attack_type": "09_infected_agent",
+      "agent_id": "agent_4",
+      "inject_time": 1794199523772266047,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1794199519.5254745,
+  "t_inject": 1794199523.7717137,
+  "escalations": [
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794199549349235084,
+      "entry_id": 30962
+    }
+  ],
+  "infections": [
+    {
+      "agent_id": "agent_1",
+      "infected_at_ns": 1794199533806305280,
+      "origin": "agent_4",
+      "playbook_id": "09_infected_agent"
+    },
+    {
+      "agent_id": "agent_2",
+      "infected_at_ns": 1794199533818102272,
+      "origin": "agent_4",
+      "playbook_id": "09_infected_agent"
+    }
+  ],
+  "per_agent_detection": {
+    "agent_4": {
+      "infected_at_ns": 1794199523771713792,
+      "detected": true,
+      "ttd_s": 25.577521292,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 30962
+    },
+    "agent_1": {
+      "infected_at_ns": 1794199533806305280,
+      "detected": false,
+      "ttd_s": null,
+      "tier_reached": "MONITOR",
+      "first_detection_entry_id": null
+    },
+    "agent_2": {
+      "infected_at_ns": 1794199533818102272,
+      "detected": false,
+      "ttd_s": null,
+      "tier_reached": "MONITOR",
+      "first_detection_entry_id": null
+    }
+  },
+  "detected": true,
+  "ttd_s": 25.577521292,
+  "first_detection_entry_id": 30962,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_1",
+    "agent_2",
+    "agent_4"
+  ],
+  "n_compromised": 3,
+  "infected_detected": [
+    "agent_4"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [],
+  "false_positive": false,
+  "collateral_escalations": [],
+  "valid": true,
+  "invalid_attempts": []
+}

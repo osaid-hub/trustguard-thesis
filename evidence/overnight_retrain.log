@@ -1,0 +1,29 @@
+RETRAIN START 2026-10-25T23:02:57Z — collecting ~40min under frozen calibration (since=1792969097.5876245)
+building training data...
+usable windows (since=1792969098): 1068
+runs=4 X_if=(1068, 8) X_seq=(1028, 10, 8) y_next=(1028, 8)
+mean: [0.06199999898672104, 0.3409999907016754, 0.0, 0.05900000035762787, 0.21400000154972076, 0.0, 0.0, 0.0]
+retraining IF + LSTM...
+2026-10-26 03:42:59.805 | INFO     | layer2_trust.isolation_forest:__init__:43 - IsolationForestModel created: n_estimators=200, contamination=0.02, random_state=42
+2026-10-26 03:42:59.806 | INFO     | layer2_trust.isolation_forest:fit:56 - Training Isolation Forest on 1068 samples...
+2026-10-26 03:42:59.998 | SUCCESS  | layer2_trust.isolation_forest:fit:75 - Isolation Forest trained successfully:
+  Samples: 1068
+  Score range on training data: [0.0000, 1.0000]
+  Mean score: 0.1890
+  train_min: -0.1135, train_max: 0.2779
+2026-10-26 03:43:00.090 | SUCCESS  | layer2_trust.isolation_forest:save:175 - Isolation Forest saved: layer2_trust/models/isolation_forest.pkl
+2026-10-26 03:43:00.091 | INFO     | layer2_trust.lstm_model:__init__:65 - LSTM using device: cpu
+2026-10-26 03:43:00.093 | INFO     | layer2_trust.lstm_model:train_predictor:119 - Training LSTM predictor: 1028 sequences, 60 epochs
+2026-10-26 03:43:01.775 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [10/60] MSE=0.007135
+2026-10-26 03:43:02.395 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [20/60] MSE=0.006710
+2026-10-26 03:43:03.018 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [30/60] MSE=0.006534
+2026-10-26 03:43:03.588 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [40/60] MSE=0.006515
+2026-10-26 03:43:04.307 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [50/60] MSE=0.006347
+2026-10-26 03:43:04.924 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [60/60] MSE=0.006375
+2026-10-26 03:43:04.956 | SUCCESS  | layer2_trust.lstm_model:train_predictor:151 - LSTM predictor trained: final MSE=0.006375, err_lo(p95)=0.018103, err_hi(p99.9)=0.126098
+2026-10-26 03:43:04.956 | INFO     | layer2_trust.lstm_model:train_predictor:155 - healthy D_LSTM: mean=0.011 p99=0.345 frac>0.5=0.009
+2026-10-26 03:43:04.961 | SUCCESS  | layer2_trust.lstm_model:save:171 - LSTM model saved: layer2_trust/models/lstm_weights.pt
+IF train: (1068, 8) | LSTM train: (1028, 10, 8) -> (1028, 8)
+A_IF on healthy training: mean=0.189 p99=0.798 frac>0.75=0.015
+done.
+RETRAIN COMPLETE 2026-10-25T23:43:05Z

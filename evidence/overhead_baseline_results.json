@@ -1,0 +1,335 @@
+{
+ "analysis": "P-H3 unprotected-baseline overhead (A = agents only, B = agents + TrustGuard)",
+ "input": "/home/trustguard/tg_evidence/overhead_baseline_20261116_181704.jsonl",
+ "input_sha256": "cd77a98bff47a0b04175ec3c6869a1884e25cd12e212f287350e25a906ba6b5b",
+ "script": "tools/overhead_analysis.py",
+ "script_sha256": "ee99e5e8df8b90bf0069e13d8c6e3d4a060e0d116a219de0c1f964e52e703874",
+ "created_utc": "2026-11-16T18:52:35Z",
+ "header": {
+  "kernel": "7.0.0-43-generic",
+  "uptime_s": 9750.96,
+  "ncpu": 4,
+  "clk_tck": 100,
+  "health_gate": {
+   "rc": 0,
+   "out": "health ok: median f4 0.002 over 360 windows"
+  },
+  "preflight_gate": {
+   "rc": 0,
+   "out": ""
+  },
+  "plan": {
+   "order": [
+    "A1",
+    "B1",
+    "A2",
+    "B2"
+   ],
+   "block_s": 1800,
+   "interval_s": 10,
+   "warmup_s": 1900,
+   "settle_s": 120,
+   "main_log": "/home/trustguard/tg_evidence/main_overhead_20261116_181704.log",
+   "pins_in_A": "unpin"
+  },
+  "created_local": "2026-11-16 18:17:05 +0400"
+ },
+ "method": "* rates come from consecutive samples within one block (raw cumulative counters):\n      whole-VM CPU %     = 100 * d(busy jiffies) / d(total jiffies), busy = total - idle - iowait (all CPUs)\n      one-core share     = whole-VM % * ncpu\n      main.py CPU        = d(utime+stime)/CLK_TCK / d(wall)  -> % of one core; / ncpu -> % of VM\n      container CPU      = d(usage_usec)/1e6 / d(wall)        -> % of one core\n  * samples are autocorrelated, so CIs use BATCH MEANS: non-overlapping 5-min batches (30 intervals)\n    within each block; 95% t-interval over a condition's batch means; B - A by Welch's t on batch means\n  * decision latency = the \"| NN.Nms\" of main.py's per-agent decision log line, non-grace lines only,\n    restricted to the B sampling windows (overhead run) or to [repl_cutoff, repl_end] (replication);\n    median / p95 / p99 with numpy's default (linear) percentiles\n  * H3 values are reported for both criteria and both denominators; no verdict is written here",
+ "blocks": {
+  "A1": {
+   "cond": "A",
+   "n_samples": 181,
+   "n_intervals": 180,
+   "start_local": "2026-11-16 18:19:19",
+   "end_local": "2026-11-16 18:49:19",
+   "vm_pct_mean": 5.022932866095461,
+   "main_running_all_samples": false,
+   "main_running_no_samples": true,
+   "dashboard_running_any_sample": false,
+   "rss_kb": null,
+   "window_ts": [
+    1794838759.2169929,
+    1794840559.2172277
+   ]
+  },
+  "B1": {
+   "cond": "B",
+   "n_samples": 181,
+   "n_intervals": 180,
+   "start_local": "2026-11-16 19:21:24",
+   "end_local": "2026-11-16 19:51:24",
+   "vm_pct_mean": 5.398928656629099,
+   "main_running_all_samples": true,
+   "main_running_no_samples": false,
+   "dashboard_running_any_sample": false,
+   "rss_kb": {
+    "median": 569236.0,
+    "max": 571424
+   },
+   "window_ts": [
+    1794842484.3698795,
+    1794844284.3711572
+   ]
+  },
+  "A2": {
+   "cond": "A",
+   "n_samples": 181,
+   "n_intervals": 180,
+   "start_local": "2026-11-16 19:53:32",
+   "end_local": "2026-11-16 20:23:32",
+   "vm_pct_mean": 4.645479746153079,
+   "main_running_all_samples": false,
+   "main_running_no_samples": true,
+   "dashboard_running_any_sample": false,
+   "rss_kb": null,
+   "window_ts": [
+    1794844412.533895,
+    1794846212.5351927
+   ]
+  },
+  "B2": {
+   "cond": "B",
+   "n_samples": 181,
+   "n_intervals": 180,
+   "start_local": "2026-11-16 20:55:38",
+   "end_local": "2026-11-16 21:25:38",
+   "vm_pct_mean": 5.59926954767477,
+   "main_running_all_samples": true,
+   "main_running_no_samples": false,
+   "dashboard_running_any_sample": false,
+   "rss_kb": {
+    "median": 568908.0,
+    "max": 571068
+   },
+   "window_ts": [
+    1794848138.1572173,
+    1794849938.1602566
+   ]
+  }
+ },
+ "conditions": {
+  "A": {
+   "vm_cpu_pct": {
+    "n_batches": 12,
+    "mean": 4.83420630612427,
+    "ci95": [
+     4.585259441971465,
+     5.0831531702770745
+    ]
+   },
+   "vm_cpu_one_core_pct": {
+    "mean": 19.33682522449708,
+    "ci95": [
+     18.34103776788586,
+     20.332612681108298
+    ]
+   },
+   "steal_pct": {
+    "n_batches": 12,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "load1": {
+    "n_batches": 12,
+    "mean": 0.07930555555555555,
+    "ci95": [
+     0.05236022968906087,
+     0.10625088142205022
+    ]
+   },
+   "containers_sum_one_core_pct": {
+    "n_batches": 12,
+    "mean": 5.9111491288808695,
+    "ci95": [
+     5.831846438011068,
+     5.990451819750671
+    ]
+   },
+   "containers_one_core_pct": {
+    "trustguard_orchestrator": {
+     "n_batches": 12,
+     "mean": 2.330545567494016,
+     "ci95": [
+      2.2847584736708906,
+      2.3763326613171416
+     ]
+    },
+    "trustguard_agent1": {
+     "n_batches": 12,
+     "mean": 0.8906965384758935,
+     "ci95": [
+      0.8797926861987775,
+      0.9016003907530095
+     ]
+    },
+    "trustguard_agent2": {
+     "n_batches": 12,
+     "mean": 0.8976641896831166,
+     "ci95": [
+      0.8838719181374775,
+      0.9114564612287557
+     ]
+    },
+    "trustguard_agent3": {
+     "n_batches": 12,
+     "mean": 0.8950167177485513,
+     "ci95": [
+      0.8795830185062047,
+      0.9104504169908979
+     ]
+    },
+    "trustguard_agent4": {
+     "n_batches": 12,
+     "mean": 0.8972261154792927,
+     "ci95": [
+      0.8816082843081169,
+      0.9128439466504684
+     ]
+    }
+   }
+  },
+  "B": {
+   "vm_cpu_pct": {
+    "n_batches": 12,
+    "mean": 5.499099102151934,
+    "ci95": [
+     5.323948943880043,
+     5.674249260423825
+    ]
+   },
+   "vm_cpu_one_core_pct": {
+    "mean": 21.996396408607737,
+    "ci95": [
+     21.295795775520173,
+     22.6969970416953
+    ]
+   },
+   "steal_pct": {
+    "n_batches": 12,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "load1": {
+    "n_batches": 12,
+    "mean": 0.11891666666666666,
+    "ci95": [
+     0.07312424446731365,
+     0.16470908886601965
+    ]
+   },
+   "containers_sum_one_core_pct": {
+    "n_batches": 12,
+    "mean": 6.438011943925036,
+    "ci95": [
+     6.266628609650993,
+     6.60939527819908
+    ]
+   },
+   "containers_one_core_pct": {
+    "trustguard_orchestrator": {
+     "n_batches": 12,
+     "mean": 2.4147534978828222,
+     "ci95": [
+      2.3524717135494755,
+      2.477035282216169
+     ]
+    },
+    "trustguard_agent1": {
+     "n_batches": 12,
+     "mean": 1.006586153678972,
+     "ci95": [
+      0.9764395599673129,
+      1.0367327473906311
+     ]
+    },
+    "trustguard_agent2": {
+     "n_batches": 12,
+     "mean": 0.99725958676789,
+     "ci95": [
+      0.9742491005729073,
+      1.0202700729628726
+     ]
+    },
+    "trustguard_agent3": {
+     "n_batches": 12,
+     "mean": 0.994298730725709,
+     "ci95": [
+      0.9719139628987454,
+      1.0166834985526725
+     ]
+    },
+    "trustguard_agent4": {
+     "n_batches": 12,
+     "mean": 1.025113974869644,
+     "ci95": [
+      0.9682375468478486,
+      1.0819904028914396
+     ]
+    }
+   },
+   "main_py_cpu_one_core_pct": {
+    "n_batches": 12,
+    "mean": 8.127687547223672,
+    "ci95": [
+     7.284271918103254,
+     8.97110317634409
+    ]
+   },
+   "main_py_cpu_vm_pct": {
+    "mean": 2.031921886805918,
+    "ci95": [
+     1.8210679795258136,
+     2.2427757940860227
+    ]
+   }
+  }
+ },
+ "B_minus_A": {
+  "vm_cpu_pct": {
+   "diff": 0.6648927960276643,
+   "ci95": [
+    0.37617449212447884,
+    0.9536110999308497
+   ],
+   "df": 19.746843445067302
+  },
+  "one_core_pct": {
+   "diff": 2.659571184110657,
+   "ci95": [
+    1.5046979684979154,
+    3.8144443997233988
+   ]
+  },
+  "agent_containers_sum_one_core_pct": {
+   "diff": 0.5268628150441668,
+   "ci95": [
+    0.344503625792567,
+    0.7092220042957665
+   ],
+   "df": 15.503961504691297
+  }
+ },
+ "h3_values_no_verdict": {
+  "prereg_final_round2_md_line20": "H3 supported if TrustGuard CPU <= 10% (denominators stated)",
+  "main_py_cpu_share_vm_pct": 2.031921886805918,
+  "main_py_cpu_share_one_core_pct": 8.127687547223672,
+  "ch1_wording": "<= 10% CPU overhead vs an unprotected baseline",
+  "B_minus_A_vm_pct": 0.6648927960276643,
+  "B_minus_A_one_core_pct": 2.659571184110657
+ },
+ "decision_latency_B_blocks": {
+  "log": "/home/trustguard/tg_evidence/main_overhead_20261116_181704.log",
+  "log_sha256": "fc507b0a4d62b2a8b866a1c4210c65515db6c8f92db5aa97bcecedd6da111d09",
+  "n": 1440,
+  "median_ms": 22.1,
+  "p95_ms": 135.82,
+  "p99_ms": 261.8809999999998,
+  "max_ms": 977.8
+ }
+}

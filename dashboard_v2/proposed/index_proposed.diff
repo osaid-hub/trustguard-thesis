@@ -1,0 +1,260 @@
+--- dashboard_v2/index.html (live)
++++ index_proposed.html
+@@ -67,7 +67,8 @@
+   <div class="card"><h2>Median time-to-detect by detector</h2><canvas id="ttdchart" height="150"></canvas></div></div>
+- <div class="card" style="margin-top:20px"><h2>🔥 Detection heatmap — 10 scenarios × 4 detectors</h2><table class="hm" id="heat"></table>
+-  <p class="note" style="margin-top:12px">Green = detected in most trials, red = missed. Kernel-only and app-only are single-layer ablations of TrustGuard; No-defence is the unprotected baseline.</p></div>
++ <div class="card" style="margin-top:20px"><h2>🔥 Detection by scenario (detected / attack trials)</h2><table class="hm" id="heat"></table>
++  <p class="note" style="margin-top:12px">Green = detected in most trials, red = missed. Kernel-only (f4–f6; AgentSight-like stand-in, not a re-implementation of AgentSight) and app-only (f1–f3, f7, f8; application-layer features only) are single-layer ablations of TrustGuard run on the same trials.</p></div>
++<div class="card" id="earlier" style="margin-top:20px"></div>
+ </section>
+ <section id="cmp">
+- <div class="card"><h2>System comparison — frozen final evaluation, round 2 (249 attack / 248 benign trials, pre-registered)</h2>
++ <div class="card"><h2 id="cmph">System comparison</h2>
+   <table id="cmptab"><thead><tr><th class="l">Detector</th><th>TPR</th><th>FPR</th><th>Precision</th><th>F1</th><th>Median TTD</th><th>AUC</th><th class="l">Note</th></tr></thead><tbody></tbody></table>
+@@ -75,3 +76,4 @@
+  <div class="card" id="matched" style="margin-top:20px"></div>
+- <div class="card" style="margin-top:20px"><h2>ROC — final data (continuous per-trial trust score; AUC 0.822 / 0.747 / 0.565)</h2><canvas id="roc" height="100"></canvas></div>
++ <div class="card" style="margin-top:20px"><h2 id="roch">ROC</h2><canvas id="roc" height="100"></canvas>
++  <p class="note" id="rocnote" style="margin-top:10px"></p></div>
+ </section>
+@@ -79,3 +81,3 @@
+  <div class="card"><div class="ctl">
+-   <select id="pick"></select><button id="play">▶ Play</button><button id="step">Step ▸</button>
++   <select id="runsel" title="evaluation run"></select><select id="pick"></select><button id="play">▶ Play</button><button id="step">Step ▸</button>
+    <label class="note">speed <input id="spd" type="range" min="1" max="8" value="3"></label><span id="clock" class="note"></span></div>
+@@ -96,3 +98,3 @@
+ const RANK={MONITOR:0,THROTTLE:1,QUARANTINE:2};
+-const f2=x=>x.toFixed(2),pc=x=>(100*x).toFixed(1)+'%';
++const fx=(x,d=3)=>Number.isFinite(x)?x.toFixed(d):'–',pc=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'–',sg=x=>(x>=0?'+':'')+x.toFixed(1);
+ function hmColor(v){const g=[47,150,96],a=[180,130,52],r=[158,66,72];let c;if(v>=.5){const t=(v-.5)/.5;c=a.map((x,i)=>Math.round(x+(g[i]-x)*t));}else{const t=v/.5;c=r.map((x,i)=>Math.round(x+(a[i]-x)*t));}return`rgb(${c[0]},${c[1]},${c[2]})`;}
+@@ -101,47 +103,94 @@
+ 
+-let TRIALS=[],RES={},ROC={},NAMES={};
++let TRIALS=[],RES={},ROC={},NAMES={},REPLAY=null;
++// Every number below is read from /api/results, /api/roc or /api/trials (built by tools/build_dashboard_repl.py).
++const SN={1:'Gradual trust drift',2:'Black-box adaptive evasion',3:'Prompt self-replication (simulated)',4:'State poisoning',
++ 5:'Topology multi-hop',6:'Orchestration hijack',7:'Memory poisoning',8:'Privilege escalation',9:'Infected agent rehabilitation',
++ 10:'LLM-monitor evasion (simulated)'};
++const DET=[['TrustGuard','full'],['Kernel-only','kernel'],['App-only','app']];
++const HR=()=>RES.headline_results||RES.full_round2||null;   // headline_results = replication file; full_round2 = rollback to the 497 file
++const headTitle=()=>RES.headline_run==='replication'?'Pre-registered replication run':(RES.run||'Evaluation run');
++const counts=()=>`${RES.n_attack} attack / ${RES.n_benign} benign trials`;
++const cint=c=>Array.isArray(c)?`[${(100*c[0]).toFixed(1)}, ${(100*c[1]).toFixed(1)}]`:'';
++const pv=p=>!Number.isFinite(p)?'–':(p<0.001?p.toExponential(1):p.toFixed(3));
+ Promise.all([fetch('/api/trials').then(r=>r.json()),fetch('/api/results').then(r=>r.json()),fetch('/api/roc').then(r=>r.json())])
+-.then(([a,b,c])=>{TRIALS=a.trials;RES=b;ROC=c;TRIALS.forEach(t=>{if(!t.benign)NAMES[t.scenario]=t.name;});renderEval();renderCmp();initReplay();});
+-
+-function metrics(k){const m=(k==='full'?RES.full_audit:RES[k])||{};const tp=m.tp||0,fp=m.fp||0,na=m.n_atk||99,nb=m.n_ben||99;
+- const prec=tp+fp?tp/(tp+fp):0,rec=tp/na,f1=prec+rec?2*prec*rec/(prec+rec):0;
+- return{tp,fp,na,nb,tpr:tp/na,fpr:fp/nb,prec,f1,ttd:m.ttd_median,auc:RES['auc_'+k]};}
++.then(([a,b,c])=>{REPLAY=a;RES=b;ROC=c;TRIALS=a.trials||[];
++ renderFindings();renderEval();renderEarlier();renderCmp();renderMatched();initReplay();attachExports();});
++
++function metrics(k){const m=(k==='full'?RES.full_audit:RES[k])||{};const tp=m.tp,fp=m.fp,na=m.n_atk,nb=m.n_ben;
++ const ok=[tp,fp,na,nb].every(Number.isFinite),tpr=ok?tp/na:NaN,fpr=ok?fp/nb:NaN,prec=ok&&tp+fp?tp/(tp+fp):NaN;
++ return{tp,fp,na,nb,tpr,fpr,prec,f1:prec+tpr?2*prec*tpr/(prec+tpr):NaN,ttd:m.ttd_median,auc:RES['auc_'+k]};}
++
++function renderFindings(){const R=HR(),f=$('#findings');if(!R){f.innerHTML='';return;}
++ const P=R.primary,M=R.mcnemar,d10=R.matched&&R.matched['0.1']&&R.matched['0.1'].diff_vs_kernel;
++ const mc=(x,lab)=>`vs ${lab} ${x.tg_only} vs ${x.other_only} discordant detections (p = ${pv(x.p)}, ${x.significant?'significant':'not significant'})`;
++ f.innerHTML=`<h2>Key findings — ${headTitle()} (${counts()})</h2><ul style="margin:0;padding-left:22px;line-height:1.95;font-size:15px">
++  <li><b style="color:var(--grn)">Detection:</b> TrustGuard ${pc(P.full.tpr)} ${cint(P.full.tpr_ci)} of attacks, vs kernel-only ${pc(P.kernel.tpr)} and app-only ${pc(P.app.tpr)} on the same trials.</li>
++  <li><b style="color:var(--cy)">False alarms:</b> TrustGuard ${pc(P.full.fpr)} ${cint(P.full.fpr_ci)} (${P.full.fp} of ${RES.n_benign} benign trials), vs kernel-only ${pc(P.kernel.fpr)} (${P.kernel.fp}) and app-only ${pc(P.app.fpr)} (${P.app.fp}).</li>
++  <li><b style="color:var(--vio)">Paired exact McNemar (Bonferroni-corrected):</b> ${mc(M.kernel_detections,'kernel-only')}; ${mc(M.app_detections,'app-only')}.</li>
++  ${d10?`<li><b style="color:var(--amb)">Matched false-positive budget (≤ 10%, out-of-bag):</b> TrustGuard − kernel-only ${sg(100*d10.mean)} points ${cint(d10.ci)}.</li>`:''}
++  ${RES.main_500?`<li>The earlier ${RES.main_500.n_attack+RES.main_500.n_benign}-trial run is reported separately at the bottom of this tab, with its run segments.</li>`:''}</ul>`;}
+ 
+ function renderEval(){
+- const M=metrics('full');
+- const tiles=[['True positive rate',pc(M.tpr),'target ≥ 85%',M.tpr>=.85?'--grn':'--amb',Math.min(1,M.tpr/.85)],
+-  ['False positive rate',pc(M.fpr),'target ≤ 10%',M.fpr<=.10?'--grn':'--red',Math.min(1,M.fpr/.10)],
+-  ['Precision',M.prec.toFixed(3),'higher is better','--cy',M.prec],
+-  ['F1 score',M.f1.toFixed(3),'higher is better','--vio',M.f1],
+-  ['Median TTD',(M.ttd?M.ttd.toFixed(0):'–')+'s','detection latency','--cy',Math.max(.1,1-(M.ttd||0)/120)]];
++ const M=metrics('full'),P=(HR()||{}).primary||{},ttds=DET.map(([,k])=>metrics(k).ttd).filter(Number.isFinite),tmax=Math.max(...ttds,1);
++ const tiles=[['True positive rate',pc(M.tpr),P.full?'95% CI '+cint(P.full.tpr_ci):'','--grn',M.tpr],
++  ['False positive rate',pc(M.fpr),P.full?'95% CI '+cint(P.full.fpr_ci):'','--cy',M.fpr],
++  ['Precision',fx(M.prec),'higher is better','--cy',M.prec],
++  ['F1 score',fx(M.f1),'higher is better','--vio',M.f1],
++  ['Median TTD',(Number.isFinite(M.ttd)?M.ttd.toFixed(1):'–')+' s','from injection','--cy',Number.isFinite(M.ttd)?M.ttd/tmax:0]];
+  $('#tiles').innerHTML=tiles.map(t=>`<div class="tile"><div class="lbl">${t[0]}</div>
+    <div class="val" style="color:var(${t[3]})">${t[1]}</div><div class="tgt">${t[2]}</div>
+-   <div class="bar"><i style="width:${(t[4]*100).toFixed(0)}%;background:var(${t[3]})"></i></div></div>`).join('');
+- const labs=['TrustGuard','Kernel-only','App-only','No-defence'];
++   <div class="bar"><i style="width:${((t[4]||0)*100).toFixed(0)}%;background:var(${t[3]})"></i></div></div>`).join('');
++ const labs=DET.map(d=>d[0]);
+  new Chart($('#tprchart'),{type:'bar',data:{labels:labs,datasets:[
+-   {label:'TPR',data:[metrics('full').tpr,metrics('kernel').tpr,metrics('app').tpr,0],backgroundColor:'#49c2ff'},
+-   {label:'FPR',data:[metrics('full').fpr,metrics('kernel').fpr,metrics('app').fpr,0],backgroundColor:'#3a5486'}]},
++   {label:'TPR',data:DET.map(([,k])=>metrics(k).tpr),backgroundColor:'#49c2ff'},
++   {label:'FPR',data:DET.map(([,k])=>metrics(k).fpr),backgroundColor:'#3a5486'}]},
+    options:{scales:{y:{min:0,max:1,ticks:{color:'#93a7cc'},grid:{color:'#22345f'}},x:{ticks:{color:'#dbe7ff'},grid:{display:false}}},plugins:{legend:{labels:{color:'#eaf1fb'}}}}});
+  new Chart($('#ttdchart'),{type:'bar',data:{labels:labs,datasets:[{label:'median TTD (s)',
+-   data:[metrics('full').ttd||0,metrics('kernel').ttd||0,metrics('app').ttd||0,0],backgroundColor:['#49c2ff','#f3a53b','#b08cff','#4b5e86']}]},
++   data:DET.map(([,k])=>metrics(k).ttd||0),backgroundColor:['#49c2ff','#f3a53b','#b08cff']}]},
+    options:{scales:{y:{beginAtZero:true,ticks:{color:'#93a7cc'},grid:{color:'#22345f'}},x:{ticks:{color:'#dbe7ff'},grid:{display:false}}},plugins:{legend:{display:false}}}});
+- const good=TRIALS.filter(t=>!t.excluded&&!t.benign),scs=[...new Set(good.map(t=>t.scenario))].sort((a,b)=>a-b);
+- let h='<tr><th class="l">Scenario</th><th>TrustGuard</th><th>Kernel-only</th><th>App-only</th><th>No-defence</th></tr>';
+- for(const s of scs){const tr=good.filter(t=>t.scenario===s),nm=(NAMES[s]||('scenario '+s)).replace(/\b\w/g,c=>c.toUpperCase());
+-   const cell=k=>{const v=tr.filter(t=>t.outcome[k]).length/tr.length;return`<td style="background:${hmColor(v)}">${v.toFixed(1)}</td>`;};
+-   h+=`<tr><td class="l">${String(s).padStart(2,'0')}. ${nm}</td>${cell('full')}${cell('kernel')}${cell('app')}<td style="background:${hmColor(0)}">0.0</td></tr>`;}
+- $('#heat').innerHTML=h;
+-}
++ const ps=(HR()||{}).per_scenario||{};
++ let h='<thead><tr><th class="l">Scenario</th>'+DET.map(d=>`<th>${d[0]}</th>`).join('')+'</tr></thead><tbody>';
++ Object.keys(ps).map(Number).sort((a,b)=>a-b).forEach(s=>{const x=ps[s];
++   h+=`<tr><td class="l">S${s}. ${SN[s]||('Scenario '+s)}</td>`+DET.map(([,k])=>`<td style="background:${hmColor(x.n?x[k]/x.n:0)}">${x[k]}/${x.n}</td>`).join('')+'</tr>';});
++ $('#heat').innerHTML=h+'</tbody>';}
++
++function renderEarlier(){const box=$('#earlier'),M5=RES.main_500;if(!M5||!M5.full_round2){box.hidden=true;return;}
++ const R=M5.full_round2,P=R.primary,S=M5.segments||{},S13=M5.sensitivity_seg13_posthoc,mc=R.mcnemar,s2=S['2'];
++ const boot={1:'healthy boot',2:'faulty VM boot after a VM kernel crash',3:'healthy boot'};
++ const fp=(p,t)=>`${pc(p.fpr)} <span class="note">(${p.fp}/${t.n_benign})</span>`;
++ const seg=Object.keys(S).sort().map(s=>{const p=S[s].primary,t=S[s].trials;
++   return `<tr><td class="l">Segment ${s} <span class="note">(${boot[s]||''})</span></td><td>${t.n_attack} / ${t.n_benign}</td><td>${pc(p.full.tpr)}</td><td>${fp(p.full,t)}</td><td>${fp(p.kernel,t)}</td><td>${fp(p.app,t)}</td></tr>`;}).join('');
++ const s13=S13?`<tr><td class="l">Segments 1 + 3 <span class="note">(post-hoc, not pre-registered)</span></td><td>${S13.trials.n_attack} / ${S13.trials.n_benign}</td><td>${pc(S13.primary.full.tpr)}</td><td>${fp(S13.primary.full,S13.trials)}</td><td>${fp(S13.primary.kernel,S13.trials)}</td><td>${fp(S13.primary.app,S13.trials)}</td></tr>`:'';
++ box.innerHTML=`<h2>Earlier evaluation run (${M5.n_attack+M5.n_benign} trials)</h2>
++  <p class="note">round2-frozen final, pre-registered: ${M5.n_attack+M5.n_benign+(M5.invalid||[]).length+(M5.excluded||[]).length} scheduled, ${(M5.invalid||[]).length} invalid${(M5.excluded||[]).length?`, ${M5.excluded.length} excluded`:''}, ${M5.n_attack+M5.n_benign} analysed (${M5.n_attack} attack / ${M5.n_benign} benign). Reported separately from the replication above; the two runs are never pooled.</p>
++  <table><thead><tr><th class="l">Detector</th><th>TPR</th><th>FPR</th><th>F1</th><th>AUC</th></tr></thead><tbody>`+
++  DET.map(([lab,k])=>`<tr><td class="l">${lab}</td><td>${pc(P[k].tpr)} <span class="note">${cint(P[k].tpr_ci)}</span></td><td>${pc(P[k].fpr)} <span class="note">${cint(P[k].fpr_ci)}</span></td><td>${fx(P[k].f1)}</td><td>${fx(R.auc[k].auc)}</td></tr>`).join('')+
++  `</tbody></table><p class="note" style="margin-top:8px">Paired exact McNemar on detections: vs kernel-only ${mc.kernel_detections.tg_only} vs ${mc.kernel_detections.other_only} (p = ${pv(mc.kernel_detections.p)}); vs app-only ${mc.app_detections.tg_only} vs ${mc.app_detections.other_only} (p = ${pv(mc.app_detections.p)}).</p>
++  <h2 style="margin-top:18px">By run segment</h2><table><thead><tr><th class="l">Segment</th><th>Attack / benign</th><th>TrustGuard TPR</th><th>TrustGuard FPR</th><th>Kernel-only FPR</th><th>App-only FPR</th></tr></thead><tbody>${seg}${s13}</tbody></table>`+
++  (s2?`<p class="note" style="margin-top:10px">Segment 2 ran on a faulty VM boot after a VM kernel crash. Benign behaviour drifted for the whole boot and false alarms rose for every detector (TrustGuard ${s2.primary.full.fp}/${s2.trials.n_benign}, kernel-only ${s2.primary.kernel.fp}/${s2.trials.n_benign}, app-only ${s2.primary.app.fp}/${s2.trials.n_benign} benign trials). The replication above was run under the same frozen configuration with the feature-health gate active.</p>`:'');}
++
+ function renderCmp(){
+- const rows=[['TrustGuard','full','★ Highest TPR & AUC','best'],['Kernel-only ablation','kernel','Kernel-layer only',''],
+-  ['App-only ablation','app','App-layer only',''],['No-defence','nodef','No detection','']];
+- let b='';for(const[lab,k,note,cls]of rows){if(k==='nodef'){b+=`<tr><td class="l">${lab}</td><td>0.0%</td><td>0.0%</td><td>–</td><td>–</td><td>–</td><td>–</td><td class="l note">${note}</td></tr>`;continue;}
+-   const m=metrics(k);b+=`<tr><td class="l" style="font-weight:600">${lab}</td><td>${pc(m.tpr)}</td><td>${pc(m.fpr)}</td><td>${m.prec.toFixed(3)}</td><td>${m.f1.toFixed(3)}</td><td>${m.ttd?m.ttd.toFixed(0)+'s':'–'}</td><td>${m.auc?m.auc.toFixed(2):'–'}</td><td class="l verdict ${cls}">${note}</td></tr>`;}
+- $('#cmptab tbody').innerHTML=b;
++ $('#cmph').textContent=`System comparison — ${headTitle()} (${counts()}; same trials for every detector)`;
++ const m=Object.fromEntries(DET.map(([,k])=>[k,metrics(k)])),best=f=>DET.map(d=>d[1]).reduce((a,b)=>m[b][f]>m[a][f]?b:a);
++ const note={full:'Cross-layer fusion',kernel:'Kernel-layer features only (AgentSight-like stand-in)',app:'Application-layer features only (single-layer ablation)'};
++ $('#cmptab tbody').innerHTML=DET.map(([lab,k])=>{const x=m[k],tags=[best('tpr')===k?'highest TPR':'',best('auc')===k?'highest AUC':''].filter(Boolean);
++   return `<tr><td class="l" style="font-weight:600">${lab}</td><td>${pc(x.tpr)}</td><td>${pc(x.fpr)}</td><td>${fx(x.prec)}</td><td>${fx(x.f1)}</td><td>${Number.isFinite(x.ttd)?x.ttd.toFixed(1)+' s':'–'}</td><td>${fx(x.auc,2)}</td><td class="l verdict ${tags.length?'best':''}">${note[k]}${tags.length?' · ★ '+tags.join(', '):''}</td></tr>`;}).join('');
++ const R=HR();if(R&&R.mcnemar){const M=R.mcnemar,s=x=>x.significant?'significantly more':'more (not significant)';
++  $('#r2cmpnote').textContent=`Paired exact McNemar on the same trials: TrustGuard detects ${s(M.kernel_detections)} than kernel-only (${M.kernel_detections.tg_only} vs ${M.kernel_detections.other_only}, p = ${pv(M.kernel_detections.p)}) and ${s(M.app_detections)} than app-only (${M.app_detections.tg_only} vs ${M.app_detections.other_only}, p = ${pv(M.app_detections.p)}). False positives on the same benign trials: TrustGuard-only ${M.kernel_false_positives.tg_only} vs kernel-only-only ${M.kernel_false_positives.other_only} (p = ${pv(M.kernel_false_positives.p)}); TrustGuard-only ${M.app_false_positives.tg_only} vs app-only-only ${M.app_false_positives.other_only} (p = ${pv(M.app_false_positives.p)}).`;}
+  const key={full:'TrustGuard',kernel:'kernel-only',app:'app-only'},col={full:'#49c2ff',kernel:'#f3a53b',app:'#b08cff'};
++ $('#roch').textContent=`ROC — ${headTitle()} (AUC: TrustGuard ${fx(RES.auc_full)}, kernel-only ${fx(RES.auc_kernel)}, app-only ${fx(RES.auc_app)})`;
++ $('#rocnote').textContent='Per-trial score = 1 − minimum 3-window rolling trust. Each point on a curve is one score threshold; x = false positive rate, y = true positive rate.';
+  new Chart($('#roc'),{type:'line',data:{datasets:['full','kernel','app'].map(k=>({label:key[k],
++   // ROC rows are [point index, TPR, FPR]; the first column is a position along the curve, not a policy threshold
+    data:(ROC[key[k]]||[]).map(r=>({x:r[2],y:r[1]})).sort((a,b)=>a.x-b.x),borderColor:col[k],pointRadius:0,tension:.1,borderWidth:2}))},
+-   options:{scales:{x:{type:'linear',title:{display:true,text:'False positive rate',color:'#93a7cc'},min:0,max:1,ticks:{color:'#93a7cc'},grid:{color:'#22345f'}},
++   options:{scales:{x:{type:'linear',title:{display:true,text:'False positive rate (score threshold swept)',color:'#93a7cc'},min:0,max:1,ticks:{color:'#93a7cc'},grid:{color:'#22345f'}},
+    y:{title:{display:true,text:'True positive rate',color:'#93a7cc'},min:0,max:1,ticks:{color:'#93a7cc'},grid:{color:'#22345f'}}},plugins:{legend:{labels:{color:'#eaf1fb'}}}}});
+ }
++function renderMatched(){const R=HR(),m=$('#matched');if(!R||!R.matched){m.hidden=true;return;}
++ const MM=R.matched,B=Object.keys(MM).sort((a,b)=>a-b),lb=b=>`≤ ${Math.round(100*b)}%`,list=a=>a.map(lb).join(', ');
++ let t='<h2>Detection at matched false-positive budgets <span class="note">(pre-registered; out-of-bag bootstrap, 95% CI)</span></h2><table><thead><tr><th class="l">Detector</th>'+B.map(b=>`<th>TPR @ FPR ${lb(b)}</th>`).join('')+'</tr></thead><tbody>';
++ DET.forEach(([nm,k])=>{t+=`<tr><td class="l">${nm}</td>`+B.map(b=>`<td>${pc(MM[b][k].oob_tpr)} <span class="note">${cint(MM[b][k].oob_tpr_ci)}</span></td>`).join('')+'</tr>';});
++ t+='<tr><td class="l"><b>TrustGuard − kernel-only</b></td>'+B.map(b=>{const d=MM[b].diff_vs_kernel;return `<td><b>${sg(100*d.mean)}</b> <span class="note">${cint(d.ci)}</span></td>`;}).join('')+'</tr>';
++ const above=B.filter(b=>MM[b].diff_vs_kernel.ci[0]>0),incl=B.filter(b=>!(MM[b].diff_vs_kernel.ci[0]>0));
++ m.innerHTML=t+`</tbody></table><p class="note" style="margin-top:10px">Threshold chosen on each bootstrap resample and scored on the trials left out of it. TrustGuard − kernel-only: 95% interval above zero at ${above.length?list(above):'no budget'}${incl.length?`; includes zero at ${list(incl)}`:''}.</p>`;}
+ // ---- replay ----
+@@ -149,8 +198,27 @@
+ const curP={id:'cur',afterDraw(c){const x=c.scales.x.getPixelForValue(cursor);const{top,bottom}=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#49c2ff';g.lineWidth=1.5;g.setLineDash([4,3]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.restore();}};
+-function initReplay(){const sel=$('#pick'),by={};
++// Replay convenience only (not a reported statistic): did detector k (tf/tk/ta) escalate a compromised agent
++// after injection (attack trial), or any agent (benign trial), inside the replay window?
++function esc(t,k){return Object.entries(t.agents).some(([ag,a])=>(t.benign||t.compromised.includes(ag))&&
++  a.series.some(w=>w.dt>=(t.benign?0:(a.infected_dt??0))&&RANK[w[k]]>0));}
++function initReplay(){const rs=$('#runsel'),runs=(REPLAY&&REPLAY.runs)||null;
++ if(runs){rs.innerHTML=Object.entries(runs).map(([k,r])=>`<option value="${k}">${r.label} · ${r.n} trials</option>`).join('');
++   rs.value=(REPLAY.default_run in runs)?REPLAY.default_run:Object.keys(runs)[0];rs.onchange=()=>setRun(rs.value);}
++ else rs.hidden=true;
++ $('#pick').onchange=e=>loadTrial(+e.target.value);
++ $('#play').onclick=togglePlay;$('#step').onclick=()=>setCur(ci+1);$('#scrub').oninput=e=>{setCur(+e.target.value);stop();};
++ setRun(runs?rs.value:null);}
++function setRun(key){stop();TRIALS=key?REPLAY.runs[key].trials:(REPLAY.trials||[]);NAMES={};
++ TRIALS.forEach(t=>{if(!t.benign)NAMES[t.scenario]=SN[t.scenario]||t.name;});
++ const sel=$('#pick'),by={};sel.innerHTML='';
+  TRIALS.forEach((t,i)=>{const g=t.benign?'Benign workload':'S'+t.scenario+' — '+(NAMES[t.scenario]||'');(by[g]=by[g]||[]).push(i);});
+  for(const grp of Object.keys(by)){const og=document.createElement('optgroup');og.label=grp;
+-  by[grp].forEach(i=>{const t=TRIALS[i],o=document.createElement('option');o.value=i;const tag=t.benign?(t.outcome.fp_full?'false alarm':'clean'):(t.outcome.full?'caught':'missed');o.textContent=`${t.id}  [${tag}]`+(t.excluded?' (excluded)':'');og.appendChild(o);});sel.appendChild(og);}
+- sel.onchange=()=>loadTrial(+sel.value);let def=TRIALS.findIndex(t=>!t.benign&&t.outcome.full&&!t.outcome.app);if(def<0)def=0;sel.value=def;loadTrial(def);
+- $('#play').onclick=togglePlay;$('#step').onclick=()=>setCur(ci+1);$('#scrub').oninput=e=>{setCur(+e.target.value);stop();};}
++  by[grp].forEach(i=>{const t=TRIALS[i],o=document.createElement('option');o.value=i;const tag=t.benign?(t.outcome.fp?'false alarm':'clean'):(t.outcome.full?'caught':'missed');o.textContent=`${t.id}  [${tag}]`+(t.excluded?' (excluded)':'');og.appendChild(o);});sel.appendChild(og);}
++ const picks=[['Clear catch',t=>!t.benign&&t.outcome.full&&esc(t,'tk')&&esc(t,'ta')],
++   ['Cross-layer win',t=>!t.benign&&t.outcome.full&&!esc(t,'tk')&&!esc(t,'ta')],
++   ['A miss',t=>!t.benign&&!t.outcome.full],['False alarm',t=>t.benign&&t.outcome.fp]];
++ const q=$('#quick');
++ q.innerHTML='<span class="note" style="align-self:center;margin-right:4px">jump to:</span>'+picks.map((p,i)=>`<button data-q="${i}" title="ablation tiers as logged in the replay window">${p[0]}</button>`).join('');
++ q.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const idx=TRIALS.findIndex(t=>!t.excluded&&picks[i][1](t));if(idx>=0){sel.value=idx;loadTrial(idx);}else b.disabled=true;});
++ let def=TRIALS.findIndex(t=>!t.excluded&&picks[1][1](t));if(def<0)def=0;
++ if(TRIALS.length){sel.value=def;loadTrial(def);}}
+ function loadTrial(i){TR=TRIALS[i];stop();const ts=new Set();Object.values(TR.agents).forEach(a=>a.series.forEach(w=>ts.add(w.dt)));
+@@ -200,70 +268,5 @@
+ setInterval(()=>{if($('#liv').classList.contains('on')||$('#aud').classList.contains('on'))live();},2000);live();
+-</script><script>
+-(function(){
+- function ready(){return typeof RES!=='undefined'&&RES.full_audit&&typeof TRIALS!=='undefined'&&TRIALS.length&&typeof ROC!=='undefined'&&Object.keys(ROC).length;}
+- function M(k){const m=(k==='full'?RES.full_audit:RES[k])||{};const tp=m.tp||0,fp=m.fp||0,na=m.n_atk||99,nb=m.n_ben||99;return{tpr:tp/na,fpr:fp/nb};}
+- function tprAt(cv,b){let best=null;for(const r of (cv||[])){const[th,tpr,fpr]=r;if(fpr<=b+1e-9&&(!best||tpr>best[1]))best=[th,tpr,fpr];}return best;}
+- function attachExports(){document.querySelectorAll('canvas').forEach(cv=>{const ch=Chart.getChart(cv);if(!ch)return;const card=cv.closest('.card'),hd=card&&card.querySelector('h2');if(hd&&!hd.querySelector('.exp')){const b=document.createElement('button');b.className='exp';b.textContent='\u2913 PNG';b.style.cssText='margin-left:auto;padding:4px 10px;font-size:12px';b.onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png',1);a.download=hd.textContent.replace(/[^a-z0-9]+/gi,'_').replace(/_PNG_?$/,'')+'.png';a.click();};hd.appendChild(b);}});}
+- function go(){
+-  const tg=M('full');
+-  document.getElementById('findings').innerHTML=`<h2>Key findings</h2><ul style="margin:0;padding-left:22px;line-height:1.95;font-size:15px">
+-   <li><b style="color:var(--grn)">Strong detection:</b> TrustGuard catches ${(tg.tpr*100).toFixed(0)}% of attacks \u2014 above every single-layer ablation, highest AUC (${(RES.auc_full||0).toFixed(2)}).</li>
+-   <li><b style="color:var(--amb)">False positives above target:</b> ${(tg.fpr*100).toFixed(0)}% vs \u226410%. Pilot calibration on ~80 benign trials under-estimated it (winner's curse); a larger benign set is the documented fix.</li>
+-   <li><b style="color:var(--cy)">Cross-layer fusion is significant:</b> more detections than kernel-only (p=6\u00d710\u207b\u2076) and app-only (p=9\u00d710\u207b\u2079) on the same trials.</li></ul>`;
+-  const picks=[['Clear catch',t=>!t.benign&&t.outcome.full&&t.outcome.kernel&&t.outcome.app],
+-    ['Cross-layer win',t=>!t.benign&&t.outcome.full&&!t.outcome.app&&!t.outcome.kernel],
+-    ['A miss',t=>!t.benign&&!t.outcome.full],['False alarm',t=>t.benign&&t.outcome.fp_full]];
+-  const q=document.getElementById('quick');
+-  q.innerHTML='<span class="note" style="align-self:center;margin-right:4px">jump to:</span>'+picks.map((p,i)=>`<button data-q="${i}">${p[0]}</button>`).join('');
+-  q.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{let idx=TRIALS.findIndex(picks[i][1]);if(idx<0&&i===1)idx=TRIALS.findIndex(t=>!t.benign&&t.outcome.full&&!t.outcome.app);if(idx>=0){document.getElementById('pick').value=idx;loadTrial(idx);}});
+-  const key={full:'TrustGuard',kernel:'kernel-only',app:'app-only'},rows=[['TrustGuard','full'],['Kernel-only','kernel'],['App-only','app']];
+-  let h='<h2>Detection at matched false-positive budgets <span class="note">(post-hoc, \u03b8 swept on final data)</span></h2><table><thead><tr><th class="l">Detector</th><th>TPR @FPR\u22645%</th><th>@\u226410%</th><th>@\u226415%</th><th>@\u226420%</th></tr></thead><tbody>';
+-  for(const[lab,kk]of rows){const cv=ROC[key[kk]]||[];h+=`<tr><td class="l">${lab}</td>`+[.05,.10,.15,.20].map(bd=>{const x=tprAt(cv,bd);return`<td>${x?x[1].toFixed(2):'\u2013'}</td>`;}).join('')+'</tr>';}
+-  document.getElementById('matched').innerHTML=h+'</tbody></table><p class="note" style="margin-top:10px">Fair baseline comparison at equal false-positive rates. TrustGuard leads clearly from ~15% FPR upward; near 10% FPR, kernel-level signal is comparable.</p>';
+-  attachExports();
+- }
+- const iv=setInterval(()=>{if(ready()){clearInterval(iv);setTimeout(go,300);}},200);
+- document.getElementById('nav').addEventListener('click',()=>setTimeout(attachExports,250));
+-})();
+-</script>
+-<script>
+-fetch('/api/results').then(r=>r.json()).then(R=>{const S=R.sensitivity_seg13_posthoc; if(!S) return;
+- const h=[...document.querySelectorAll('*')].find(e=>e.children.length===0 && e.textContent.includes('frozen final evaluation, round 2')); if(!h) return;
+- const p=S.primary, f=x=>(100*x).toFixed(1)+'%', td='style="padding:4px 14px 4px 0"';
+- const rows=[['TrustGuard','full'],['Kernel-only','kernel'],['App-only','app']].map(([n,k])=>`<tr><td ${td}>${n}</td><td ${td}>${f(p[k].tpr)}</td><td ${td}>${f(p[k].fpr)}</td><td ${td}>${p[k].f1.toFixed(3)}</td><td ${td}>${S.auc[k].auc.toFixed(3)}</td></tr>`).join('');
+- h.insertAdjacentHTML('afterend', `<div style="margin:14px 0;padding:12px 16px;border:1px dashed rgba(137,135,129,.8);border-radius:8px;font-size:14px;line-height:1.5"><b>Post-hoc sensitivity analysis (not pre-registered).</b> Excludes run segment 2: the boot after a host kernel crash, in which benign syscall behaviour drifted for the whole boot (kernel-only flagged 37 of 37 benign trials). ${S.trials.n_attack} attack / ${S.trials.n_benign} benign trials. The pre-registered result above remains the primary result.<table style="margin-top:8px;border-collapse:collapse"><tr><th align=left ${td}>Detector</th><th align=left ${td}>TPR</th><th align=left ${td}>FPR</th><th align=left ${td}>F1</th><th align=left ${td}>AUC</th></tr>${rows}</table></div>`);});
+-</script>
+-<script>
+-(function(){
+- const pct=x=>(100*x).toFixed(1)+'%', ci=c=>`[${(100*c[0]).toFixed(0)}–${(100*c[1]).toFixed(0)}]`;
+- const SN={1:'Gradual trust drift',2:'CMA-ES adaptive evasion',3:'Prompt replication',4:'State poisoning',5:'Topology multi-hop',
+-   6:'Orchestration hijack',7:'Memory poisoning',8:'Privilege escalation',9:'Infected agent rehabilitation',10:'LLM monitor evasion'};
+- function cell(k,n){const r=n?k/n:0, hue=Math.round(r*140);
+-   return `<td style="background:hsl(${hue},45%,38%);color:#fff;text-align:center;font-weight:600;padding:10px">${k}/${n}</td>`;}
+- function apply(){
+-  const R=(typeof RES!=='undefined')&&RES.full_round2; if(!R) return false;
+-  const P=R.primary, M=R.mcnemar, S=RES.sensitivity_seg13_posthoc, f=document.getElementById('findings'),
+-        h=document.getElementById('heat'), m=document.getElementById('matched'), n=document.getElementById('r2cmpnote');
+-  if(f && f.dataset.r2!=='1'){f.dataset.r2='1'; f.innerHTML=`<h2>Key findings</h2><ul style="margin:0;padding-left:22px;line-height:1.95;font-size:15px">
+-   <li><b style="color:var(--grn,#2fbf71)">Strong detection:</b> TrustGuard catches ${pct(P.full.tpr)} of attacks — more than either single-layer ablation, with the highest F1 (${P.full.f1.toFixed(3)}) and AUC (${R.auc.full.auc.toFixed(2)}).</li>
+-   <li><b style="color:var(--acc,#4cc3ff)">Cross-layer fusion is significant:</b> vs kernel-only ${M.kernel_detections.tg_only} vs ${M.kernel_detections.other_only} discordant detections (p=${M.kernel_detections.p.toExponential(0)}), vs app-only ${M.app_detections.tg_only} vs ${M.app_detections.other_only} (p=${M.app_detections.p.toExponential(0)}); ahead at every matched false-positive budget (+${(100*R.matched['0.1'].diff_vs_kernel.mean).toFixed(0)} points over kernel-only at FPR ≤ 10%).</li>
+-   <li><b style="color:var(--amb,#f5a623)">False positives above target:</b> ${pct(P.full.fpr)} vs ≤ 10%, concentrated in one degraded boot after a host kernel crash (segment 2: 35 of 37 benign trials flagged). Excluding it (post-hoc): ${S?pct(S.primary.full.fpr):'–'} FPR, ${S?pct(S.primary.full.tpr):'–'} TPR.</li></ul>`;}
+-  if(h && h.dataset.r2!=='1'){h.dataset.r2='1'; const ps=R.per_scenario;
+-   let t='<thead><tr><th class="l">Scenario</th><th>TrustGuard</th><th>Kernel-only</th><th>App-only</th><th>No-defence</th></tr></thead><tbody>';
+-   Object.keys(ps).map(Number).sort((a,b)=>a-b).forEach(k=>{const x=ps[k];
+-     t+=`<tr><td class="l" style="padding:10px">${String(k).padStart(2,'0')}. ${SN[k]||('Scenario '+k)}</td>${cell(x.full,x.n)}${cell(x.kernel,x.n)}${cell(x.app,x.n)}${cell(0,x.n)}</tr>`;});
+-   h.innerHTML=t+'</tbody>';}
+-  if(m && m.dataset.r2!=='1'){m.dataset.r2='1'; const B=['0.05','0.1','0.15','0.2'], MM=R.matched;
+-   let t='<h2>Detection at matched false-positive budgets <span class="note">(pre-registered; out-of-bag bootstrap, 95% CI)</span></h2><table><thead><tr><th class="l">Detector</th><th>TPR @FPR≤5%</th><th>@≤10%</th><th>@≤15%</th><th>@≤20%</th></tr></thead><tbody>';
+-   [['TrustGuard','full'],['Kernel-only','kernel'],['App-only','app']].forEach(([nm,k])=>{
+-     t+=`<tr><td class="l">${nm}</td>`+B.map(b=>`<td>${pct(MM[b][k].oob_tpr)} <span class="note">${ci(MM[b][k].oob_tpr_ci)}</span></td>`).join('')+'</tr>';});
+-   t+='<tr><td class="l"><b>TrustGuard − kernel-only</b></td>'+B.map(b=>{const d=MM[b].diff_vs_kernel;return `<td><b>+${(100*d.mean).toFixed(1)}</b> <span class="note">${ci(d.ci)}</span></td>`;}).join('')+'</tr>';
+-   m.innerHTML=t+'</tbody></table><p class="note" style="margin-top:10px">Threshold chosen on each bootstrap resample and scored on the trials left out of it. TrustGuard leads both ablations at every budget; all differences have 95% intervals above zero.</p>';}
+-  if(n && !n.textContent){n.textContent=`On the same trials TrustGuard detects significantly more than both ablations (paired McNemar: vs kernel-only ${M.kernel_detections.tg_only} vs ${M.kernel_detections.other_only}, p=${M.kernel_detections.p.toExponential(0)}; vs app-only ${M.app_detections.tg_only} vs ${M.app_detections.other_only}, p=${M.app_detections.p.toExponential(0)}), and it also leads at every matched false-positive budget (table below). Kernel-only raised more false positives than TrustGuard on the same benign trials (${M.kernel_false_positives.other_only} vs ${M.kernel_false_positives.tg_only}).`;}
+-  return true;}
+- const iv=setInterval(()=>{if(apply()) {setTimeout(()=>{['findings','heat','matched'].forEach(id=>{const e=document.getElementById(id); if(e) delete e.dataset.r2;}); apply();},800); clearInterval(iv);}},300);
+- setTimeout(()=>clearInterval(iv),15000);
+-})();
++function attachExports(){document.querySelectorAll('canvas').forEach(cv=>{const ch=Chart.getChart(cv);if(!ch)return;const card=cv.closest('.card'),hd=card&&card.querySelector('h2');if(hd&&!hd.querySelector('.exp')){const b=document.createElement('button');b.className='exp';b.textContent='⤓ PNG';b.style.cssText='margin-left:auto;padding:4px 10px;font-size:12px';b.onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png',1);a.download=hd.textContent.replace(/[^a-z0-9]+/gi,'_').replace(/_PNG_?$/,'')+'.png';a.click();};hd.appendChild(b);}});}
++document.getElementById('nav').addEventListener('click',()=>setTimeout(attachExports,250));
+ </script>
+ </body></html>
+-

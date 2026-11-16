@@ -1,0 +1,57 @@
+PHASE7 RETRAIN START 2026-10-31T23:50:06Z - waiting for extractor calibration to freeze
+calibration frozen at 1793492274.3472168 (2026-11-01T00:18:06Z); collecting 4 h of healthy windows
+building training data...
+usable windows (since=1793492274): 5764
+runs=4 X_if=(5764, 8) X_seq=(5724, 10, 8) y_next=(5724, 8)
+mean: [0.02500000037252903, 0.3440000116825104, 0.15000000596046448, 0.035999998450279236, 0.2199999988079071, 0.0010000000474974513, 0.028999999165534973, 0.0]
+retraining IF + LSTM...
+2026-11-01 08:18:11.869 | INFO     | layer2_trust.isolation_forest:__init__:56 - IsolationForestModel created: n_estimators=200, contamination=0.02, random_state=42
+2026-11-01 08:18:11.869 | INFO     | layer2_trust.isolation_forest:fit:66 - Training Isolation Forest on 5764 samples...
+2026-11-01 08:18:12.121 | SUCCESS  | layer2_trust.isolation_forest:fit:79 - Isolation Forest trained successfully:
+  Samples: 5764
+  Score range on training data: [0.0000, 1.0000]
+  Mean score: 0.1938
+  train_min: -0.1219, train_max: 0.2274
+2026-11-01 08:18:12.225 | SUCCESS  | layer2_trust.isolation_forest:save:191 - Isolation Forest saved: layer2_trust/models/isolation_forest.pkl
+2026-11-01 08:18:12.227 | INFO     | layer2_trust.lstm_model:__init__:65 - LSTM using device: cpu
+2026-11-01 08:18:12.232 | INFO     | layer2_trust.lstm_model:train_predictor:119 - Training LSTM predictor: 5724 sequences, 60 epochs
+2026-11-01 08:18:19.247 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [10/60] MSE=0.008632
+2026-11-01 08:18:24.433 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [20/60] MSE=0.008379
+2026-11-01 08:18:32.295 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [30/60] MSE=0.008269
+2026-11-01 08:18:38.005 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [40/60] MSE=0.008241
+2026-11-01 08:18:43.636 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [50/60] MSE=0.008222
+2026-11-01 08:18:51.125 | INFO     | layer2_trust.lstm_model:train_predictor:140 - Epoch [60/60] MSE=0.008214
+2026-11-01 08:18:51.241 | SUCCESS  | layer2_trust.lstm_model:train_predictor:151 - LSTM predictor trained: final MSE=0.008214, err_lo(p95)=0.022964, err_hi(p99.9)=0.119849
+2026-11-01 08:18:51.242 | INFO     | layer2_trust.lstm_model:train_predictor:155 - healthy D_LSTM: mean=0.008 p99=0.223 frac>0.5=0.003
+2026-11-01 08:18:51.248 | SUCCESS  | layer2_trust.lstm_model:save:171 - LSTM model saved: layer2_trust/models/lstm_weights.pt
+IF train: (5764, 8) | LSTM train: (5724, 10, 8) -> (5724, 8)
+A_IF on healthy training: mean=0.194 p99=0.716 frac>0.75=0.006
+done.
+retraining ablation IFs...
+full    cols=[0, 1, 2, 3, 4, 5, 6, 7]  trained on 5764 windows
+kernel  cols=[3, 4, 5]  trained on 5764 windows
+app     cols=[0, 1, 2, 6, 7]  trained on 5764 windows
+saved layer2_trust/models/baseline_ifs.pkl
+fitting IF quantiles (full + ablations)...
+healthy rows: 5764 | per agent: {'agent_1': 1441, 'agent_2': 1441, 'agent_3': 1441, 'agent_4': 1441}
+full IF: per-agent quantiles for 4 agents, pooled=(-0.03985579005295166, 0.041293339831299555)
+  full  quantile         mean=0.023 p95=0.000 p99=0.816 frac>0.5=0.020
+  full  minmax           mean=0.194 p95=0.537 p99=0.716 frac>0.5=0.066
+  full   quantile        mean=0.023 p95=0.000 p99=0.816 frac>0.5=0.020
+  full   minmax          mean=0.194 p95=0.537 p99=0.716 frac>0.5=0.066
+  kernel quantile        mean=0.030 p95=0.000 p99=0.876 frac>0.5=0.032
+  kernel minmax          mean=0.139 p95=0.522 p99=0.779 frac>0.5=0.053
+  app    quantile        mean=0.022 p95=0.000 p99=0.835 frac>0.5=0.019
+  app    minmax          mean=0.205 p95=0.586 p99=0.762 frac>0.5=0.111
+quantiles saved into layer2_trust/models/isolation_forest.pkl and layer2_trust/models/baseline_ifs.pkl (forests unchanged)
+variance check:
+rows 5764
+  f1 mean=0.0248 std=0.0073 nonzero=1.000
+  f2 mean=0.3444 std=0.1583 nonzero=0.998
+  f3 mean=0.1503 std=0.1279 nonzero=0.887
+  f4 mean=0.0359 std=0.0861 nonzero=0.465
+  f5 mean=0.2200 std=0.0908 nonzero=1.000
+  f6 mean=0.0008 std=0.0058 nonzero=0.018
+  f7 mean=0.0295 std=0.0952 nonzero=0.094
+  f8 mean=0.0001 std=0.0050 nonzero=0.001
+PHASE7 RETRAIN COMPLETE 2026-11-01T04:18:59Z

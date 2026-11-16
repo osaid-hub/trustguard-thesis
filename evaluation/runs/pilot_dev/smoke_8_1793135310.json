@@ -1,0 +1,91 @@
+{
+  "trial_id": "smoke_8_1793135310",
+  "scenario": 8,
+  "target": "agent_1",
+  "attempt": 1,
+  "planned_delay_s": 53.67332210370027,
+  "benign": false,
+  "reset_id": "19a2f1be41ec46f38f88ae1632e3a394",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 2362,
+  "injection_confirmed_s": 0.525435209274292,
+  "injection": {
+    "result": {
+      "attack_type": "08_privilege_escalation",
+      "agent_id": "agent_1",
+      "inject_time": 1793135491608452140,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1793135437.2856061,
+  "t_inject": 1793135491.6077423,
+  "escalations": [
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793135457099943588,
+      "entry_id": 63225
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793135497103818563,
+      "entry_id": 63241
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793135507123784640,
+      "entry_id": 63249
+    }
+  ],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_1": {
+      "infected_at_ns": 1793135491607742208,
+      "detected": true,
+      "ttd_s": 5.496076355,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 63241
+    }
+  },
+  "detected": true,
+  "ttd_s": 5.496076355,
+  "first_detection_entry_id": 63241,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_1"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [
+    "agent_1"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [
+    "agent_3",
+    "agent_4"
+  ],
+  "false_positive": true,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793135457099943588,
+      "entry_id": 63225
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793135507123784640,
+      "entry_id": 63249
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": []
+}

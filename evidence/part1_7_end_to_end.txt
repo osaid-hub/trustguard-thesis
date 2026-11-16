@@ -1,0 +1,40 @@
+== Fresh start: archive nothing, new audit log is created by main.py
+== Start TrustGuard (log: logs/main_run_1_7.log)
+== Waiting for the cold-start grace period to end (max 300 s)
+   grace over: agent_4 tier=MONITOR cycle=31
+== Start connect loop inside agent_4 (10 connects/s to the orchestrator)
+== Injecting 9 message bursts into agent_4 (one per 10 s), then watching
+   cycle 31: agent_4 -> MONITOR
+   cycle 33: agent_4 -> THROTTLE
+== Observing up to 150 s more
+   cycle 41: agent_4 -> QUARANTINE
+   cycle 44: agent_4 -> THROTTLE
+== Shutting TrustGuard down cleanly
+pins left in bpffs: 0  (expect 0)
+== Audit log analysis
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/home/trustguard/trustguard/layer3_ebpf/audit_logger.py", line 17, in <module>
+    from loguru import logger
+ModuleNotFoundError: No module named 'loguru'
+2026-10-24 23:45:25.160 | SUCCESS  | layer3_ebpf.audit_logger:verify_chain:200 - Audit chain verified: 390 entries intact
+entries: 390 {'TRUSTGUARD_START': 1, 'TRUST_SCORE': 220, 'ENFORCEMENT_CHANGE': 10, 'KERNEL_DENIAL': 158, 'TRUSTGUARD_STOP': 1}
+  tier change agent_1: MONITOR -> THROTTLE  (T=0.611825)
+  tier change agent_2: MONITOR -> THROTTLE  (T=0.611825)
+  tier change agent_3: MONITOR -> THROTTLE  (T=0.586422)
+  tier change agent_4: MONITOR -> THROTTLE  (T=0.598806)
+  tier change agent_2: THROTTLE -> MONITOR  (T=0.953648)
+  tier change agent_4: THROTTLE -> QUARANTINE  (T=0.127916)
+  tier change agent_2: MONITOR -> THROTTLE  (T=0.611826)
+  tier change agent_4: QUARANTINE -> THROTTLE  (T=0.570483)
+  tier change agent_1: THROTTLE -> MONITOR  (T=0.953648)
+  tier change agent_1: MONITOR -> THROTTLE  (T=0.611825)
+kernel denials per agent [exec, connect, write]: {'agent_4': [0, 649, 0]}
+PASS  agent_4 escalated above MONITOR
+PASS  kernel denials recorded for agent_4
+PASS  no kernel denials for any other agent
+PASS  first denial came AFTER the first escalation
+  escalation -> first denial: 7.3 s (includes the 1 s poll interval)
+PASS  audit hash chain verifies
+
+RESULT: ALL PASS

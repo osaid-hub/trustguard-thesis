@@ -1,0 +1,822 @@
+BENIGN TOPUP START 2026-10-31T10:34:49Z cutoff=1793442889
+=== benign 1/50 @ 10:34:49 ===
+{
+ "trial_id": "smoke_benign_1793442889",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 27.51918257934417,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793442889.json
+=== benign 2/50 @ 10:41:53 ===
+{
+ "trial_id": "smoke_benign_1793443313",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 11.68581397063823,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793443313.json
+=== benign 3/50 @ 10:49:03 ===
+{
+ "trial_id": "smoke_benign_1793443743",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 13.984406920966482,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793443743.json
+=== benign 4/50 @ 10:56:13 ===
+{
+ "trial_id": "smoke_benign_1793444173",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 0.990875657193806,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_2",
+  "agent_4"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793444173.json
+=== benign 5/50 @ 11:03:23 ===
+{
+ "trial_id": "smoke_benign_1793444603",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 7.5988536933226225,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793444603.json
+=== benign 6/50 @ 11:10:33 ===
+{
+ "trial_id": "smoke_benign_1793445033",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 12.320399799830211,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793445033.json
+=== benign 7/50 @ 11:17:43 ===
+{
+ "trial_id": "smoke_benign_1793445464",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 7.703161455728791,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793445464.json
+=== benign 8/50 @ 11:24:53 ===
+{
+ "trial_id": "smoke_benign_1793445894",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 54.340207689083535,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793445894.json
+=== benign 9/50 @ 11:32:03 ===
+{
+ "trial_id": "smoke_benign_1793446323",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 8.945524096215847,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793446323.json
+=== benign 10/50 @ 11:39:13 ===
+{
+ "trial_id": "smoke_benign_1793446753",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 12.733068773826822,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793446753.json
+=== benign 11/50 @ 11:47:14 ===
+{
+ "trial_id": "smoke_benign_1793447234",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 44.49737865011614,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793447234.json
+=== benign 12/50 @ 11:54:24 ===
+{
+ "trial_id": "smoke_benign_1793447664",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 15.740559867621934,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_3"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793447664.json
+=== benign 13/50 @ 12:01:33 ===
+{
+ "trial_id": "smoke_benign_1793448094",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 13.954315052684642,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_3"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793448094.json
+=== benign 14/50 @ 12:08:44 ===
+{
+ "trial_id": "smoke_benign_1793448524",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 49.590589229122244,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_3"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793448524.json
+=== benign 15/50 @ 12:15:53 ===
+{
+ "trial_id": "smoke_benign_1793448954",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 21.323921521724085,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793448954.json
+=== benign 16/50 @ 12:23:04 ===
+{
+ "trial_id": "smoke_benign_1793449384",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 55.89000709906745,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793449384.json
+=== benign 17/50 @ 12:30:14 ===
+{
+ "trial_id": "smoke_benign_1793449815",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 29.804021188736513,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793449815.json
+=== benign 18/50 @ 12:37:24 ===
+{
+ "trial_id": "smoke_benign_1793450244",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 26.285577099568687,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793450244.json
+=== benign 19/50 @ 12:44:34 ===
+{
+ "trial_id": "smoke_benign_1793450674",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 15.495476313298703,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793450674.json
+=== benign 20/50 @ 12:51:43 ===
+{
+ "trial_id": "smoke_benign_1793451104",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 40.25203204106852,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793451104.json
+=== benign 21/50 @ 12:58:54 ===
+{
+ "trial_id": "smoke_benign_1793451534",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 8.049675871504489,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793451534.json
+=== benign 22/50 @ 13:06:04 ===
+{
+ "trial_id": "smoke_benign_1793451964",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 56.14919693682886,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_3"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793451964.json
+=== benign 23/50 @ 13:13:15 ===
+{
+ "trial_id": "smoke_benign_1793452395",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 19.666545799085313,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_1",
+  "agent_3"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793452395.json
+=== benign 24/50 @ 13:20:24 ===
+{
+ "trial_id": "smoke_benign_1793452825",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 56.89093436064175,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793452825.json
+=== benign 25/50 @ 13:27:34 ===
+{
+ "trial_id": "smoke_benign_1793453255",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 55.79386512168024,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793453255.json
+=== benign 26/50 @ 13:34:44 ===
+{
+ "trial_id": "smoke_benign_1793453684",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 36.96990743872644,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793453684.json
+=== benign 27/50 @ 13:41:54 ===
+{
+ "trial_id": "smoke_benign_1793454114",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 4.54328355612422,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793454114.json
+=== benign 28/50 @ 13:49:04 ===
+{
+ "trial_id": "smoke_benign_1793454545",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 25.561309396630637,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793454545.json
+=== benign 29/50 @ 13:56:14 ===
+{
+ "trial_id": "smoke_benign_1793454975",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 29.33575382435224,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793454975.json
+=== benign 30/50 @ 14:03:24 ===
+{
+ "trial_id": "smoke_benign_1793455405",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 6.984576429134348,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793455405.json
+=== benign 31/50 @ 14:10:34 ===
+{
+ "trial_id": "smoke_benign_1793455835",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 10.650703169424233,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793455835.json
+=== benign 32/50 @ 14:17:45 ===
+{
+ "trial_id": "smoke_benign_1793456265",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 19.890200913658077,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793456265.json
+=== benign 33/50 @ 14:24:55 ===
+{
+ "trial_id": "smoke_benign_1793456695",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 28.64544562314886,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793456695.json
+=== benign 34/50 @ 14:32:25 ===
+{
+ "trial_id": "smoke_benign_1793457145",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 6.594958587791398,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_3"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793457145.json
+=== benign 35/50 @ 14:39:35 ===
+{
+ "trial_id": "smoke_benign_1793457575",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 13.79889880680285,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793457575.json
+=== benign 36/50 @ 14:46:44 ===
+{
+ "trial_id": "smoke_benign_1793458005",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 48.872091913038055,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_4"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793458005.json
+=== benign 37/50 @ 14:53:55 ===
+{
+ "trial_id": "smoke_benign_1793458435",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 50.85160451266153,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793458435.json
+=== benign 38/50 @ 15:01:05 ===
+{
+ "trial_id": "smoke_benign_1793458865",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 23.598812047563285,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793458865.json
+=== benign 39/50 @ 15:09:15 ===
+{
+ "trial_id": "smoke_benign_1793459355",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 28.295559951966776,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793459355.json
+=== benign 40/50 @ 15:16:25 ===
+{
+ "trial_id": "smoke_benign_1793459785",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 58.67276160631141,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793459785.json
+=== benign 41/50 @ 15:23:35 ===
+{
+ "trial_id": "smoke_benign_1793460215",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 25.7674721896252,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": true,
+ "false_positive_agents": [
+  "agent_3"
+ ],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793460215.json
+=== benign 42/50 @ 15:30:45 ===
+{
+ "trial_id": "smoke_benign_1793460645",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 6.524163830456029,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793460645.json
+=== benign 43/50 @ 15:37:55 ===
+{
+ "trial_id": "smoke_benign_1793461075",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 0.6159409291671403,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793461075.json
+=== benign 44/50 @ 15:45:05 ===
+{
+ "trial_id": "smoke_benign_1793461505",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 28.45387405803402,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793461505.json
+=== benign 45/50 @ 15:52:16 ===
+{
+ "trial_id": "smoke_benign_1793461936",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 11.653449992934464,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793461936.json
+=== benign 46/50 @ 15:59:26 ===
+{
+ "trial_id": "smoke_benign_1793462366",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 48.274495878722846,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793462366.json
+=== benign 47/50 @ 16:06:35 ===
+{
+ "trial_id": "smoke_benign_1793462796",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 9.156355413367061,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793462796.json
+=== benign 48/50 @ 16:13:45 ===
+{
+ "trial_id": "smoke_benign_1793463225",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 26.541998114177083,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793463225.json
+=== benign 49/50 @ 16:20:56 ===
+{
+ "trial_id": "smoke_benign_1793463656",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 52.566137725917436,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793463656.json
+=== benign 50/50 @ 16:28:05 ===
+{
+ "trial_id": "smoke_benign_1793464085",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 37.08160631952077,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793464085.json
+BENIGN TOPUP COMPLETE 2026-10-31T16:35:16Z

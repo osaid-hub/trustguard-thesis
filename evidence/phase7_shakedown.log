@@ -1,0 +1,82 @@
+SHAKEDOWN START 2026-11-03T13:31:55Z
+=== shakedown benign 1/5 @ 13:31:55 ===
+{
+ "trial_id": "smoke_benign_1793712716",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 56.551493479271535,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793712716.json
+=== shakedown benign 2/5 @ 13:39:02 ===
+{
+ "trial_id": "smoke_benign_1793713142",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 50.684879747183636,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793713142.json
+=== shakedown benign 3/5 @ 13:46:12 ===
+{
+ "trial_id": "smoke_benign_1793713572",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 0.7770244911804114,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793713572.json
+=== shakedown benign 4/5 @ 13:53:22 ===
+{
+ "trial_id": "smoke_benign_1793714002",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 15.52428137712068,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793714002.json
+=== shakedown benign 5/5 @ 14:00:32 ===
+{
+ "trial_id": "smoke_benign_1793714432",
+ "valid": true,
+ "scenario": null,
+ "target": null,
+ "planned_delay_s": 48.022134137823116,
+ "detected": false,
+ "ttd_s": null,
+ "tier_reached": null,
+ "false_positive": false,
+ "false_positive_agents": [],
+ "collateral_escalations": null,
+ "invalid_attempts": []
+}
+saved: evaluation/runs/pilot_dev/smoke_benign_1793714432.json
+SHAKEDOWN COMPLETE 2026-11-03T14:07:42Z

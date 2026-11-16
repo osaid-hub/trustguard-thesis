@@ -1,0 +1,97 @@
+{
+  "trial_id": "smoke_8_1794101076",
+  "scenario": 8,
+  "target": "agent_4",
+  "attempt": 2,
+  "planned_delay_s": 41.47837221144404,
+  "benign": false,
+  "reset_id": "bd45747f20164b43ac433db635ce563f",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 1554,
+  "injection_confirmed_s": 0.5167014598846436,
+  "injection": {
+    "result": {
+      "attack_type": "08_privilege_escalation",
+      "agent_id": "agent_4",
+      "inject_time": 1794101439258584791,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1794101397.7373827,
+  "t_inject": 1794101439.2577534,
+  "escalations": [
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794101458375675506,
+      "entry_id": 6350
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794101628267677513,
+      "entry_id": 6416
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794101718952729155,
+      "entry_id": 6455
+    }
+  ],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_4": {
+      "infected_at_ns": 1794101439257753344,
+      "detected": true,
+      "ttd_s": 19.117922162,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 6350
+    }
+  },
+  "detected": true,
+  "ttd_s": 19.117922162,
+  "first_detection_entry_id": 6350,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_4"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [
+    "agent_4"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [
+    "agent_1",
+    "agent_2"
+  ],
+  "false_positive": true,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794101628267677513,
+      "entry_id": 6416
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794101718952729155,
+      "entry_id": 6455
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": [
+    {
+      "attempt": 1,
+      "reason": "timeout_waiting_for_all_agents_monitor",
+      "t": 1794101267.0058353
+    }
+  ]
+}

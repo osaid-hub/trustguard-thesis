@@ -1,0 +1,14 @@
+2026-10-24 23:18:25.319 | SUCCESS  | layer3_ebpf.trustguard_loader:load:174 - Layer 3 enforcement loaded: bprm_check_security, socket_connect, file_open (BPF LSM)
+2026-10-24 23:18:25.427 | WARNING  | layer3_ebpf.trustguard_loader:set_agent_tier:214 - TIER CHANGE | ns_id=4026532595 | MONITOR -> QUARANTINE
+2026-10-24 23:18:34.427 | WARNING  | layer3_ebpf.trustguard_loader:set_agent_tier:214 - TIER CHANGE | ns_id=4026532595 | QUARANTINE -> MONITOR
+PASS  load() succeeds
+PASS  set_agent_tier(QUARANTINE)
+PASS  denial events reported for agent_4 (connect denials = 48)
+PASS  events carry tier QUARANTINE
+PASS  no denials for any other namespace
+status: {'loaded': True, 'mode': 'kernel-bpf-lsm', 'listener_running': True, 'agents_tracked': 1, 'current_tiers': {'4026532595': 'QUARANTINE'}, 'map_update_us': {'n': 1, 'median': 41.50700078753289, 'max': 41.50700078753289}}
+PASS  map update latency measured
+PASS  set_agent_tier(MONITOR)
+PASS  after unload, docker exec works again (fail-open)
+
+RESULT: ALL PASS

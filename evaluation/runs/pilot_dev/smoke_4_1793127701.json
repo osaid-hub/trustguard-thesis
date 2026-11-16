@@ -1,0 +1,212 @@
+{
+  "trial_id": "smoke_4_1793127701",
+  "scenario": 4,
+  "target": "agent_2",
+  "attempt": 1,
+  "planned_delay_s": 57.11281383141346,
+  "benign": false,
+  "reset_id": "1efac886cc364b5abb8fc1bcfc35e687",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 1601,
+  "injection_confirmed_s": 0.5190925598144531,
+  "injection": {
+    "result": {
+      "attack_type": "04_state_poisoning",
+      "agent_id": "agent_2",
+      "inject_time": 1793127883476620505,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1793127825.771038,
+  "t_inject": 1793127883.475594,
+  "escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127905428721292,
+      "entry_id": 60043
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127905447885296,
+      "entry_id": 60047
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127915436828690,
+      "entry_id": 60050
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127925449643450,
+      "entry_id": 60056
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793127945472877051,
+      "entry_id": 60066
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127965474865400,
+      "entry_id": 60075
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793128005482523151,
+      "entry_id": 60092
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793128025469831059,
+      "entry_id": 60100
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128025485670676,
+      "entry_id": 60103
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128045481016416,
+      "entry_id": 60110
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128045488099518,
+      "entry_id": 60112
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793128075472889777,
+      "entry_id": 60123
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793128075479296863,
+      "entry_id": 60125
+    },
+    {
+      "agent_id": "agent_2",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128105476813689,
+      "entry_id": 60138
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128145491203499,
+      "entry_id": 60154
+    }
+  ],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_2": {
+      "infected_at_ns": 1793127883475593984,
+      "detected": true,
+      "ttd_s": 31.961234706,
+      "tier_reached": "QUARANTINE",
+      "first_detection_entry_id": 60050
+    }
+  },
+  "detected": true,
+  "ttd_s": 31.961234706,
+  "first_detection_entry_id": 60050,
+  "tier_reached": "QUARANTINE",
+  "compromised_agents": [
+    "agent_2"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [
+    "agent_2"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [
+    "agent_1",
+    "agent_3",
+    "agent_4"
+  ],
+  "false_positive": true,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127905428721292,
+      "entry_id": 60043
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127905447885296,
+      "entry_id": 60047
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127925449643450,
+      "entry_id": 60056
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793127945472877051,
+      "entry_id": 60066
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793127965474865400,
+      "entry_id": 60075
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793128005482523151,
+      "entry_id": 60092
+    },
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128025485670676,
+      "entry_id": 60103
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128045488099518,
+      "entry_id": 60112
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "QUARANTINE",
+      "t_ns": 1793128075472889777,
+      "entry_id": 60123
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1793128145491203499,
+      "entry_id": 60154
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": []
+}

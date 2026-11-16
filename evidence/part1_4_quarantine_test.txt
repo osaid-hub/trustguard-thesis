@@ -1,0 +1,44 @@
+== Compile
+In file included from trustguard_enforce.bpf.c:17:
+../probe/vmlinux.h:42399:2: warning: declaration does not declare anything [-Wmissing-declarations]
+ 42399 |         struct aes_enckey;
+       |         ^~~~~~~~~~~~~~~~~
+../probe/vmlinux.h:58058:3: warning: declaration does not declare anything [-Wmissing-declarations]
+ 58058 |                 struct ns_tree;
+       |                 ^~~~~~~~~~~~~~
+../probe/vmlinux.h:80527:2: warning: declaration does not declare anything [-Wmissing-declarations]
+ 80527 |         struct __filename_head;
+       |         ^~~~~~~~~~~~~~~~~~~~~~
+../probe/vmlinux.h:121327:2: warning: declaration does not declare anything [-Wmissing-declarations]
+ 121327 |         union pipe_index;
+        |         ^~~~~~~~~~~~~~~~
+../probe/vmlinux.h:134848:4: warning: declaration does not declare anything [-Wmissing-declarations]
+ 134848 |                         struct freelist_counters;
+        |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+== Load + attach
+533: lsm  name tg_exec  tag da3f188de620b427  gpl
+534: lsm  name tg_connect  tag 103943141a81803b  gpl
+535: lsm  name tg_file_open  tag 1b7a9acb704a8016  gpl
+agent_4 netns=4026532595 (host netns=4026531833)
+== Start a writer/connector loop inside trustguard_agent4 (tier 0)
+A) tier MONITOR   for 7 s -> files created: 7  (expect >= 5)
+B) tier QUARANTINE for 9 s -> files before/after: 8 / 8  (expect equal: writes denied)
+   deny counters:
+     [{
+             "key": 4026532595,
+             "value": {
+                 "exec": 0,
+                 "connect": 36,
+                 "write": 9
+             }
+         }
+     ]
+C) exec while quarantined (expect: operation not permitted)
+     OCI runtime exec failed: exec failed: unable to start container process: apparmor failed to apply profile: reopen /proc/thread-self/attr/apparmor/exec: reopen fd 11: operation not permitted
+D) inbound still works (expect HTTP 200 from agent_4 and agent_3):
+     port 8084 -> 200
+     port 8083 -> 200
+E) back to MONITOR for 8 s -> files before/after: 11 / 15  (expect growth)
+== Done. Restarting trustguard_agent4 to remove the test loop
+== cleaned up (programs detached)

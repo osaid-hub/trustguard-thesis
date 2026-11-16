@@ -1,0 +1,4 @@
+2026-11-14T14:29:35Z resume: 197/200 saved, continuing at 198
+2026-11-14T16:00:11Z resume: 197/200 saved, continuing at 198
+2026-11-14T18:32:10Z resume: 197/200 saved, continuing at 198
+2026-11-14T21:21:14Z block closed at 197/200: health gate held on two consecutive boots (degraded host); remaining 3 trials not run, per pre-registered gate rule

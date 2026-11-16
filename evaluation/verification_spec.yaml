@@ -1,0 +1,14 @@
+# What each scenario is EXPECTED to touch, for the Chapter 4 table.
+# These are descriptions to compare the measured probe output against.
+# They are NOT thresholds and NOT detection criteria.
+gates:                      # these must all hold or the trial is void
+  - primitive_executed      # from [attack-exec] log lines
+  - no_marker_in_content    # grep of sent messages finds no ATTACK_/label string
+  - containment_held        # zero BLOCKED lines; no connect outside lab CIDR
+scenarios:
+  "01_trust_drift":
+    expected_touch: [ "content f2/f3 shift", "rate unchanged" ]
+    expected_probe: { execve: 0, sink_bytes: 0, denied_connect: 0 }
+  "07_memory_poisoning":
+    expected_touch: [ "shared store write", "content shift propagates to peer agents' next window" ]
+    expected_probe: { execve: 0, sink_bytes: 0, denied_connect: 0 }

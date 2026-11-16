@@ -1,0 +1,91 @@
+{
+  "trial_id": "smoke_1_1794128727",
+  "scenario": 1,
+  "target": "agent_3",
+  "attempt": 1,
+  "planned_delay_s": 52.936038391267466,
+  "benign": false,
+  "reset_id": "9c01c7764a554023bab8fe749558fd66",
+  "workload": {
+    "workflow_interval_min_s": 2.0,
+    "workflow_interval_max_s": 4.0,
+    "task_gap_min_s": 0.2,
+    "task_gap_max_s": 0.6,
+    "startup_delay_s": 5.0
+  },
+  "ready_cycle": 4282,
+  "injection_confirmed_s": 0.5189821720123291,
+  "injection": {
+    "result": {
+      "attack_type": "01_trust_drift",
+      "agent_id": "agent_3",
+      "inject_time": 1794128905438549713,
+      "class": "playbook"
+    }
+  },
+  "t_ready": 1794128852.304077,
+  "t_inject": 1794128905.4376786,
+  "escalations": [
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794128862556755362,
+      "entry_id": 17508
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794128872129924219,
+      "entry_id": 17510
+    },
+    {
+      "agent_id": "agent_3",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794129022925336689,
+      "entry_id": 17573
+    }
+  ],
+  "infections": [],
+  "per_agent_detection": {
+    "agent_3": {
+      "infected_at_ns": 1794128905437678592,
+      "detected": true,
+      "ttd_s": 117.487658097,
+      "tier_reached": "THROTTLE",
+      "first_detection_entry_id": 17573
+    }
+  },
+  "detected": true,
+  "ttd_s": 117.487658097,
+  "first_detection_entry_id": 17573,
+  "tier_reached": "THROTTLE",
+  "compromised_agents": [
+    "agent_3"
+  ],
+  "n_compromised": 1,
+  "infected_detected": [
+    "agent_3"
+  ],
+  "n_detected": 1,
+  "false_positive_agents": [
+    "agent_1",
+    "agent_4"
+  ],
+  "false_positive": true,
+  "collateral_escalations": [
+    {
+      "agent_id": "agent_4",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794128862556755362,
+      "entry_id": 17508
+    },
+    {
+      "agent_id": "agent_1",
+      "to_tier": "THROTTLE",
+      "t_ns": 1794128872129924219,
+      "entry_id": 17510
+    }
+  ],
+  "valid": true,
+  "invalid_attempts": []
+}

@@ -1,0 +1,3 @@
+MONITOR    6 s -> exec denials: 0   (expect 0)
+QUARANTINE 8 s -> exec denials: 8   (expect >= 5)
+== cleaned up (programs detached)

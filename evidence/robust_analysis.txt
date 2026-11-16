@@ -1,0 +1,76 @@
+analysed: 99 attack, 99 benign (excluded ['smoke_8_1793717312'])
+loading replay (features + frozen models) ...
+replaying TrustGuard over 81 thresholds ...
+   check at frozen θ=0.91: TP=73/99  FP=20/99
+replaying Kernel-only over 81 thresholds ...
+   check at frozen θ=0.62: TP=52/99  FP=13/99
+replaying App-only over 81 thresholds ...
+   check at frozen θ=0.55: TP=30/99  FP=13/99
+
+=== 1. TPR AT MATCHED FPR BUDGETS ===
+
+ FPR <= 5%
+  TrustGuard   TPR 0.384 (FPR 0.040, θ=0.81)  apparent CI [0.232,0.556]  | out-of-bag TPR 0.386 [0.194,0.568] at OOB FPR 0.051
+  Kernel-only  TPR 0.394 (FPR 0.040, θ=0.57)  apparent CI [0.232,0.526]  | out-of-bag TPR 0.378 [0.200,0.545] at OOB FPR 0.048
+  App-only     TPR 0.182 (FPR 0.040, θ=0.51)  apparent CI [0.101,0.273]  | out-of-bag TPR 0.167 [0.065,0.281] at OOB FPR 0.033
+  TG - Kernel-only apparent +0.011 (-0.162, 0.172)  | OOB +0.008 (-0.182, 0.182)  (share of resamples <=0: 0.53)
+  TG - App-only    apparent +0.214 (0.04, 0.374)  | OOB +0.219 (0.023, 0.412)  (share of resamples <=0: 0.03)
+
+ FPR <= 10%
+  TrustGuard   TPR 0.485 (FPR 0.071, θ=0.85)  apparent CI [0.364,0.707]  | out-of-bag TPR 0.498 [0.333,0.714] at OOB FPR 0.088
+  Kernel-only  TPR 0.495 (FPR 0.091, θ=0.6)  apparent CI [0.354,0.606]  | out-of-bag TPR 0.467 [0.314,0.622] at OOB FPR 0.093
+  App-only     TPR 0.202 (FPR 0.091, θ=0.52)  apparent CI [0.131,0.384]  | out-of-bag TPR 0.221 [0.081,0.400] at OOB FPR 0.093
+  TG - Kernel-only apparent +0.027 (-0.121, 0.222)  | OOB +0.031 (-0.135, 0.243)  (share of resamples <=0: 0.45)
+  TG - App-only    apparent +0.271 (0.081, 0.505)  | OOB +0.277 (0.031, 0.528)  (share of resamples <=0: 0.02)
+
+ FPR <= 15%
+  TrustGuard   TPR 0.657 (FPR 0.131, θ=0.89)  apparent CI [0.424,0.778]  | out-of-bag TPR 0.613 [0.389,0.790] at OOB FPR 0.137
+  Kernel-only  TPR 0.525 (FPR 0.131, θ=0.62)  apparent CI [0.414,0.657]  | out-of-bag TPR 0.523 [0.371,0.667] at OOB FPR 0.136
+  App-only     TPR 0.333 (FPR 0.141, θ=0.56)  apparent CI [0.182,0.475]  | out-of-bag TPR 0.312 [0.135,0.486] at OOB FPR 0.146
+  TG - Kernel-only apparent +0.081 (-0.111, 0.232)  | OOB +0.090 (-0.132, 0.278)  (share of resamples <=0: 0.26)
+  TG - App-only    apparent +0.299 (0.061, 0.515)  | OOB +0.301 (0.0, 0.553)  (share of resamples <=0: 0.03)
+
+ FPR <= 20%
+  TrustGuard   TPR 0.687 (FPR 0.162, θ=0.9)  apparent CI [0.545,0.808]  | out-of-bag TPR 0.697 [0.515,0.833] at OOB FPR 0.177
+  Kernel-only  TPR 0.576 (FPR 0.192, θ=0.65)  apparent CI [0.465,0.707]  | out-of-bag TPR 0.567 [0.421,0.719] at OOB FPR 0.182
+  App-only     TPR 0.374 (FPR 0.172, θ=0.57)  apparent CI [0.252,0.535]  | out-of-bag TPR 0.387 [0.206,0.556] at OOB FPR 0.190
+  TG - Kernel-only apparent +0.121 (-0.04, 0.232)  | OOB +0.131 (-0.03, 0.276)  (share of resamples <=0: 0.07)
+  TG - App-only    apparent +0.308 (0.101, 0.485)  | OOB +0.311 (0.083, 0.541)  (share of resamples <=0: 0.01)
+
+=== 2. THRESHOLD-FREE TRIAL-LEVEL AUC (score = 1 - min 3-window rolling trust) ===
+  TrustGuard   AUC 0.756  95% CI [0.683, 0.825]
+  Kernel-only  AUC 0.769  95% CI [0.702, 0.835]
+  App-only     AUC 0.539  95% CI [0.460, 0.626]
+  TG - Kernel-only ΔAUC -0.014  95% CI (-0.061, 0.035)  (share <=0: 0.716)
+  TG - App-only    ΔAUC +0.217  95% CI (0.112, 0.312)  (share <=0: 0.000)
+
+=== 3. TIME-TO-DETECTION: from injection (Ch.3 definition) vs from infection ===
+  TrustGuard   n=73  from INJECTION median 29.8s IQR [26.1,33.4] mean 33.9  | from INFECTION median 28.1s mean 32.8
+     per scenario (median from injection): S1:39s, S2:32s, S3:27s, S5:30s, S6:28s, S7:38s, S8:30s, S9:28s, S10:82s
+  Kernel-only  n=52  from INJECTION median 23.2s IQR [19.1,33.9] mean 30.9  | from INFECTION median 22.3s mean 29.7
+  App-only     n=30  from INJECTION median 46.8s IQR [38.8,106.7] mean 82.8  | from INFECTION median 46.8s mean 82.1
+  infection lag after injection: median 0.0s, mean 0.0s, max 0.0s
+
+saved: /home/trustguard/tg_evidence/robust_analysis.json
+
+=== 4a. LIVE tier changes during GRACE windows (final trials) ===
+  TrustGuard   agent-trials elevated during grace: 0
+  Kernel-only  agent-trials elevated during grace: 0
+  App-only     agent-trials elevated during grace: 0
+
+=== 4b. FROZEN OPERATING POINTS, all three detectors from the replay (no grace carry-over) ===
+  TrustGuard   TP 73/99 TPR 0.737 [0.643,0.814]  FP 20/99 FPR 0.202 [0.135,0.292]  P 0.785  F1 0.760
+  Kernel-only  TP 52/99 TPR 0.525 [0.428,0.621]  FP 13/99 FPR 0.131 [0.078,0.212]  P 0.800  F1 0.634
+  App-only     TP 30/99 TPR 0.303 [0.221,0.400]  FP 13/99 FPR 0.131 [0.078,0.212]  P 0.698  F1 0.423
+  exact McNemar, TrustGuard vs ablation (same trials):
+    vs Kernel-only  detections     : TG-only  22  kernel-only   1  p = 5.7e-06
+    vs Kernel-only  false positives: TG-only  12  kernel-only   5  p = 0.14
+    vs App-only     detections     : TG-only  52  app-only   9  p = 1.8e-08
+    vs App-only     false positives: TG-only  17  app-only  10  p = 0.25
+  per scenario (detected/trials):
+                S  1 S  2 S  3 S  4 S  5 S  6 S  7 S  8 S  9 S 10
+    TrustGuard  3/10 10/10 10/10 0/10 10/10 10/10 10/10  9/9 10/10 1/10
+    Kernel-only 3/10 10/10 5/10 0/10 9/10 4/10 10/10  6/9 5/10 0/10
+    App-only    8/10 10/10 3/10 0/10 1/10 2/10 1/10  0/9 1/10 4/10
+
+saved: /home/trustguard/tg_evidence/robust_frozen.json
