@@ -162,7 +162,7 @@ git checkout -q round2-frozen      && tail -n +2 <repo>/evidence/round2_frozen_s
 
 ---
 
-## 8. Limitations (honest summary)
+## 8. Limitations
 
 - **Collection-mode enforcement.** The BPF LSM program was loaded and attached in every evaluated run, but `enforce_kernel: false`, so the per-agent tier map was never populated and nothing was denied. Tiers were computed and logged only. THROTTLE/QUARANTINE effects on attack outcomes were not evaluated.
 - **Scripted agents.** The agents are FastAPI services executing random-templated tasks. langchain/openai packages are installed in the agent image but never called. **S3 (prompt replication) and S10 (LLM-monitor evasion) are simulated behaviours, not attacks on real LLMs.**
