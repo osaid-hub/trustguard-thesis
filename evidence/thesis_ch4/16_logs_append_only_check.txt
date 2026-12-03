@@ -1,0 +1,17 @@
+$ pgrep -af '^venv/bin/python3 main.py' || echo none
+$ declare -A N=([logs/baseline_tiers.jsonl]=67902339 [logs/features.jsonl]=768080801 [logs/scores.jsonl]=66452595 [logs/audit_log.json]=197055489)
+$ while read -r h f; do now=$(stat -c %s "$f"); p=$(head -c "${N[$f]}" "$f" | sha256sum | cut -c1-64); [ "$p" = "$h" ] && r=yes || r=no; echo "$f ${N[$f]} $now $((now-${N[$f]})) $r"; done < evidence/00_logs_sha256_before.txt
+# Before sizes (N) are from `ls -l logs/*.jsonl logs/audit_log.json`, run straight after the before-checksums
+# (evidence/00_logs_sha256_before.txt) on 2026-11-23, before the containers or main.py were started.
+# A match means the first N bytes of today's file hash exactly to the before-state sha256, i.e. the old content is unchanged.
+# check run 2026-11-23T22:31:04+04:00
+------------------------------------------------------------------------------
+main.py running at the time of the check: none  (main.py had been stopped before this check)
+
+file                         before bytes      now bytes        added  original-prefix sha256 match
+logs/baseline_tiers.jsonl        67902339       68129910      +227571  yes
+logs/features.jsonl             768080801      770287052     +2206251  yes
+logs/scores.jsonl                66452595       66674498      +221903  yes
+logs/audit_log.json             197055489      197579774      +524285  yes
+
+after-checksums of the full files: evidence/15_logs_sha256_after.txt

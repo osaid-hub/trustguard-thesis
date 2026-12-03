@@ -1,7 +1,7 @@
 # TrustGuard: cross-layer trust framework for shadow-agent detection
 
 MSc thesis artefact (MACS999/MDT999, Applied Cybersecurity, UOWD).
-**Private release for examiners and supervisors.** All results are in `evidence/` and are reproduced by the scripts below. This README states no result values itself.
+**Private release for examiners and supervisors.** All results are in `evidence/` and are reproduced by the scripts below. This README states no headline result values; see the thesis for results.
 
 ---
 
@@ -21,6 +21,13 @@ The tiers are designed to be enforced by a BPF LSM program. **In every evaluated
 
 The evaluation compares TrustGuard with two single-layer ablations measured live on the same trials: kernel-only (f4–f6) and app-only (f1–f3, f7, f8). The ablations are same-trial stand-ins for the layer-specific systems discussed in the thesis; **they are not re-implementations of those systems.**
 
+### Detection definitions
+
+- **TrustGuard true positive:** counts the **target agent only**. An attack trial is detected if the target escalates (THROTTLE or QUARANTINE) at or after injection (`evaluation/trial_runner.py:243-246`).
+- **Kernel-only and application-only ablations:** count **any compromised agent** (the target or an infected peer) that escalates at or after its own infection time (`judge_live` in `tools/round2_final_analysis.py` / `tools/repl_analysis.py`).
+- **Time to detection (TTD):** from injection to the first escalation of any compromised agent. In the primary run this gives n = 183 TTD values against 182 TrustGuard detections (one trial in which only an infected peer escalated); in the replication both are 66.
+- **LSTM drift score:** e_t is the mean squared error of the LSTM's next-window prediction over the eight features, and D_t = clip((e_t − e_lo) / (e_hi − e_lo), 0, 1), with e_lo = 0.023 (95th percentile) and e_hi = 0.120 (99.9th percentile) of the healthy training errors (`layer2_trust/lstm_model.py:95-114, 145-147`; values stored in the frozen `lstm_weights.pt`).
+
 ---
 
 ## 2. Repository map
@@ -37,7 +44,11 @@ The evaluation compares TrustGuard with two single-layer ablations measured live
 | `tools/release/` | Release-only helpers: `reproduce.sh`, and `bin/journalctl` (serves the exported VM journal) |
 | `dashboard_v2/` | Read-only FastAPI results dashboard (`server.py`, port 8010) + `proposed/` (page generator, smoke test, swap and rollback scripts) |
 | `evidence/` | Pre-registrations, SHA-256 freeze manifests, run cutoff/end/order/interruption files, all results JSON and analysis transcripts, derived analyses, exported journal lines, release-asset checksums |
+| `evidence/thesis_ch4/` | Chapter 4 / Appendix A evidence pack, items 00–16: generator `00_collect_evidence.py`, eBPF program list, LSMs/kernel, container list, example trial record, oracle and audit-log excerpts, hash-chain check, freeze tags, manifest excerpt, replication analysis output, health-gate and overhead excerpts, the S6 demonstration trial and the before/after log checksums. `start_and_capture.sh` produced items 01 and 03 |
+| `evidence/demo/` | `smoke_6_1795457590.json`: illustrative S6 run recorded after the evaluation for Figure 25; not part of any reported result |
 | `figures/thesis_r2/` | Thesis figures 20–27 (300 dpi) + `manifest.json` (sha256 of every input and output) |
+| `figures/thesis_ch4/` | Thesis Chapter 4 Figures 24, 25 and 27, drawn by `tools/vm_thesis_figs.py` from the CSVs in `figures/journal_ieee/data/` |
+| `figures/journal_ieee/` | IEEE-journal versions of the ROC, TTD and health-gate figures (PDF + 600 dpi PNG; `tools/journal_figures_vm.py`, style `tools/ieee_style.py`). `data/` holds the exact plotted data as CSV (`tools/journal_figures_data.py`) |
 | `api/`, `dashboard/`, `pilot/` | Earlier prototypes, kept for history |
 
 ---
@@ -61,7 +72,7 @@ Download into the repo root, then check them with `sha256sum -c evidence/release
 | Component | Version |
 |---|---|
 | Host | Ubuntu 26.04.1 LTS VM (VirtualBox 7.2.14 guest), 4 vCPU, 7.3 GiB RAM |
-| Kernel, 500-trial run | 7.0.0-42-generic |
+| Kernel, 497-trial run (500 scheduled) | 7.0.0-42-generic |
 | Kernel, replication | 7.0.0-43-generic (installed by unattended-upgrades between the runs; the freezes do not cover the kernel) |
 | BPF LSM | Active LSMs must include `bpf` (`cat /sys/kernel/security/lsm`) |
 | Python | 3.11.17 in a venv. Exact packages in `requirements.txt` (pip freeze), notably scikit-learn 1.4.0, torch 2.2.0 (CPU), scipy 1.12.0, numpy 1.26.4, matplotlib 3.8.2, fastapi 0.109.0 |
@@ -100,7 +111,7 @@ venv/bin/python3 tools/preflight_gate.py; venv/bin/python3 tools/health_gate.py 
 ```bash
 bash tools/release/reproduce.sh          # PY=/path/to/python3 to override ./venv
 ```
-- It re-runs `tools/round2_final_analysis.py` (500-trial run) and `tools/repl_analysis.py` (replication) in a scratch `HOME`, then `tools/hypothesis_table.py`.
+- It re-runs `tools/round2_final_analysis.py` for the 497-trial run (500 scheduled) and `tools/repl_analysis.py` for the replication in a scratch `HOME`, then `tools/hypothesis_table.py`.
 - It diffs the outputs against `evidence/round2_final_results.json`, `evidence/repl_results.json` and `evidence/hypothesis_verdicts.json`.
 - `tools/release/bin/journalctl` is put first on `PATH`, so the soft-lockup exclusion reads the exported journal of the evaluation VM (`evidence/journal_*.txt`) instead of the local machine's.
 - **Expected difference:** `trials.lockups_s` lists soft lockups from the run cutoff up to the time of analysis. Its length can differ from the shipped file, which was produced at an earlier date. Every metric, and the excluded-trial list, is unaffected.
@@ -115,19 +126,19 @@ Delete a script's output file from `$TGH/tg_evidence/` before re-running that sc
 
 | Thesis item | Command (repo root) | Output in `$TGH/tg_evidence/` (shipped copy in `evidence/`) |
 |---|---|---|
-| 500-trial run, all pre-registered metrics | `tgpy tools/round2_final_analysis.py` | `round2_final_results.json` |
+| 497-trial run (500 scheduled), all pre-registered metrics | `tgpy tools/round2_final_analysis.py` | `round2_final_results.json` |
 | Segment sensitivity (post-hoc) | `TG_KEEP_SEGMENTS=1,3 tgpy tools/round2_final_analysis.py` (also `1`, `2`, `3`) | `round2_sensitivity_seg13.json` etc. |
 | Replication, all pre-registered metrics | `tgpy tools/repl_analysis.py` | `repl_results.json` |
 | H1/H2 verdict table | `tgpy tools/hypothesis_table.py` | `hypothesis_verdicts.json` |
 | Secondary paired t-tests | `tgpy tools/repl_ttest.py` | `repl_ttest.json` |
 | TTD percentiles, AUC table, per-scenario, FP-McNemar | `tgpy tools/thesis_facts.py` | `thesis_facts_results.json` |
-| Health-gate retrospective (500-trial run) | `tgpy tools/health_gate_retro.py` | `round2_health_gate_retro.json` |
+| Health-gate retrospective, the 497-trial run (500 scheduled) | `tgpy tools/health_gate_retro.py` | `round2_health_gate_retro.json` |
 | RQ2 oscillation analysis | `tgpy tools/oscillation_analysis.py` | `oscillation_results_v2.json` (v1 `oscillation_results.json` is superseded: wrong trial scope) |
 | S7 divergent-trial analysis | `tgpy tools/thesis_b8_trial.py` | `thesis_b8_s7_trial.json` |
 | H3 overhead (A-B-A-B baseline) | `tgpy tools/overhead_analysis.py --in $TGH/tg_evidence/overhead_baseline_20261116_181704.jsonl` | `overhead_baseline_results.json` (see note) |
 | Replication decision latency | `tgpy tools/overhead_analysis.py --repl-latency` | `repl_decision_latency.json` (see note) |
 | Thesis figures 20–27 | `tgpy tools/thesis_figures.py --outdir /tmp/tg_figures` | compare with `figures/thesis_r2/manifest.json` |
-| Dashboard data rebuild + 500-trial provenance diff | `tgpy tools/build_dashboard_repl.py --check-497` | prints IDENTICAL or the differences |
+| Dashboard data rebuild + 497-trial run provenance diff | `tgpy tools/build_dashboard_repl.py --check-497` | prints IDENTICAL or the differences |
 
 **Notes:**
 - **Logs from the full-evidence asset.** The overhead decision latency reads `main_overhead_20261116_181704.log`, and the replication latency reads `main_replication*.log`. Copy them from `trustguard_evidence_full.tar.zst` into `$TGH/tg_evidence/`.
@@ -139,7 +150,7 @@ Delete a script's output file from `$TGH/tg_evidence/` before re-running that sc
 
 | Item | Value |
 |---|---|
-| 500-trial run frozen state | tag `round2-frozen` → commit `5199d9911c62cb7e9a07794675d6241d60b883a5`. Freeze manifest `evidence/round2_frozen_sha256.txt` (written before the run). Pre-registration `evidence/prereg_final_round2.md` |
+| 497-trial run (500 scheduled) frozen state | tag `round2-frozen` → commit `5199d9911c62cb7e9a07794675d6241d60b883a5`. Freeze manifest `evidence/round2_frozen_sha256.txt` (written before the run). Pre-registration `evidence/prereg_final_round2.md` |
 | Replication frozen state | annotated tag `replication-frozen` (tag object `8bb9b4247d89c50b21b01812462467e0b045ad91`) → commit `3de0536518c844dc4a9c5eb30ca3f290d7129913` (= round2-frozen + the seed change + `tools/health_gate.py` + `tools/run_replication.sh`). **The tag was created after the run (2026-11-17)**; the authoritative freeze is `evidence/repl_sha256.txt`, written before the run. Pre-registration `evidence/prereg_replication.md` |
 | Post-run commit | `0f68f106c0bec80943546b6fc9d01458f05a5250` adds the two final analysis scripts, which neither freeze covers. Their sha256 are in the commit message |
 | This repository | fresh history, built from the working tree of branch `replication` (that tree includes the dashboard switch to the replication headline, and tools and evidence added after the runs). The original history is the bundle asset |
@@ -167,7 +178,7 @@ git checkout -q round2-frozen      && tail -n +2 <repo>/evidence/round2_frozen_s
 - **Collection-mode enforcement.** The BPF LSM program was loaded and attached in every evaluated run, but `enforce_kernel: false`, so the per-agent tier map was never populated and nothing was denied. Tiers were computed and logged only. THROTTLE/QUARANTINE effects on attack outcomes were not evaluated.
 - **Scripted agents.** The agents are FastAPI services executing random-templated tasks. langchain/openai packages are installed in the agent image but never called. **S3 (prompt replication) and S10 (LLM-monitor evasion) are simulated behaviours, not attacks on real LLMs.**
 - **Ablation baselines** are same-trial single-layer ablations of TrustGuard, not re-implementations of published systems.
-- **Single VM, unstable host.** One VM kernel crash produced a faulty boot (segment 2 of the 500-trial run), and another occurred during the replication on a boot with no trials. The replication was closed at 197 of 200 scheduled trials (`evidence/repl_interruptions.txt`, `evidence/replication.log`). The kernel differs between the two runs (§4).
+- **Single VM, unstable host.** One VM kernel crash produced a faulty boot in segment 2 of the 497-trial run (500 scheduled), and another occurred during the replication on a boot with no trials. The replication was closed at 197 of 200 scheduled trials, of which 196 were analysed (97 attack / 99 benign; one excluded for a kernel soft lockup under the pre-registered rule) (`evidence/repl_interruptions.txt`, `evidence/replication.log`). The kernel differs between the two runs (§4).
 - **Audit log.** Hash-chained for tamper evidence, but not signed or anchored. Crash-truncated lines split the chain into intact segments.
 - **Overhead.** The whole-VM CPU difference uses tick-sampled `/proc/stat` accounting, which can bias it low; the per-process figures use exact scheduler runtime (`evidence/overhead_baseline_results.json`).
 

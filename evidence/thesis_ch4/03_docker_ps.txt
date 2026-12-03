@@ -1,0 +1,9 @@
+$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
+# captured 2026-11-23T21:34:09+04:00
+------------------------------------------------------------------------------
+NAMES                     IMAGE                        STATUS
+trustguard_orchestrator   layer1_agents-orchestrator   Up 5 minutes
+trustguard_agent2         layer1_agents-agent2         Up 5 minutes
+trustguard_agent1         layer1_agents-agent1         Up 5 minutes
+trustguard_agent3         layer1_agents-agent3         Up 5 minutes
+trustguard_agent4         layer1_agents-agent4         Up 5 minutes

@@ -1,5 +1,6 @@
 #!/usr/bin/python3
-"""Feasibility probe: BCC tracepoint + LSM attach on this kernel.
+"""LEGACY/PROTOTYPE: not used in the reported results.
+Feasibility probe: BCC tracepoint + LSM attach on this kernel.
 Observation only: counts events per network namespace, blocks nothing."""
 import subprocess, time, os
 from bcc import BPF

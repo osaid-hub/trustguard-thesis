@@ -1,0 +1,4 @@
+$ sudo bpftool prog list | grep -i -E "trustguard|lsm|sys_enter|tcp_"
+# captured 2026-11-23T21:34:09+04:00; main.py: 
+------------------------------------------------------------------------------
+41: lsm  name restrict_filesystems  tag 31efb7c56239148b  gpl

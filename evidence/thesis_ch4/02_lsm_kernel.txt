@@ -1,0 +1,5 @@
+$ cat /sys/kernel/security/lsm ; echo ; uname -r
+# captured 2026-11-23T04:17:45+04:00. Kernel of the runs: round 2 = 7.0.0-42-generic, replication = 7.0.0-43-generic (journal; see STATUS.md).
+------------------------------------------------------------------------------
+lockdown,capability,landlock,yama,apparmor,bpf,ima,evm
+7.0.0-43-generic

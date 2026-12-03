@@ -1,4 +1,5 @@
 """
+LEGACY/PROTOTYPE: not used in the reported results.
 TrustGuard Oracle Log
 Maintains ground truth for the 500-trial evaluation.
 Kept SEPARATE from TrustGuard's own audit log so the

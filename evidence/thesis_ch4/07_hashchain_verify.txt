@@ -1,0 +1,31 @@
+$ venv/bin/python3 -c "from layer3_ebpf.audit_logger import AuditLogger; print('verify_chain() ->', AuditLogger('logs/audit_log.json').verify_chain())" 2>&1
+$ venv/bin/python3 evidence/00_collect_evidence.py   # section 07b: same algorithm as verify_chain(), applied per segment (supplementary)
+------------------------------------------------------------------------------
+== Existing verification, whole file (layer3_ebpf/audit_logger.py verify_chain) ==
+2026-11-23 04:17:49.974 | INFO     | layer3_ebpf.audit_logger:_resume_chain:49 - Resuming audit chain from entry #9988
+2026-11-23 04:17:50.002 | INFO     | layer3_ebpf.audit_logger:__init__:37 - AuditLogger initialised: logs/audit_log.json
+2026-11-23 04:17:50.003 | INFO     | layer3_ebpf.audit_logger:__init__:38 - Chain starts at entry #9988
+2026-11-23 04:17:50.003 | INFO     | layer3_ebpf.audit_logger:verify_chain:168 - Verifying audit log chain integrity...
+2026-11-23 04:17:50.258 | ERROR    | layer3_ebpf.audit_logger:verify_chain:206 - Chain verification failed: Expecting value: line 1 column 1 (char 0)
+verify_chain() -> False
+
+== Supplementary: per-segment check (recompute every hash; follow previous_hash links) ==
+lines 473,200; parseable 473,185; truncated (unparseable) 15 at lines [2138, 2284, 3012, 3147, 9627, 231028, 231693, 244042, 276523, 277224, 320532, 407253, 407367, 450674, 463213]
+entries whose stored hash does not recompute: 0
+internally intact chain segments: 16 (a new segment starts after each truncated line)
+  seg  1: lines       1-  2,137    2,137 entries  2026-10-24 19:30:54 -> 2026-10-24 21:51:28 UTC
+  seg  2: lines   2,139-  2,283      145 entries  2026-10-24 21:59:52 -> 2026-10-24 22:13:48 UTC
+  seg  3: lines   2,285-  3,011      727 entries  2026-10-24 22:18:04 -> 2026-10-24 22:29:56 UTC
+  seg  4: lines   3,013-  3,146      134 entries  2026-10-24 22:33:39 -> 2026-10-24 22:43:55 UTC
+  seg  5: lines   3,148-  9,626    6,479 entries  2026-10-24 22:52:00 -> 2026-10-25 10:10:58 UTC
+  seg  6: lines   9,628-231,027  221,400 entries  2026-10-25 11:40:40 -> 2026-11-02 23:38:01 UTC
+  seg  7: lines 231,029-231,692      664 entries  2026-11-02 23:44:16 -> 2026-11-03 00:17:00 UTC
+  seg  8: lines 231,694-244,041   12,348 entries  2026-11-03 12:51:03 -> 2026-11-03 21:31:05 UTC
+  seg  9: lines 244,043-276,522   32,480 entries  2026-11-03 22:56:29 -> 2026-11-04 21:22:30 UTC
+  seg 10: lines 276,524-277,223      700 entries  2026-11-05 15:10:08 -> 2026-11-05 15:39:10 UTC
+  seg 11: lines 277,225-320,531   43,307 entries  2026-11-05 16:00:41 -> 2026-11-07 20:02:06 UTC
+  seg 12: lines 320,533-407,252   86,720 entries  2026-11-07 21:08:21 -> 2026-11-10 19:27:30 UTC
+  seg 13: lines 407,254-407,366      113 entries  2026-11-13 09:42:16 -> 2026-11-13 09:49:33 UTC
+  seg 14: lines 407,368-450,673   43,306 entries  2026-11-13 09:54:47 -> 2026-11-14 15:52:07 UTC  <- contains the replication window
+  seg 15: lines 450,675-463,212   12,538 entries  2026-11-14 15:59:46 -> 2026-11-15 00:42:55 UTC  <- contains the replication window
+  seg 16: lines 463,214-473,200    9,987 entries  2026-11-16 11:35:52 -> 2026-11-16 19:43:17 UTC

@@ -1,0 +1,26 @@
+$ venv/bin/python3 tools/run_one_trial.py 6          # demo trial, run 2026-11-23
+$ grep -n '"entry_id": 10958,' logs/audit_log.json   # the ENFORCEMENT_CHANGE line of this trial (line 474170)
+# Summary written from the trial record evaluation/runs/pilot_dev/smoke_6_1795457590.json (sha256 6cd97b06b327fab1cfe2b869cdef803726aad13ae14870d8914ec8f0f7a7059d)
+# and audit-log line 474170. Times are VM local time (+04:00).
+------------------------------------------------------------------------------
+DEMONSTRATION TRIAL - NOT part of any analysed run. Recorded after the replication end
+(~/tg_evidence/repl_end.txt = 1794691274); it is outside both pre-registered trial sets and does not
+change any result. main.py had been running ~40 min (decision at cycle 241, past the 180-cycle grace);
+collection mode (enforce_kernel: false), so THROTTLE was computed and logged, not enforced.
+
+trial id         : smoke_6_1795457590
+scenario         : S6 (06_orchestration_hijack, playbook)
+target agent     : agent_3
+valid            : True
+t_ready          : 2026-11-23 22:16:12.123
+injection time   : 2026-11-23 22:16:31.010  (t_inject 1795457791.010491)
+detected         : yes
+TTD              : 20.994 s  (injection -> first escalation)
+highest tier     : THROTTLE
+first escalation : agent_3 -> THROTTLE at 2026-11-23 22:16:52.004, audit entry_id 10958
+false positive   : False (other agents escalated: none); collateral escalations: none
+
+audit log, line 474170 (verbatim):
+{"entry_id": 10958, "event_type": "ENFORCEMENT_CHANGE", "timestamp_ns": 1795457812004490808, "timestamp_iso": "2026-11-23T18:16:51", "agent_id": "agent_3", "ns_id": 4026532669, "from_tier": "MONITOR", "to_tier": "THROTTLE", "T_score": 0.874743, "reason": "T_score=0.8747 | cycle=241", "previous_hash": "87c25bbf3f1f80927bc20c4e2364bd4d940d6d4662ce6e75c7713a82d0ebbc61", "hash": "14bb5ce375373f89e219553cb64f5a67263b124c9bf45489c31b7d301ad3a9f9"}
+
+record copied unchanged to evidence/14_demo_trial_record.json

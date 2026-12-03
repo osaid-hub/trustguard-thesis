@@ -1,0 +1,72 @@
+$ git tag -l ; echo ; git show --stat round2-frozen | sed -E 's/<[^<>@]+@[^<>]+>/<e-mail redacted>/g' ; echo ; git show --stat replication-frozen | sed -E 's/<[^<>@]+@[^<>]+>/<e-mail redacted>/g'
+------------------------------------------------------------------------------
+# Public release: trailer lines were removed from the two commit messages below; everything else is the unmodified command output.
+phase6-final
+phase7-baseline
+phase7-frozen
+phase7-pre-workload
+phase7-workload
+replication-frozen
+round2-frozen
+
+commit 5199d9911c62cb7e9a07794675d6241d60b883a5
+Author: Syed Gilani <e-mail redacted>
+Date:   Sat Nov 7 01:15:44 2026 +0400
+
+    Round-2 frozen state: C2 layer-weighted fusion, fix F1 (window-count policy clock), re-selected ablations, trial seed 20261107
+    
+    Selected on the Phase 7 pilot only (prereg_dev_round2.md); live/replay equivalence verified on 30 trials.
+
+ config/trial_config.yaml       |   2 +-
+ config/trustguard_config.yaml  |  22 ++--
+ main.py                        |  24 +++-
+ tools/check_ablation_replay.py |  31 +++++
+ tools/check_round2_verify.py   |  46 ++++++++
+ tools/dev_round2.py            | 186 +++++++++++++++++++++++++++++
+ tools/replay_pilot.py          |  10 ++
+ tools/robust_analysis.py       | 257 +++++++++++++++++++++++++++++++++++++++++
+ tools/run_round2_final.sh      |  36 ++++++
+ tools/run_round2_verify.sh     |  24 ++++
+ 10 files changed, 623 insertions(+), 15 deletions(-)
+
+tag replication-frozen
+Tagger: Syed Gilani <e-mail redacted>
+Date:   Tue Nov 17 00:43:19 2026 +0400
+
+replication-frozen: state used for the pre-registered replication run
+
+Created AFTER the run, on 2026-11-17 (the replication ran 2026-11-13 14:38
+to 2026-11-15 01:21 +04). This tag is a convenience pointer for citation only.
+
+The AUTHORITATIVE freeze is ~/tg_evidence/repl_sha256.txt, written BEFORE the
+run (header: "replication of round2-frozen; only change: trial seed 20261112
+2026-11-13T10:38:35Z"); sha256 of that manifest file: 5b20ef95aaaa2bde4076f77e9a474c1bbc5a528c7acfeabdc5645c0ddc74d4e5
+
+Tagged commit = round2-frozen (5199d9911c62cb7e9a07794675d6241d60b883a5)
++ config/trial_config.yaml (seed 20261112), tools/health_gate.py,
+tools/run_replication.sh. Verified on 2026-11-17: all 30 repl_sha256.txt
+entries match (26 from this commit's tree, 4 git-ignored model files on disk).
+Kernel during the run: 7.0.0-43-generic (not covered by the freeze).
+
+commit 3de0536518c844dc4a9c5eb30ca3f290d7129913
+Author: Syed Gilani <e-mail redacted>
+Date:   Tue Nov 17 00:43:01 2026 +0400
+
+    Replication frozen state: trial seed 20261112 + health gate + replication runner
+    
+    Commits exactly the three files that the replication added to round2-frozen
+    (5199d99), as pinned before the run in ~/tg_evidence/repl_sha256.txt
+    (header: "replication of round2-frozen; only change: trial seed 20261112
+    2026-11-13T10:38:35Z"):
+    
+      config/trial_config.yaml   seed 20261107 -> 20261112 (only change)
+      tools/health_gate.py       pre-registered feature-health gate (prereg_replication.md)
+      tools/run_replication.sh   the runner that produced the replication run
+    
+    Committed after the run, on 2026-11-17; file contents are unchanged since the
+    freeze (all 30 repl_sha256.txt entries verified before this commit).
+
+ config/trial_config.yaml |  2 +-
+ tools/health_gate.py     | 17 +++++++++++++++++
+ tools/run_replication.sh | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 54 insertions(+), 1 deletion(-)

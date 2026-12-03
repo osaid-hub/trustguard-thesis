@@ -1,0 +1,15 @@
+$ venv/bin/python3 evidence/00_collect_evidence.py   # section 11: first/last entry per segment of round2_health_gate_retro.json
+------------------------------------------------------------------------------
+POST-HOC retrospective: the health gate (tools/health_gate.py) was pre-registered for the replication only;
+tools/health_gate_retro.py applied its rule at each round-2 trial start. Source ~/tg_evidence/round2_health_gate_retro.json
+sha256 924869f6557f2ec36e45eaa3ee46a40a2ad7cd5fc0ebffc05aa9a447277b0bc8.  rule: {"source": "tools/health_gate.py", "log": "logs/features.jsonl", "window_s": 900, "threshold": 0.1, "min_windows": 200, "gate_time": "trial start (trial_id timestamp)"}
+
+segment 1: 177 trials, held 0; median f4 at gate min/median/max {"min": 0.0, "median": 0.0, "max": 0.017695000000000002}
+  first {"trial_id": "smoke_8_1793999752", "start": 1793999752, "benign": false, "segment": 1, "n_windows": 344, "median_f4": 0.00279, "hold": false, "hold_reason": null}
+  last  {"trial_id": "smoke_benign_1794081067", "start": 1794081067, "benign": true, "segment": 1, "n_windows": 358, "median_f4": 4e-05, "hold": false, "hold_reason": null}
+segment 2: 80 trials, held 80; median f4 at gate min/median/max {"min": 0.177585, "median": 0.2076, "max": 0.46929}
+  first {"trial_id": "smoke_benign_1794091485", "start": 1794091485, "benign": true, "segment": 2, "n_windows": 352, "median_f4": 0.46929, "hold": true, "hold_reason": "median f4 > threshold"}
+  last  {"trial_id": "smoke_benign_1794131976", "start": 1794131976, "benign": true, "segment": 2, "n_windows": 356, "median_f4": 0.21853, "hold": true, "hold_reason": "median f4 > threshold"}
+segment 3: 240 trials, held 0; median f4 at gate min/median/max {"min": 0.0, "median": 0.0, "max": 0.021275000000000002}
+  first {"trial_id": "smoke_2_1794175291", "start": 1794175291, "benign": false, "segment": 3, "n_windows": 360, "median_f4": 0.0, "hold": false, "hold_reason": null}
+  last  {"trial_id": "smoke_benign_1794285440", "start": 1794285440, "benign": true, "segment": 3, "n_windows": 360, "median_f4": 0.0, "hold": false, "hold_reason": null}

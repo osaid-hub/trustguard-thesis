@@ -1,0 +1,9 @@
+$ sudo bpftool prog list   (systemd/snap programs filtered out)
+# captured 2026-11-23T21:37:55+04:00
+----
+117: raw_tracepoint  name tg_sys_enter  tag a558083237cd397f  gpl
+118: kprobe  name tg_tcp_sendmsg  tag fd75ca3057dcec0f  gpl
+119: kprobe  name tg_tcp_cleanup_rbuf  tag e3aac77dbdbfbe89  gpl
+127: lsm  name tg_exec  tag 0e1115f589ea2b77  gpl
+128: lsm  name tg_connect  tag d8a0e4426863bd80  gpl
+129: lsm  name tg_file_open  tag 45323d7d5a5b6fd8  gpl

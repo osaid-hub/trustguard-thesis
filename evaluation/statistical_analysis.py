@@ -1,4 +1,5 @@
 """
+LEGACY/PROTOTYPE: not used in the reported results.
 TrustGuard Statistical Analysis
 Computes all statistical results from the 500-trial oracle log.
 
