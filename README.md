@@ -61,7 +61,6 @@ Download into the repo root, then check them with `sha256sum -c evidence/release
 
 | Asset | Contents | Extract |
 |---|---|---|
-| `trustguard_original_history.bundle` | Full original git history: branches `fixes`, `master`, `replication`, and all tags (§7) | `git clone trustguard_original_history.bundle tg_original` |
 | `trustguard_models.tar.gz` | Frozen trained models `layer2_trust/models/*.pkl, *.pt` | `tar -xzf trustguard_models.tar.gz` (repo root) |
 | `trustguard_logs.tar.zst` | Per-window logs `logs/features.jsonl`, `scores.jsonl`, `baseline_tiers.jsonl`, and the audit log `logs/audit_log.json` | `zstd -dc trustguard_logs.tar.zst \| tar -xf -` (repo root) |
 | `trustguard_trial_data.tar.gz` | `evaluation/runs/pilot_dev/*.json` (the same trial records as in git) | optional |
@@ -152,23 +151,20 @@ Delete a script's output file from `$TGH/tg_evidence/` before re-running that sc
 
 | Item | Value |
 |---|---|
-| 497-trial run (500 scheduled) frozen state | tag `round2-frozen` → commit `5199d9911c62cb7e9a07794675d6241d60b883a5`. Freeze manifest `evidence/round2_frozen_sha256.txt` (written before the run). Pre-registration `evidence/prereg_final_round2.md` |
-| Replication frozen state | annotated tag `replication-frozen` (tag object `8bb9b4247d89c50b21b01812462467e0b045ad91`) → commit `3de0536518c844dc4a9c5eb30ca3f290d7129913` (= round2-frozen + the seed change + `tools/health_gate.py` + `tools/run_replication.sh`). **The tag was created after the run (2026-11-17)**; the authoritative freeze is `evidence/repl_sha256.txt`, written before the run. Pre-registration `evidence/prereg_replication.md` |
-| Post-run commit | `0f68f106c0bec80943546b6fc9d01458f05a5250` adds the two final analysis scripts, which neither freeze covers. Their sha256 are in the commit message |
-| This repository | fresh history, built from the working tree of branch `replication` (that tree includes the dashboard switch to the replication headline, and tools and evidence added after the runs). The original history is the bundle asset |
+| 497-trial run (500 scheduled) frozen state | tag `round2-frozen` → commit `5199d9911c62cb7e9a07794675d6241d60b883a5` (in the private development repository). Freeze manifest `evidence/round2_frozen_sha256.txt` (written before the run). Pre-registration `evidence/prereg_final_round2.md` |
+| Replication frozen state | annotated tag `replication-frozen` (tag object `8bb9b4247d89c50b21b01812462467e0b045ad91`) → commit `3de0536518c844dc4a9c5eb30ca3f290d7129913` (in the private development repository; = round2-frozen + the seed change + `tools/health_gate.py` + `tools/run_replication.sh`). **The tag was created after the run (2026-11-17)**; the authoritative freeze is `evidence/repl_sha256.txt`, written before the run. Pre-registration `evidence/prereg_replication.md` |
+| Post-run commit | `0f68f106c0bec80943546b6fc9d01458f05a5250` (private development repository) adds the two final analysis scripts, which neither freeze covers: `tools/round2_final_analysis.py` sha256 `b3c85668681769a11c841d27c31c426126b6878f5690352db90a5f8d6c3a9eb5`, `tools/repl_analysis.py` sha256 `42072f408a08be59bb8dccbbd6d4229e60ffb47df9e4ae1707f6001660ae892e` (both identical to the files in this repository) |
+| This repository | fresh history, built from the working tree of branch `replication` of the private development repository (that tree includes the dashboard switch to the replication headline, and tools and evidence added after the runs). The freeze tags `round2-frozen` (`5199d99`) and `replication-frozen` (`3de0536`) and the full development history are in that private repository |
 
-**How to verify:**
+**How to verify** (repo root, using the SHA-256 manifests written before each run):
 ```bash
-sha256sum -c evidence/release_assets_SHA256SUMS.txt                    # release assets (run where they are)
-git clone trustguard_original_history.bundle tg_original && cd tg_original
-git rev-parse round2-frozen 'replication-frozen^{commit}'              # the two commits above
-git cat-file -p replication-frozen                                     # tag message (created after the run)
-tar -xzf ../trustguard_models.tar.gz                                   # models are not in git
-git checkout -q replication-frozen && tail -n +2 <repo>/evidence/repl_sha256.txt | sha256sum -c
-git checkout -q round2-frozen      && tail -n +2 <repo>/evidence/round2_frozen_sha256.txt | sha256sum -c
+sha256sum -c evidence/release_assets_SHA256SUMS.txt               # release assets (run where they are)
+tar -xzf trustguard_models.tar.gz                                 # models are not in git
+tail -n +2 evidence/repl_sha256.txt | sha256sum -c                # replication freeze: all 30 entries OK
+tail -n +2 evidence/round2_frozen_sha256.txt | sha256sum -c       # 497-trial freeze: 27 OK, 1 expected FAIL
 ```
-- `<repo>` is the path of this repository.
-- Both checks should report every file OK. The model files are checked as extracted.
+- The replication check covers 26 files in this repository and the 4 models from the models asset; all 30 should report OK.
+- The 497-trial check should report every file OK except `config/trial_config.yaml`. This repository carries the replication's trial seed (20261112); the frozen 497-trial version differs only in that line (`seed: 20261107`) and has sha256 `2df5168eb0500f484a1db0bff9dce704e9583085a55988f0dbbd09591c3bc2be`, as listed in the manifest.
 - `evidence/phase7_frozen_sha256.txt` and `evidence/SHA256SUMS.txt` are earlier manifests, kept for the development history.
 
 **Trial-set boundaries:** trial sets are separated by the trial-file timestamp in `trial_id` against `evidence/*_cutoff.txt` / `*_end.txt`. The run order is in `evidence/*_order.txt`; interruptions are in `evidence/*_interruptions.txt` and `evidence/replication.log`.
