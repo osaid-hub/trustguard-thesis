@@ -9,7 +9,7 @@ PY="${PY:-$ROOT/venv/bin/python3}"
 for f in logs/features.jsonl logs/scores.jsonl logs/baseline_tiers.jsonl layer2_trust/models/baseline_ifs.pkl layer2_trust/models/lstm_weights.pt; do
   [ -s "$f" ] || { echo "missing $f - extract the release assets first (see README)"; exit 1; }; done
 WORK="$(mktemp -d /tmp/tg_reproduce.XXXXXX)"; mkdir -p "$WORK/home/tg_evidence"
-cp evidence/* "$WORK/home/tg_evidence/"                                    # private copy; outputs land here
+cp evidence/* "$WORK/home/tg_evidence/"                                    # scratch copy; outputs land here
 rm -f "$WORK/home/tg_evidence/round2_final_results.json" "$WORK/home/tg_evidence/repl_results.json" "$WORK/home/tg_evidence/hypothesis_verdicts.json"
 export HOME="$WORK/home" PATH="$ROOT/tools/release/bin:$PATH" PYTHONPATH="$ROOT" PYTHONDONTWRITEBYTECODE=1
 echo "== round2_final_analysis.py (497-trial run; ~6 min)"; "$PY" tools/round2_final_analysis.py > "$WORK/round2_stdout.txt"

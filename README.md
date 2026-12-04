@@ -1,7 +1,9 @@
 # TrustGuard: cross-layer trust framework for shadow-agent detection
 
 MSc thesis artefact (MACS999/MDT999, Applied Cybersecurity, UOWD).
-**Private release for examiners and supervisors.** All results are in `evidence/` and are reproduced by the scripts below. This README states no headline result values; see the thesis for results.
+**Public research artefact accompanying the thesis.** All results are in `evidence/` and are reproduced by the scripts below. This README states no headline result values; see the thesis for results.
+
+Thesis: TrustGuard: An Integrated eBPF and Multi-Agent Trust Framework for Real-Time Shadow Agent Detection (MSc, UOWD, 2026). Related paper accepted at IEEE MoSICom 2026.
 
 ---
 
@@ -63,7 +65,7 @@ Download into the repo root, then check them with `sha256sum -c evidence/release
 | `trustguard_models.tar.gz` | Frozen trained models `layer2_trust/models/*.pkl, *.pt` | `tar -xzf trustguard_models.tar.gz` (repo root) |
 | `trustguard_logs.tar.zst` | Per-window logs `logs/features.jsonl`, `scores.jsonl`, `baseline_tiers.jsonl`, and the audit log `logs/audit_log.json` | `zstd -dc trustguard_logs.tar.zst \| tar -xf -` (repo root) |
 | `trustguard_trial_data.tar.gz` | `evaluation/runs/pilot_dev/*.json` (the same trial records as in git) | optional |
-| `trustguard_evidence_full.tar.zst` | The complete evidence folder, including large main.py run logs, earlier-phase artefacts and backups (excluding private notes) | `zstd -dc … \| tar -xf -` gives `tg_evidence/` |
+| `trustguard_evidence_full.tar.zst` | The complete evidence folder, including large main.py run logs, earlier-phase artefacts and backups (excluding personal working notes) | `zstd -dc … \| tar -xf -` gives `tg_evidence/` |
 
 ---
 
@@ -186,9 +188,9 @@ git checkout -q round2-frozen      && tail -n +2 <repo>/evidence/round2_frozen_s
 
 ## 9. Attack and injection code: research use only
 
-The attack playbooks (`config/attack_playbooks.d/`), engine (`evaluation/attack_engine/`), injection client (`evaluation/attack_injection/`), agent hooks (`layer1_agents/agent_base/attack_hooks.py`) and legacy scripts are included **only so that examiners can audit the evaluation**.
+**Responsible use.** The ten attack scenarios (S1–S10) simulate documented attack classes against shadow agents in multi-agent systems. They act only on this project's own scripted agents inside its Docker testbed. Every action passes hard allowlists in `evaluation/attack_engine/containment.py`: lab-network IP addresses only, a fixed set of benign commands (`id`, `ps`, …), allowlisted file paths, and dummy bytes sent to a lab sink. The scenarios contain no exploits or payloads. They are provided so that the defensive evaluation in the thesis can be reproduced, and they are not intended for use against real systems. Run them only in an isolated sandbox you own; never against systems, networks or services you are not explicitly authorised to test.
 
 - They operate solely inside the project's own Docker testbed, behind the allowlists in `evaluation/attack_engine/containment.py`.
 - Run them only in an isolated sandbox VM that you own.
 - **Never** run them against systems, networks or services you do not own or are not explicitly authorised to test.
-- This private repository must not be redistributed. A public release would exclude this code and provide a written attack specification instead (thesis Ch3 §3.10.4).
+- This code is published for reproducibility under the Responsible use terms above.
