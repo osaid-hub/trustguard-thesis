@@ -1,6 +1,6 @@
 """
 TrustGuard Multi-Agent Orchestrator
-Coordinates the four scripted FastAPI agents executing collaborative workflows.
+Coordinates 4-8 LangChain agents executing collaborative workflows.
 Sends tasks, collects results, logs inter-agent communication.
 Runs as a separate process — agents connect to it via HTTP.
 
